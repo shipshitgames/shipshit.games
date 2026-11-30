@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -120,8 +120,9 @@ test("resolves candidates through symlinked ancestors but rejects candidate syml
     await symlink(realRoot, linkedRoot);
     await symlink(candidate, candidateLink);
 
+    // The resolver returns the physical path; tmpdir() may itself sit under a symlink (macOS /var).
     expect(resolveRealSkillCandidatePath(linkedRoot, "derivatives/skills/candidate.resource.json")).toBe(
-      candidate,
+      await realpath(candidate),
     );
     expect(() =>
       resolveRealSkillCandidatePath(realRoot, "derivatives/skills/candidate-link.resource.json"),
