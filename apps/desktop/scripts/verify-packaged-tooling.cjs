@@ -12,6 +12,12 @@ function isInside(root, candidate) {
   return relative === "" || (!relative.startsWith(`..${path.sep}`) && relative !== ".." && !path.isAbsolute(relative));
 }
 
+// Compare resolved paths on both sides: the root itself may sit under a symlinked
+// ancestor (macOS /var -> /private/var), so a resolved file is never lexically inside it.
+function isPhysicallyInside(root, candidate) {
+  return isInside(fs.realpathSync(root), fs.realpathSync(candidate));
+}
+
 function findRuntimeRoot(appOutDir) {
   const stack = [appOutDir];
   while (stack.length) {
@@ -46,11 +52,10 @@ function verifyFileRecord(runtimeRoot, record, label, executable = false) {
     throw new Error(`[after-pack] ${label} escapes runtime root: ${record.path}`);
   }
   const metadata = fs.lstatSync(file);
-  const physicalPath = fs.realpathSync(file);
   if (
     metadata.isSymbolicLink() ||
     !metadata.isFile() ||
-    !isInside(runtimeRoot, physicalPath) ||
+    !isPhysicallyInside(runtimeRoot, file) ||
     (executable && (metadata.mode & 0o111) === 0)
   ) {
     throw new Error(`[after-pack] ${label} is missing or invalid: ${file}`);
@@ -65,7 +70,7 @@ function verifyContainedSymlinks(root, directory = root) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
     if (entry.isSymbolicLink()) {
-      if (!isInside(root, fs.realpathSync(file))) {
+      if (!isPhysicallyInside(root, file)) {
         throw new Error(`[after-pack] tooling runtime symlink escapes root: ${file}`);
       }
     } else if (entry.isDirectory()) {
@@ -118,7 +123,7 @@ function verifyRuntimeLayout(runtimeRoot) {
     path.join(resourcesRoot, "derivatives"),
     browsersRoot,
   ]) {
-    if (!fs.statSync(required).isDirectory() || !isInside(runtimeRoot, fs.realpathSync(required))) {
+    if (!fs.statSync(required).isDirectory() || !isPhysicallyInside(runtimeRoot, required)) {
       throw new Error(`[after-pack] tooling runtime directory is missing: ${required}`);
     }
   }
