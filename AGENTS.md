@@ -14,7 +14,7 @@ Scope: this entire `shipshitgames` repository.
   debugging prior work.
 - Read `.agents/memory/repo-boundary.md` before moving apps, packages, or assets.
 - Claude Code: read `CLAUDE.md`, then follow this file.
-- Codex: read `CODEX.md`, then follow this file.
+- Codex: follow this `AGENTS.md` instruction chain.
 - Other coding agents: follow this `AGENTS.md`.
 - Cursor: `.cursorignore` keeps generated files, lockfiles, and secrets out of indexed context.
 
