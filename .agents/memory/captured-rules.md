@@ -45,4 +45,4 @@ Rules automatically captured from conversations. Review and promote to permanent
 
 **Status**: PROCESSED
 
-**Promoted to:** `AGENTS.md`, `CLAUDE.md`, `CODEX.md`
+**Promoted to:** `AGENTS.md` and `CLAUDE.md`
