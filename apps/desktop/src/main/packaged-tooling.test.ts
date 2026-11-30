@@ -119,6 +119,23 @@ test("verifyRuntimeLayout rejects manifest directories outside the runtime root"
   expect(() => verifyRuntimeLayout(root)).toThrow(/escapes the runtime root/);
 });
 
+test("verifyRuntimeLayout accepts a runtime root reached through a symlinked ancestor", () => {
+  const root = runtimeFixture();
+  const alias = fs.mkdtempSync(path.join(os.tmpdir(), "tooling-runtime-alias-"));
+  temps.push(alias);
+  const linkedRoot = path.join(alias, "runtime");
+  fs.symlinkSync(root, linkedRoot);
+  expect(verifyRuntimeLayout(linkedRoot).resourcesRoot).toBe(path.join(linkedRoot, "ressources"));
+});
+
+test("verifyRuntimeLayout rejects a dependency symlink that escapes the runtime root", () => {
+  const root = runtimeFixture();
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), "tooling-runtime-outside-"));
+  temps.push(outside);
+  fs.symlinkSync(outside, path.join(root, "node_modules", "escape"));
+  expect(() => verifyRuntimeLayout(root)).toThrow(/symlink escapes root/);
+});
+
 test("isInside rejects sibling and traversal paths", () => {
   expect(isInside("/app/runtime", "/app/runtime/bin/tester")).toBe(true);
   expect(isInside("/app/runtime", "/app/elsewhere/tester")).toBe(false);
