@@ -25,6 +25,9 @@ import { CommandPalette } from "@/components/site/command-palette";
 import { Konami } from "@/components/site/konami";
 import { jsonLdString, organizationJsonLd } from "@/lib/seo";
 
+const description =
+  "Watch Ship Shit Games build Deadrot with AI agents. Follow the 2027 lineup of download-only mobile games and iOS apps and the upcoming hosted Game Studio MCP.";
+
 export const metadata: Metadata = {
   // `||` not `??`: the env var exists as an empty string on Vercel and
   // new URL("") throws at build time.
@@ -35,12 +38,10 @@ export const metadata: Metadata = {
     default: "Ship Shit Games — building games with AI, in public",
     template: "%s — Ship Shit Games",
   },
-  description:
-    "The studio building the DEADROT universe live with AI. We ship games in public and sell the monthly Studio Pass: skills, assets, build breakdowns, and the tools we built to do it.",
+  description,
   openGraph: {
     title: "Ship Shit Games",
-    description:
-      "Building games with AI, in public. Get the monthly Studio Pass for skills, assets, build breakdowns, and tooling.",
+    description,
     url: "https://shipshit.games",
     siteName: "Ship Shit Games",
     type: "website",
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ship Shit Games",
-    description: "Building games with AI, in public.",
+    description,
     images: ["/images/og/shipshit-games.jpg"],
   },
   icons: {

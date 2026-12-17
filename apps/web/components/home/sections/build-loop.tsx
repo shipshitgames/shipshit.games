@@ -4,16 +4,16 @@ import { SectionIllustration } from "@/components/site/section-illustration";
 
 const SOLUTION_STEPS = [
   {
-    title: "Scope",
-    body: "Start with one promise, one aesthetic lane, and one public build target.",
+    title: "Connect",
+    body: "Add the hosted endpoint to your coding agent and sign in. No local package or separate editor required.",
   },
   {
-    title: "Canon",
-    body: "Keep assets, lore, prompts, and implementation tied to studio rules instead of one-off experiments.",
+    title: "Build",
+    body: "Ask your agent to generate sprites against your art direction, pack them into an atlas and register the assets in your manifest.",
   },
   {
-    title: "Ship",
-    body: "Use agents for scaffolding, code, review, deployment, and session capture until the build is public.",
+    title: "Verify",
+    body: "Check dimensions and formats, then run a playtest. Your agent can use screenshots and error reports to fix the build and try again.",
   },
 ] as const;
 
@@ -27,20 +27,19 @@ export function BuildLoop() {
   return (
     <PageSection
       accent="hellfire"
-      id="loop"
+      id="mcp"
       className="relative scroll-mt-16 overflow-hidden border-t border-gunmetal/40 px-6 py-24"
       illustration={ILLUSTRATION}
       backdrop
     >
       <div className="relative z-10 mx-auto max-w-7xl">
-        <Eyebrow>The build loop</Eyebrow>
+        <Eyebrow>For builders · Coming soon</Eyebrow>
         <h2 className="mt-3 max-w-4xl font-display text-4xl font-bold uppercase leading-tight tracking-tight text-bone sm:text-5xl">
-          Scope. Canon. Ship.
+          Game Studio MCP
         </h2>
         <p className="mt-5 max-w-2xl leading-relaxed text-ash">
-          Ship Shit Games is the operating system we use to build DEADROT in
-          public: scoped slices, canon-aware asset generation, agent workflows,
-          and ruthless review loops.
+          We’re bringing our asset and testing tools to your coding agent
+          through one hosted MCP endpoint. Here’s how it will work.
         </p>
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {SOLUTION_STEPS.map((step, index) => (
@@ -58,6 +57,9 @@ export function BuildLoop() {
             </div>
           ))}
         </div>
+        <a href="#newsletter" className="mt-8 inline-block font-bold text-hellfire hover:underline">
+          Get launch updates →
+        </a>
       </div>
     </PageSection>
   );

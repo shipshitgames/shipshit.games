@@ -1,23 +1,15 @@
-# Ship Shit Games — Gaming SaaS Studio Architecture
+# Ship Shit Games — Agent-first studio architecture
 
-last_verified: 2026-07-07
-status: active
+Direction updated 2026-12-17
 
-Ship Shit Games is the product company and tooling platform. The product is an
-open-source-ish gaming SaaS studio: generation, review, optimization, runtime
-packages, game templates, local desktop workflows, and hosted dashboards for
-building browser-first games.
+We build downloadable games and iOS apps in public. Deadrot is our first
+franchise and a test of the production tools. Each release gives people a
+build to install, a story to watch and a workflow they can reuse.
 
-Deadrot is the flagship proof-of-concept universe built with that platform. It
-is the first customer, test bench, and marketing proof that the tools can ship
-real games.
-
-The point is simple:
-
-```txt
-Ship Shit Games sells the workflow.
-Deadrot proves the workflow by shipping games.
-```
+The planned builder entry point is a hosted Game Studio MCP endpoint at
+`https://mcp.shipshit.games/mcp`. Keep it marked **Coming soon** until an
+external agent can authenticate, complete a job and retrieve the result.
+Connecting requires no npm package, CLI, desktop app or asset dashboard.
 
 ## Platform vs. Universe
 
@@ -32,18 +24,18 @@ Tools live here; shipped outputs live downstream.
 
 ## Product Surfaces
 
-- `apps/web` is the public Ship Shit Games site: brand hub, proof gallery,
-  pricing, and calls to action for tools/courses.
-- `apps/app` is the hosted SaaS surface: account, entitlement, Asset Lab, tool
-  dashboards, and eventually project/job history.
-- `apps/api` is the studio API: billing/webhooks, asset jobs, object storage, and
-  generated asset metadata.
-- `apps/desktop` is the local studio cockpit: project registry, keychain-backed
-  providers, local filesystem writes, terminal/CLI execution, previews, and game
-  gyms. This is the Ship Games Studio/Cursor-for-games surface.
-- `apps/cli` is the npm/npx entrypoint for scaffolding, automation, and
-  non-GUI workflows.
-- `apps/docs` documents the actual commands, contracts, and production loops.
+- `apps/web` leads with build videos and separates mobile games from iOS apps.
+  Show only confirmed titles and verified install links. Existing browser
+  projects remain historical material outside the release lineup.
+- The planned MCP server translates agent calls to studio API jobs.
+  `apps/api` owns execution, storage, billing and entitlement checks.
+  Keep provider credentials server-side. Return scoped results and provenance.
+- `apps/app` handles account access, usage, billing and optional human review.
+  Existing Asset Lab screens are optional.
+- `apps/cli` remains available for local work and CI. Maintain existing
+  `apps/desktop` integrations where local access is needed. Pause expansion
+  of the standalone editor.
+- `apps/docs` documents working commands and, at launch, connection and authentication.
 
 ## Core Packages
 
@@ -97,23 +89,15 @@ the second universe is not a rewrite: new IPs should get the same project
 registry, asset pipeline, engine contracts, game templates, and validation
 workflow.
 
-## Product Direction
+## Product direction
 
-Ship Shit Games should become the open-source SaaS alternative to point tools
-like Meshy, Tripo, image generators, audio generators, and scattered conversion
-scripts. The differentiator is not only generation quality. It is the production
-line around generation:
+Prioritize repeatable asset preparation, manifest validation and playtest
+evidence. The agent can inspect errors, repair a build and rerun checks.
+Keep the existing browser harness for compatible projects. Require separate
+device evidence for native installs and touch input.
 
-- provider abstraction across image, 3D, audio, and future self-hosted models
-- prompt/reference management
-- provenance and license records for every generated asset
-- runtime-ready exports for browser games first, then Unreal and Unity
-- manifest/catalog registration by stable id
-- local gyms and browser-game QA
-- repeatable templates for shipping playable games
-
-Deadrot is the proof that this is not a toy demo. If a tool cannot help Deadrot
-ship, it is not ready to sell.
+The following commercial terms describe prior offers. The 2027 distribution
+decision does not change existing entitlements or set MCP pricing.
 
 ## Pricing Model (locked 2026-07-10)
 

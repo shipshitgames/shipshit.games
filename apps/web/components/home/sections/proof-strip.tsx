@@ -12,8 +12,8 @@ const LATEST_SHIPPED = ACTIVITY.events.slice(0, 4);
 const STUDIO_SIGNALS = [
   {
     value: CONTENT_MANIFEST.counts.games,
-    label: "Game tracks",
-    body: "Public DEADROT builds with playable links, source, and readiness gates.",
+    label: "Deadrot projects",
+    body: "Designs and prototypes from our first universe.",
   },
   {
     value: CONTENT_MANIFEST.counts.sprites,
@@ -28,7 +28,7 @@ const STUDIO_SIGNALS = [
   {
     value: ACTIVITY.stats.commitsLast30d,
     label: "Commits / 30 days",
-    body: "Commit pressure across both repos in the last thirty days.",
+    body: "Activity across both repos at the last update.",
   },
 ] as const;
 
@@ -65,7 +65,7 @@ export function ProofStrip() {
         <div className="hud-frame overflow-hidden rounded-md bg-void/80">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gunmetal/60 bg-coal/70 px-4 py-2">
             <span className="font-mono text-xs uppercase tracking-widest text-ash">
-              <span className="text-hellfire">$</span> latest shipped
+              <span className="text-hellfire">$</span> build log
             </span>
             <Link
               href="/log"

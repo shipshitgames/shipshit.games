@@ -2,8 +2,7 @@
 
 ![Ship Shit Games wordmark](apps/web/public/brand/shipshit-games-wordmark.png)
 
-**The open-source gaming SaaS/tooling platform for building games with AI in
-public.**
+**An independent studio building downloadable games and iOS apps in public with AI agents.**
 
 [shipshit.games](https://shipshit.games) |
 [deadrot.com](https://deadrot.com)
@@ -13,10 +12,10 @@ public.**
 This repo is the Ship Shit Games product/tooling platform: the public site,
 hosted app, API, docs, CLI, desktop studio, asset-generation core, provider
 adapters, ressources library, game-testing tools, engine/runtime packages, and
-templates used to build browser-first games.
+templates. The [roadmap](docs/ship-games-studio-roadmap.md) prioritizes a
+hosted MCP endpoint for coding agents. It is still planned.
 
-DEADROT is the flagship proof-of-concept universe built with this tooling. The
-tools and workflow are the product; DEADROT proves they can ship real games.
+DEADROT is the flagship universe where we test the tools and document what works.
 
 The player-facing DEADROT hub, lore app, games, runtime assets, and shipped game
 packages now live in

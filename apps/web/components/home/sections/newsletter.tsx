@@ -1,5 +1,3 @@
-import { ArrowRight, Mail } from "lucide-react";
-
 import { Eyebrow } from "@/components/site/eyebrow";
 import { PageSection } from "@/components/site/page-section";
 import { SectionIllustration } from "@/components/site/section-illustration";
@@ -23,36 +21,13 @@ export function Newsletter() {
         <div>
           <Eyebrow>Build log</Eyebrow>
           <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-            The devlog should have an archive.
+            Follow the next release.
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ash">
-            Substack is the right default for the newsletter because every
-            issue can be email, public post, and receipt at the same time.
-            The site stays the landing page; the archive carries the build
-            history.
+            Get gameplay clips, download links and notes on what broke and
+            how we fixed it. We’ll also announce iOS betas and the hosted MCP
+            here when they’re ready.
           </p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <div className="border-l border-hellfire/60 bg-void/40 p-5">
-              <Mail className="size-5 text-hellfire" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-lg font-bold uppercase tracking-tight text-bone">
-                Email first
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ash">
-                Short, useful dispatches from real builds: shipped slices,
-                broken loops, prompts, and cuts.
-              </p>
-            </div>
-            <div className="border-l border-blood/70 bg-void/40 p-5">
-              <ArrowRight className="size-5 text-blood" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-lg font-bold uppercase tracking-tight text-bone">
-                Public record
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ash">
-                Readers can link to posts instead of screenshots, and buyers
-                can see the system getting sharper over time.
-              </p>
-            </div>
-          </div>
         </div>
         <div className="lg:pt-2">
           <Signup

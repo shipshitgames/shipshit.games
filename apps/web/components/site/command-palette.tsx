@@ -10,7 +10,6 @@ import {
   Gamepad2,
   GitBranch,
   PanelTop,
-  Skull,
 } from "lucide-react";
 
 import { GAMES } from "@shipshitgames/shared";
@@ -27,8 +26,9 @@ const FACTIONS = [
 ] as const;
 
 const PAGES = [
+  { label: "Game Studio MCP", href: "/#mcp" },
   { label: "Home", href: "/" },
-  { label: "Games", href: "/games" },
+  { label: "Games & apps", href: "/#releases" },
   { label: "Factions", href: "/factions" },
   { label: "Assets", href: "/assets" },
   { label: "Build Log", href: "/log" },
@@ -37,7 +37,6 @@ const PAGES = [
 ] as const;
 
 const EXTERNAL = [
-  { label: "Play DEADROT", href: "https://deadrot.com", icon: Skull },
   { label: "GitHub", href: "https://github.com/shipshitgames", icon: GitBranch },
   { label: "Docs", href: "https://docs.shipshit.games", icon: BookOpen },
 ] as const;

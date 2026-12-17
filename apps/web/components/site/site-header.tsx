@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { PALETTE_OPEN_EVENT } from "@/components/site/command-palette";
 
 const NAV = [
-  { label: "Games", href: "/games" },
+  { label: "Games & apps", href: "/#releases" },
   { label: "Factions", href: "/factions" },
   { label: "Assets", href: "/assets" },
   { label: "Build Log", href: "/log" },
@@ -18,7 +18,7 @@ const NAV = [
   { label: "Studio Pass", href: "/pricing" },
 ] as const;
 
-const PLAY = { label: "Play ↗", href: "https://deadrot.com" } as const;
+const MCP = { label: "MCP", href: "/#mcp" } as const;
 
 function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -87,14 +87,12 @@ export function SiteHeader() {
               {i.label}
             </Link>
           ))}
-          <a
-            href={PLAY.href}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            href={MCP.href}
             className="border-b-2 border-transparent font-display text-sm font-bold uppercase tracking-widest text-hellfire transition-colors hover:text-blood-hot"
           >
-            {PLAY.label}
-          </a>
+            {MCP.label}
+          </Link>
           <button
             type="button"
             onClick={openPalette}
@@ -133,15 +131,13 @@ export function SiteHeader() {
               {i.label}
             </Link>
           ))}
-          <a
-            href={PLAY.href}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            href={MCP.href}
             onClick={() => setOpen(false)}
             className="py-2 font-display text-sm font-bold uppercase tracking-widest text-hellfire hover:text-blood-hot"
           >
-            {PLAY.label}
-          </a>
+            {MCP.label}
+          </Link>
           <button
             type="button"
             onClick={() => {

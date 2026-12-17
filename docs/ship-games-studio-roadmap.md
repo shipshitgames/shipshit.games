@@ -1,7 +1,32 @@
-# Ship Games Studio Roadmap
+# Ship Games Studio roadmap
 
-last_verified: 2026-07-22
-status: draft
+Direction approved 2026-12-17. This plan supersedes the desktop-first proposal below.
+
+## 2027 priorities
+
+1. **Publish the work.** Start with build videos, Deadrot art and release
+   announcements. Separate mobile games and iOS apps. Add a title only with
+   a confirmed platform and public evidence. Link a verified TestFlight invite,
+   store listing or installer when available. Never substitute a browser demo.
+2. **Prove one hosted workflow.** Connect an external coding agent to the
+   planned endpoint in [Studio architecture](../STUDIO-ARCHITECTURE.md).
+   Authenticate and scope access to one project. Accept a sprite brief, apply
+   art constraints, normalize the sheet and return the atlas, provenance and
+   manifest patch. Require authorization before spending credits. A retry of
+   the same job must return its status without charging twice.
+3. **Close the testing loop.** Return structured validation errors and playtest
+   screenshots. Demonstrate a failed check, agent repair and successful rerun.
+   Verify the native release on device before promoting a download. Publish
+   connection instructions only once the end-to-end path works without a GUI.
+4. **Turn releases into content.** Capture a vertical clip, model/version,
+   failure, fix and install link per release. Publish on the existing founder
+   channel and link to the build log. Track views to installs separately from
+   builder visits to first successful MCP jobs.
+
+## Archived desktop proposal · July 2026
+
+Retained for implementation context. The milestones and success criteria below
+are inactive.
 
 Ship Games Studio is the local-first game production app for Ship Shit Games:
 Cursor for building game universes, not a general code editor clone.
