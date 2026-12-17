@@ -1,12 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Play } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { PageSection } from "@/components/site/page-section";
 
-const PLAY = "https://deadrot.com";
 const DEADROT_KEY_ART = "/images/games/scourge-survivors.webp";
 
 export function Deadrot() {
@@ -19,21 +17,18 @@ export function Deadrot() {
     >
       <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
         <div>
-          <Eyebrow>DEADROT</Eyebrow>
+          <Eyebrow>Flagship universe</Eyebrow>
           <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold uppercase leading-tight tracking-tight text-bone sm:text-5xl">
-            War IP. Live build.
+            Deadrot
           </h2>
           <p className="mt-5 max-w-2xl leading-relaxed text-ash">
-            DEADROT is the browser-game IP we are building in public: war fronts,
-            invasion pressure, hard factions, and the Scourge as parasitic
-            host-takeover organisms, not generic monsters.
+            The Scourge take over their hosts. How do you make that visible
+            in a handful of pixels? Explore the sprites behind Deadrot and
+            follow the build sessions where we turn them into enemies.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-          <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
-              <a href={PLAY}>
-                <Play aria-hidden="true" />
-                Play Deadrot
-              </a>
+            <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
+              <Link href="/assets">Explore the sprites</Link>
             </Button>
             <Button
               asChild
@@ -41,7 +36,7 @@ export function Deadrot() {
               variant="outline"
               className="border-gunmetal font-display uppercase tracking-widest text-bone hover:border-hellfire hover:text-hellfire"
             >
-              <Link href="/assets">See the war assets</Link>
+              <Link href="/youtube">Watch the builds</Link>
             </Button>
           </div>
         </div>

@@ -89,14 +89,14 @@ test.describe("funnel analytics", () => {
     );
   }
 
-  test("home hero 'Buy Skills Pro' fires pricing_cta_click", async ({ page }) => {
+  test("home hero tracks the build channel", async ({ page }) => {
     await ready(page, "/");
     await page
-      .getByRole("link", { name: /buy skills pro/i })
+      .getByRole("link", { name: /watch builds/i })
       .first()
       .click();
     await expect.poll(() => readEvents(page)).toContainEqual({
-      name: "pricing_cta_click",
+      name: "channel_click",
       props: { location: "home_hero" },
     });
   });

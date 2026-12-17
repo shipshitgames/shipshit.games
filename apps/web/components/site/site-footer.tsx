@@ -16,7 +16,7 @@ const LINKS: {
   event?: AnalyticsEventName;
   platform?: string;
 }[] = [
-  { label: "Games", href: "/games" },
+  { label: "Games & apps", href: "/#releases" },
   { label: "Factions", href: "/factions" },
   { label: "Build Log", href: "/log" },
   { label: "Pricing", href: "/pricing" },
@@ -25,7 +25,7 @@ const LINKS: {
   { label: "Newsletter", href: "/#newsletter" },
   { label: "Docs ↗", href: "https://docs.shipshit.games", ext: true, event: "community_click", platform: "docs" },
   { label: "Legal", href: "/legal" },
-  { label: "Play (DEADROT) ↗", href: "https://deadrot.com", ext: true, event: "community_click", platform: "deadrot" },
+  { label: "Game Studio MCP", href: "/#mcp" },
   { label: "GitHub ↗", href: "https://github.com/shipshitgames", ext: true, event: "community_click", platform: "github" },
   { label: "v0 scaffolder ↗", href: "https://github.com/shipshitdev/v0", ext: true, event: "community_click", platform: "v0" },
   { label: "Skills ↗", href: "https://github.com/shipshitgames/skills", ext: true, event: "community_click", platform: "skills" },
@@ -40,8 +40,7 @@ export function SiteFooter() {
           Ship <span className="text-blood">Shit</span> Games
         </div>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-ash">
-          The studio building the <a href="https://deadrot.com" className="text-bone underline decoration-gunmetal underline-offset-2 hover:decoration-blood">DEADROT</a> universe
-          live with AI. We ship games in public and sell the monthly Studio Pass.
+          Independent games and iOS apps built in public with AI agents.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs font-bold uppercase tracking-widest">
           {LINKS.map((l) =>
