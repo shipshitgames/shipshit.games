@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { Eyebrow } from "@/components/site/eyebrow";
 import { PageSection } from "@/components/site/page-section";
 import { EventGlyph } from "@/components/log/event-feed";
 import { utcDay } from "@/components/log/event-feed-utils";

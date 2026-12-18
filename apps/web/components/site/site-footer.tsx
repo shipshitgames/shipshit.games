@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { FlaggedPromo } from "@/components/site/flagged-promo";
 import { TrackedLink } from "@/components/site/tracked-link";
 import type { AnalyticsEventName } from "@/lib/analytics";
 
@@ -19,10 +18,10 @@ const LINKS: {
   { label: "Games & apps", href: "/#releases" },
   { label: "Factions", href: "/factions" },
   { label: "Build Log", href: "/log" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Assets", href: "/assets" },
   { label: "YouTube", href: "/youtube" },
   { label: "Newsletter", href: "/#newsletter" },
+  { label: "Deadrot ↗", href: "https://deadrot.com", ext: true, event: "community_click", platform: "deadrot" },
   { label: "Docs ↗", href: "https://docs.shipshit.games", ext: true, event: "community_click", platform: "docs" },
   { label: "Legal", href: "/legal" },
   { label: "Game Studio MCP", href: "/#mcp" },
@@ -65,7 +64,6 @@ export function SiteFooter() {
             )
           )}
         </div>
-        <FlaggedPromo />
         <p className="mt-8 text-[0.65rem] uppercase tracking-widest text-gunmetal">
           © Ship Shit Games · Building in public · MIT where noted
         </p>

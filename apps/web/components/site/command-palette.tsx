@@ -33,10 +33,10 @@ const PAGES = [
   { label: "Assets", href: "/assets" },
   { label: "Build Log", href: "/log" },
   { label: "Videos", href: "/youtube" },
-  { label: "Studio Pass", href: "/pricing" },
 ] as const;
 
 const EXTERNAL = [
+  { label: "Deadrot", href: "https://deadrot.com", icon: Flame },
   { label: "GitHub", href: "https://github.com/shipshitgames", icon: GitBranch },
   { label: "Docs", href: "https://docs.shipshit.games", icon: BookOpen },
 ] as const;
