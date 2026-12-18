@@ -2,6 +2,15 @@
 
 last_verified: 2026-07-22
 
+## Mobile direction (2026-12-18)
+
+Deadrot ships standalone mobile games. Use Unreal for 3D action and native
+SwiftUI for narrative games and readers. The web hub supports discovery and
+downloads. Browser games are being decommissioned. Verify gameplay in the
+iPhone build separately from launch art, web previews and engine tests.
+Last Signal is a SwiftUI app in the Deadrot repository at `apps/last-signal`.
+Its chapter consumes the reusable narrative runtime from the studio engine.
+
 ## What this is
 The studio/tooling monorepo (Turborepo + Bun), GitHub
 `shipshitgames/shipshit.games`.
