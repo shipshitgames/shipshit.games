@@ -24,7 +24,11 @@
       "types": "./src/gym/file-persistence.ts",
       "default": "./src/gym/file-persistence.ts"
     },
-    "./assets-manifest.schema.json": "./src/assets/assets-manifest.schema.json"
+    "./assets-manifest.schema.json": "./src/assets/assets-manifest.schema.json",
+    "./narrative": {
+      "types": "./src/narrative/index.ts",
+      "default": "./src/narrative/index.ts"
+    }
   },
   "files": [
     "CANONICAL-ENGINE.md",
