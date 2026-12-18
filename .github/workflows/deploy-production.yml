@@ -148,33 +148,44 @@ jobs:
 
           web=false; api=false; app=false; docs=false
 
-          # Repo-wide infra (lockfile / root manifests / tooling) can affect any
-          # build -> redeploy everything to avoid shipping a stale surface.
-          if matches '^(bun\.lock|package\.json|turbo\.json|tsconfig[^/]*\.json)$'; then
-            web=true; api=true; app=true; docs=true
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "${FORCE_ALL:-false}" != "true" ] && (
+            [ "${FORCE_API:-false}" = "true" ] ||
+            [ "${FORCE_WEB:-false}" = "true" ] ||
+            [ "${FORCE_APP:-false}" = "true" ] ||
+            [ "${FORCE_DOCS:-false}" = "true" ]
+          ); then
+            # Targeted manual hotfix dispatch: deploy only the explicitly forced
+            # surfaces instead of pulling in unrelated changes since the last tag.
+            echo "Targeted workflow_dispatch — deploying only explicitly requested surfaces."
+            [ "${FORCE_API:-false}" = "true" ] && api=true
+            [ "${FORCE_WEB:-false}" = "true" ] && web=true
+            [ "${FORCE_APP:-false}" = "true" ] && app=true
+            [ "${FORCE_DOCS:-false}" = "true" ] && docs=true
+          else
+            # Repo-wide infra (lockfile / root manifests / tooling) can affect any
+            # build -> redeploy everything to avoid shipping a stale surface.
+            if matches '^(bun\.lock|package\.json|turbo\.json|tsconfig[^/]*\.json)$'; then
+              web=true; api=true; app=true; docs=true
+            fi
+
+            # Shared workspace packages fan out to their consumers. The mapping is
+            # intentionally OVER-broad (a redundant build is cheap; shipping a
+            # stale bundle is not). `assets` has no package.json — it's consumed by
+            # relative-path import, which never touches bun.lock — so it MUST be
+            # listed explicitly or a token change would silently skip the frontends.
+            matches '^packages/shared/' && { web=true; api=true; app=true; docs=true; }
+            matches '^packages/(ui|engine|ressources|tester|assets)/' && { web=true; app=true; }
+            matches '^packages/assetgen/' && api=true
+
+            # Per-surface sources.
+            matches '^apps/web/' && web=true
+            matches '^apps/app/' && app=true
+            matches '^apps/docs/' && docs=true
+            matches '^(apps/api/|docker/)' && api=true
+
+            # Force inputs (workflow_dispatch) override detection.
+            [ "${FORCE_ALL:-false}" = "true" ] && { web=true; api=true; app=true; docs=true; }
           fi
-
-          # Shared workspace packages fan out to their consumers. The mapping is
-          # intentionally OVER-broad (a redundant build is cheap; shipping a
-          # stale bundle is not). `assets` has no package.json — it's consumed by
-          # relative-path import, which never touches bun.lock — so it MUST be
-          # listed explicitly or a token change would silently skip the frontends.
-          matches '^packages/shared/' && { web=true; api=true; app=true; docs=true; }
-          matches '^packages/(ui|engine|ressources|tester|assets)/' && { web=true; app=true; }
-          matches '^packages/assetgen/' && api=true
-
-          # Per-surface sources.
-          matches '^apps/web/' && web=true
-          matches '^apps/app/' && app=true
-          matches '^apps/docs/' && docs=true
-          matches '^(apps/api/|docker/)' && api=true
-
-          # Force inputs (workflow_dispatch) override detection.
-          [ "${FORCE_ALL:-false}" = "true" ] && { web=true; api=true; app=true; docs=true; }
-          [ "${FORCE_API:-false}" = "true" ] && api=true
-          [ "${FORCE_WEB:-false}" = "true" ] && web=true
-          [ "${FORCE_APP:-false}" = "true" ] && app=true
-          [ "${FORCE_DOCS:-false}" = "true" ] && docs=true
 
           {
             echo "web=$web"
