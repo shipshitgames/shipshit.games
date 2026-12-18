@@ -28,6 +28,16 @@ export function Deadrot() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
+              <a href="https://deadrot.com" target="_blank" rel="noreferrer">
+                Visit deadrot.com ↗
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="xl"
+              variant="outline"
+              className="border-gunmetal font-display uppercase tracking-widest text-bone hover:border-hellfire hover:text-hellfire"
+            >
               <Link href="/assets">Explore the sprites</Link>
             </Button>
             <Button

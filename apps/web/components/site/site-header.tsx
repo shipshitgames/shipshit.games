@@ -15,7 +15,6 @@ const NAV = [
   { label: "Assets", href: "/assets" },
   { label: "Build Log", href: "/log" },
   { label: "Videos", href: "/youtube" },
-  { label: "Studio Pass", href: "/pricing" },
 ] as const;
 
 const MCP = { label: "MCP", href: "/#mcp" } as const;
