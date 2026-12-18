@@ -14,6 +14,7 @@ const NAV = [
   { label: "Factions", href: "/factions" },
   { label: "Assets", href: "/assets" },
   { label: "Build Log", href: "/log" },
+  { label: "Game design", href: "/game-design" },
   { label: "Videos", href: "/youtube" },
 ] as const;
 

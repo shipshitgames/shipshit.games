@@ -1,0 +1,37 @@
+---
+title: Design Vocabulary
+description: Plain sentences and game design terms for asking an agent or a teammate for a better game.
+---
+
+# Design Vocabulary
+
+The full vocabulary lives at
+[shipshit.games/game-design](https://shipshit.games/game-design). Search it by
+what you would normally say, such as "it's boring" or "the lighting is bad".
+Each entry gives the sentence to use, the terms, a reference game and a check.
+
+## Downloads
+
+- [Spreadsheet (.xlsx)](https://shipshit.games/game-design/vocabulary.xlsx), with a brief to fill in
+- [CSV](https://shipshit.games/game-design/vocabulary.csv), phrasebook only
+
+## Write a request
+
+> In [game], when [moment], I want to feel [feeling], like [game I know]. It's right when I can see [result].
+
+1. Name one moment, not the whole game.
+2. Name a reference and the one thing to take from it.
+3. Finish with a check that anyone can see pass or fail.
+
+## Use it with an agent
+
+The `gamespeak` skill looks at your game, asks about what you mean and writes the brief:
+
+```bash
+bunx skills add shipshitgames/skills --skill gamespeak
+```
+
+## Update it
+
+Edit `apps/web/lib/game-design/vocabulary.ts` and change `UPDATED`. The page,
+the spreadsheet and the CSV are all built from that file.
