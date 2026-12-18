@@ -6,10 +6,11 @@
  * provenance lightbox driven by the filtered list.
  */
 import Image from "next/image";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState } from "react";
 
+import { FilterPill, FilterRow } from "@/components/site/filter-pills";
 import type { AssetIndexEntry, AssetKind } from "@/lib/content/types";
-import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 import { AssetLightbox } from "./asset-lightbox";
 import {
   FACTION_LABELS,
@@ -32,20 +33,6 @@ interface Filters {
   game: string | null;
   kind: AssetKind | null;
   faction: FactionGroup | null;
-}
-
-let browserHydrated = false;
-
-function subscribeHydration(callback: () => void) {
-  if (!browserHydrated) {
-    browserHydrated = true;
-    queueMicrotask(callback);
-  }
-  return () => {};
-}
-
-function getHydrationSnapshot() {
-  return browserHydrated;
 }
 
 function matches(entry: AssetIndexEntry, filters: Filters): boolean {
@@ -74,11 +61,7 @@ export function AssetBrowser({
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   // Flipped after mount so e2e can wait for interactivity deterministically.
-  const hydrated = useSyncExternalStore(
-    subscribeHydration,
-    getHydrationSnapshot,
-    () => false
-  );
+  const hydrated = useHydrated();
 
   const filtered = useMemo(
     () => assets.filter((entry) => matches(entry, filters)),
@@ -206,47 +189,5 @@ export function AssetBrowser({
         onNavigate={setActiveIndex}
       />
     </div>
-  );
-}
-
-function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-baseline gap-2">
-      <span className="w-16 shrink-0 font-display text-[11px] font-bold uppercase tracking-[0.3em] text-ash">
-        {label}
-      </span>
-      {children}
-    </div>
-  );
-}
-
-function FilterPill({
-  label,
-  count,
-  active,
-  onClick,
-}: {
-  label: string;
-  count: number;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-bold uppercase tracking-widest transition-colors",
-        active
-          ? "border-blood bg-blood text-bone"
-          : "border-gunmetal bg-coal text-ash hover:border-hellfire hover:text-bone"
-      )}
-    >
-      {label}
-      <span className={cn("font-mono text-[10px]", active ? "text-bone/80" : "text-ash/70")}>
-        {count}
-      </span>
-    </button>
   );
 }

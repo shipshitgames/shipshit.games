@@ -19,6 +19,7 @@ const LINKS: {
   { label: "Factions", href: "/factions" },
   { label: "Build Log", href: "/log" },
   { label: "Assets", href: "/assets" },
+  { label: "Game design", href: "/game-design" },
   { label: "YouTube", href: "/youtube" },
   { label: "Newsletter", href: "/#newsletter" },
   { label: "Deadrot ↗", href: "https://deadrot.com", ext: true, event: "community_click", platform: "deadrot" },

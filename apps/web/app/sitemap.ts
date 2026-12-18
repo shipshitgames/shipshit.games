@@ -10,6 +10,7 @@ const STATIC_ROUTES = [
   "/factions",
   "/assets",
   "/log",
+  "/game-design",
   "/youtube",
   "/pricing",
   "/legal",

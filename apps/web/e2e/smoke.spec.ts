@@ -9,6 +9,7 @@ const PUBLIC_ROUTES = [
   "/youtube",
   "/legal",
   "/log",
+  "/game-design",
   "/factions",
   "/factions/the-pyre",
 ];
