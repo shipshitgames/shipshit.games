@@ -42,7 +42,11 @@ Scope: this entire `shipshitgames` repository.
 - Do not add shipped Deadrot assets here; write them to `../deadrotcom/packages/assets`.
 - Do not move `packages/assetgen` into Deadrot; keep it as the studio CLI product.
 - Do not treat runtime package copies in this repo as the Deadrot shipping source of truth unless the user explicitly says otherwise.
-- Keep React in UI overlays and app shells; keep gameplay loops imperative and Three.js-centered.
+- Ship games as standalone mobile downloads. Use Unreal for 3D action and
+  native SwiftUI for narrative and reading apps. Verify the actual iPhone build.
+- React and Three.js guidance applies to existing browser tools and legacy
+  clients only. Do not start new browser games. Keep original artwork for
+  reference while replacing legacy visuals with approved mobile assets.
 - Do not commit secrets, `.env` files, generated `dist`, `node_modules`, or local editor state.
 - Inspect `git status` before edits and commit only the requested scope.
 
