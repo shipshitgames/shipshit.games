@@ -34,17 +34,13 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.onPrimary}"
-pixelArt:
-  medium: "medium-chunky pixel art"
-  gridHeight: "110px"
-  rendering: "visible square pixels"
-  shading: "ordered dithering"
+houseStyle:
+  medium: "test comic ink"
   palette: "void, blood, bone, hellfire; toxic only for Scourge assets"
-  references: "DOOM sprites"
 gameArtDirection:
   shared:
-    medium: "medium-chunky high-detail pixel art"
-    renderRules: "nearest-neighbor scaling"
+    medium: "test comic ink"
+    renderRules: "bold contours"
     paletteRules: "void and blood"
   scourge-survivors:
     camera: "first-person billboard sprites"
@@ -55,14 +51,20 @@ assetgen:
     - "test negative"
   perGameFraming:
     shared: "test shared framing"
+  perGameCamera:
+    shared: "test shared camera"
+  framedKinds: ["sprite"]
+  cameraKinds: ["pickup"]
   kindMap:
     sprite: "test sprite"
   scourgeRule:
     trigger: "\\bscourge\\b"
     flags: "i"
     clause: "test parasite takeover using {colors.toxic}"
+    hostKinds: ["sprite"]
+    materialKinds: ["prop"]
+    materialClause: "test surface infection"
   gradeParams:
-    pixelGrid: 110
     blackPoint: "{colors.void}"
     softGrade:
       strength: 0.18
@@ -135,7 +137,7 @@ test("runTokens writes all generated token artifacts without an assets catalog",
     tokensJson.components["button-primary"].backgroundColor,
     "#c1121f",
   );
-  assert.equal(tokensJson.assetgen.gradeParams.pixelGrid, 110);
+  assert.equal(tokensJson.houseStyle.medium, "test comic ink");
   assert.deepEqual(tokensJson.assetgen.gradeParams.softGrade, {
     strength: 0.18,
     valueRange: [0.04, 0.9],
@@ -157,7 +159,7 @@ test("runTokens rejects DESIGN.md without the authored assetgen canon", async ()
 version: "9.9.9"
 colors:
   primary: "#c1121f"
-pixelArt:
+houseStyle:
   palette: "void, blood, bone"
 ---
 `,

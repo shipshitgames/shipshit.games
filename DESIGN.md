@@ -1,10 +1,10 @@
 ---
-version: "0.1.0"
+version: "0.2.0"
 name: "Ship Shit Games"
 description: >-
   Studio-side visual identity for shipshit.games: a brutal public game-studio
   cockpit, built from black metal, ember light, bone text, blood-red actions,
-  and medium-chunky DOOM-grade pixel art.
+  and clean comic-book / cel-shaded ink game art.
 colors:
   primary: "#c1121f"
   onPrimary: "#f4efe6"
@@ -130,17 +130,16 @@ components:
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
     padding: "4px 8px"
-pixelArt:
-  medium: "high-detail medium-chunky pixel art"
-  gridHeight: "110px"
-  rendering: "visible square pixels, hard edges, no anti-aliasing"
-  shading: "ordered dithering, subtle dark outline, hellfire rim light"
+houseStyle:
+  medium: "clean comic-book / cel-shaded ink"
+  rendering: "bold black contours, flat readable value blocks, hard graphic shadows"
+  exclusions: "pixel art, halftone, stipple, speckle, smooth 3D, photorealism"
   palette: "void, coal, gunmetal, blood, rust, bone, hellfire; toxic only for Scourge assets"
-  references: "Blasphemous, Dead Cells, remastered 1990s DOOM sprites"
+  canon: "deadrotcom/apps/lore/content/Universe/Style-Bible.md"
 gameArtDirection:
   shared:
-    medium: "medium-chunky high-detail pixel art for generated game assets"
-    renderRules: "nearest-neighbor scaling, lossless hard edges, ordered dithering, no anti-aliasing"
+    medium: "clean comic-book / cel-shaded ink for generated game assets"
+    renderRules: "bold ink contours, flat readable value blocks, controlled grime, cutout-ready edges"
     paletteRules: "void/coal/gunmetal bodies, blood/rust grime, bone highlights, hellfire rim light"
   scourge-survivors:
     camera: "first-person billboard sprites, front-facing full-body enemies and pickups"
@@ -159,7 +158,7 @@ gameArtDirection:
     read: "profile silhouettes readable at courier-lane speed"
   rothulk:
     camera: "side-on platformer sprites"
-    read: "chunky poses, traversal hazards, and Scourge bio-ship silhouettes"
+    read: "bold poses, traversal hazards, and Scourge bio-ship silhouettes"
 artBible:
   materialGrammar:
     - "blackened iron, gunmetal plating, burnt bone, ash, rust, clotted blood, cracked stone, torn cloth, parasite-chitin, ruptured flesh, and old machine grafts"
@@ -167,108 +166,68 @@ artBible:
     - "Scourge material always shows takeover: invasive seams, tendrils, breach cores, chitin over stolen host matter, and growths consuming flesh, bone, metal, or mycelium"
   lightingGrammar:
     - "one readable low hellfire key or rim light, not cinematic void-only spotlighting"
-    - "sprites need flatter fuller light than hero plates so pixel cutouts do not collapse into speckle"
+    - "sprites need flatter fuller light than hero plates so cutouts keep clean flat value shapes"
     - "UI and texture work should use practical ember highlights and hard contrast, not soft neon bloom"
   silhouetteGrammar:
     - "silhouette first: one readable primary mass, one to three distinctive protrusions, and clear negative space around limbs, barrels, wings, or tendrils"
     - "prefer squat, brutal, industrial proportions over elegant, pretty, superhero, or chibi anatomy"
     - "small-game assets must still read by role before detail: enemy, pickup, projectile, weapon, tile, HUD state, or cover subject"
   assetTypeDirection:
-    sprite: "full subject visible, strong outline, stable transparent cutout, flatter fuller lighting, readable from gameplay distance"
-    texture: "tileable hard-edged material sample with no focal character, no horizon, and no painted concept-scene lighting"
-    ui: "hard industrial HUD chrome, bone text, blood/hellfire action states, toxic green only for Scourge infection state"
-    fx: "short-lived readable impact shape with hellfire, blood, smoke, or Scourge toxic bio-glow; no cyan/magenta sci-fi bloom"
-    cover: "hero plate may be moodier than sprites, but still uses the same palette, parasite grammar, and pixel-fidelity cues"
-  negativePromptSet:
-    - "smooth 3D render"
-    - "rendered 3D model"
-    - "photorealistic"
-    - "photographic"
-    - "anti-aliased smooth edges"
-    - "airbrushed"
-    - "painted concept art"
-    - "blurry"
-    - "hi-fi render"
-    - "cel-shaded cartoon"
-    - "anime"
-    - "cute"
-    - "chibi"
-    - "slender elegant graceful proportions"
-    - "symmetrical pretty anatomy"
-    - "clean plate-armor fantasy knight"
-    - "medieval robes capes or swords"
-    - "clean minimal sci-fi"
-    - "superhero proportions"
-    - "soft diffuse even lighting"
-    - "bright daylight"
-    - "pastel colors"
-    - "rainbow saturation"
-    - "cool blue or teal grade"
-    - "magenta cyan or any neon glow"
-    - "clean white background"
-    - "background scenery or landscape"
-    - "multiple characters"
-    - "text watermark or logo"
-    - "UI frames or HUD"
-    - "cropped or close-up framing that hides the silhouette"
+    sprite: "Isolate the complete subject in each requested view, with a bold outer contour, clear limb gaps, consistent scale, aligned anchors and generous cutout margins on a plain field; run one hard low hellfire rim down one side; Pyre units read as a forward wedge, Warden units as a planted square"
+    texture: "Fill the tile edge to edge with a seamless material repeat, broad wear and local seams, even exposure across joins, no perimeter stroke, figure, horizon or baked directional light"
+    ui: "Build inked panels with hard offset shadows, clear bone-white or near-black text areas, blood selection marks and distinct state shapes, leaving type areas empty unless lettering itself is requested"
+    icon: "Centre a single compact emblem with generous clear space, a distinctive outer shape and open counters, legible at thumbnail size without lettering"
+    fx: "Shape the requested effect as a compact burst, arc or smoke mass with a clear origin, readable direction and clean negative space around the active edge"
+    projectile: "Show a distinct leading tip and tapered wake along the travel axis, or a tight directional flare at the muzzle for a flash, isolated against a plain field"
+    pickup: "Isolate a collectible with a recognisable function, a strong silhouette and a bone-white edge accent visible at play distance, with clear space for extraction"
+    cover: "Stage the requested hero or faction group as a single dominant mass against near-black with a hard low rim and quiet space for separately set title art"
+    map: "Draw connected regions, lanes, entrances and choke points first, separate terrain by value, distinguish control with faction marks and preserve room for live labels"
+    weapon: "Centre one complete weapon with a readable grip, working end and one signature detail, isolated on a plain field with no hands or figure"
+    viewmodel: "Show one weapon held in first person, off-centre, with armoured hands and forearms gripping correctly and the muzzle pointing away from the viewer into the scene, clear space around it for extraction"
+    prop: "Isolate one arena object with a grounded base, a strong outer contour and a clear read of whether it blocks, breaks or decorates"
   referenceSlots:
-    style: "lore/Art/style-refs/{game}.webp - rendering style, palette, pixel grid, and lighting only"
-    silhouette: "lore/Art/silhouettes/{game}/{id}.webp - approved role shape when a specific enemy, weapon, pickup, or unit must stay consistent"
-    palette: "lore/Art/grade/doom.gpl - fixed DOOM ramp for pixelize and palette-lock checks"
+    style: "reviewed comic-ink master from assetgen.referenceImages - ink, value blocks, palette, and lighting only"
+    silhouette: "approved role shape when a specific enemy, weapon, pickup, or unit must stay consistent"
+    palette: "lore/Art/grade/doom.gpl - fixed DOOM ramp for palette checks and legacy pixel tools"
     source: "validated input image for edits or expansions; do not invent a replacement reference when a reviewed source exists"
 assetgen:
   styleSuffix: >-
-    high-detail PIXEL ART game asset on a visible chunky pixel grid (medium chunky,
-    roughly a 110px-tall sprite when the asset is a sprite), bold hand-placed
-    pixels with hard crisp edges and NO anti-aliasing, ordered dithered shading,
-    silhouette-first readable shape with a subtle dark outline, heavy materials
-    made from blackened iron, gunmetal, burnt bone, ash, rust, clotted blood,
-    cracked stone, torn cloth, parasite-chitin, ruptured flesh, and old machine
-    grafts, one readable low hellfire key or rim light from one side (hellfire
-    {colors.hellfire} into blood-hot {colors.bloodHot}) with fuller flatter
-    sprite lighting so cutouts do not collapse into speckle, fixed limited DOOM
-    palette of {colors.void}/{colors.coal}/{colors.gunmetal} bodies with
-    {colors.blood}/{colors.rust} grime and {colors.bone} highlights, toxic
-    {colors.toxic} only for Scourge infection, breach cores, parasite nodes, and
-    host takeover, premium modern pixel-art (Blasphemous, Dead Cells) crossed
-    with remastered 1990s DOOM sprites, detailed but not noisy, no neon, no
-    text, no watermark, no UI unless the requested asset is UI, single subject
-    unless the prompt requests a tile or interface set, near-black background
-    for previews, it MUST read as chunky pixel art made of visible square pixels,
-    NOT a smooth 3D render, NOT photorealistic, NOT anti-aliased, NOT painted
-    concept art
+    Clean comic-book ink with cel-shaded value blocks, decisive black strokes
+    at structural edges, crisp shapes, solid flat fills and hard flat shadows.
+    Make the intended read clear at game scale. Colours: near-black
+    {colors.void} and gunmetal grey {colors.gunmetal} for dark masses, bone-white
+    {colors.bone} for strong light, blood red {colors.blood} and rust brown
+    #8a4b2a for wear, orange {colors.hellfire} for heat. Group grime into
+    broad deliberate marks. Reserve toxic green {colors.toxic} exclusively for
+    Scourge breach organs
   negativePrompts:
+    - "pixel art"
+    - "square pixel grid"
+    - "pixel fonts"
+    - "dithering"
+    - "halftone dots"
+    - "stipple"
+    - "speckle noise"
+    - "dotted light artifacts"
+    - "particle glitter"
+    - "photorealism"
     - "smooth 3D render"
-    - "rendered 3D model"
-    - "photorealistic"
-    - "photographic"
-    - "anti-aliased smooth edges"
-    - "airbrushed"
-    - "painted concept art"
-    - "blurry"
-    - "hi-fi render"
-    - "cel-shaded cartoon"
+    - "airbrushed modelling"
+    - "painterly blur"
+    - "lens bokeh"
+    - "soft diffuse lighting"
+    - "glossy plastic"
+    - "clean minimalist sci-fi"
+    - "ornate fantasy armour"
     - "anime"
-    - "cute"
     - "chibi"
-    - "slender elegant graceful proportions"
-    - "symmetrical pretty anatomy"
-    - "clean plate-armor fantasy knight"
-    - "medieval robes capes or swords"
-    - "clean minimal sci-fi"
-    - "superhero proportions"
-    - "soft diffuse even lighting"
-    - "bright daylight"
-    - "pastel colors"
+    - "pastels"
     - "rainbow saturation"
     - "cool blue or teal grade"
-    - "magenta cyan or any neon glow"
-    - "clean white background"
-    - "background scenery or landscape"
-    - "multiple characters"
-    - "text watermark or logo"
-    - "UI frames or HUD"
-    - "cropped or close-up framing that hides the silhouette"
+    - "magenta or cyan glow"
+    - "neon bloom"
+    - "watermarks"
+    - "unsolicited lettering or logos"
   perGameFraming:
     scourge-survivors: "first-person game billboard sprite, full body, readable at FPS combat distance, front/side/back views when requested"
     deadlane: "top-down or high-angle lane-defense sprite, silhouette readable from above"
@@ -276,7 +235,20 @@ assetgen:
     starblight: "side-on or top-down arcade space-shooter sprite, crisp readable silhouette against void"
     redline: "side-on runner sprite, profile silhouette readable at courier-lane speed"
     rothulk: "side-on platformer sprite, profile silhouette, clear traversal pose"
+    brawl: "side-on or three-quarter trench-fighter sprite, full body, stance and weapon readable at arena distance"
+    warline: "compact faction unit marker, silhouette readable at strategy-map scale"
     shared: "game asset"
+  perGameCamera:
+    scourge-survivors: "seen from first-person height"
+    deadlane: "seen from a high angle above the lane"
+    pactfall: "seen from an isometric three-quarter angle"
+    starblight: "seen side-on or from directly above"
+    redline: "seen side-on"
+    rothulk: "seen side-on"
+    brawl: "seen side-on or from a three-quarter angle"
+    warline: "seen from directly above"
+  framedKinds: ["sprite", "sprite-anim", "pose-reference"]
+  cameraKinds: ["projectile", "pickup", "prop"]
   kindMap:
     texture: "seamless tileable texture"
     sprite: "game sprite"
@@ -287,49 +259,37 @@ assetgen:
     pickup: "pickup sprite"
     cover: "website or game cover plate"
     map: "map tile or encounter layout"
-  assetTypeDirection:
-    sprite: "full subject visible, transparent-cutout ready, strong outline, flatter fuller lighting than hero art, readable from gameplay distance"
-    texture: "tileable material sample, no character, no horizon, no scene depth, hard pixel edges and repeat-safe grime"
-    ui: "hard industrial HUD chrome, bone text space, blood and hellfire states, toxic green only for Scourge infection or breach telemetry"
-    icon: "centered object silhouette, no text, simple readable material contrast, transparent-cutout ready"
-    fx: "compact animated impact shape, readable in 50-120ms, hellfire/blood/smoke or Scourge toxic bio-glow only when canon allows"
-    projectile: "small high-contrast projectile silhouette with visible travel direction and no background scene"
-    pickup: "readable collectible silhouette with one clear gameplay affordance and no decorative scenery"
-    cover: "single hero subject or faction tableau, moodier than sprites but still palette-locked and pixel-forward"
-    map: "topology-first layout, clear lanes/chokepoints/cover, material palette locked to game faction and biome"
-  referenceSlots:
-    style: "lore/Art/style-refs/{game}.webp"
-    silhouette: "lore/Art/silhouettes/{game}/{id}.webp"
-    palette: "lore/Art/grade/doom.gpl"
-    source: "validated source image supplied for this generation or edit"
+    weapon: "weapon asset"
+    viewmodel: "first-person weapon viewmodel"
+    prop: "arena prop"
+  # Paths are relative to the Deadrot repo. Redline, Rothulk, and Warline have no
+  # suitable reviewed master yet, so they stay unbound instead of borrowing a wrong one.
   referenceImages:
-    scourge-survivors: "lore/Art/style-refs/scourge-survivors.webp"
-    deadlane: "lore/Art/style-refs/deadlane.webp"
-    pactfall: "lore/Art/style-refs/pactfall.webp"
-    starblight: "lore/Art/style-refs/starblight.webp"
-    redline: "lore/Art/style-refs/redline.webp"
-    rothulk: "lore/Art/style-refs/rothulk.webp"
-    shared: "lore/Art/style-refs/scourge-survivors.webp"
+    scourge-survivors: "packages/assets/masters/art/style-tests/comic-v01/scourge-foe-master-lineup-comic-v01.png"
+    deadlane: "packages/assets/masters/art/style-tests/comic-v01/warden-defense-comic-illustration-v01.png"
+    pactfall: "packages/assets/masters/art/style-tests/comic-v01/human-character-master-lineup-comic-v01.png"
+    brawl: "packages/assets/masters/art/style-tests/comic-v01/pyre-assault-comic-illustration-v01.png"
+    starblight: "packages/assets/masters/sprites/starblight/hull-language-v01/hull-silhouette-sheet-v01.png"
+    shared: "packages/assets/masters/art/style-tests/comic-v01/cartoon-combat-splash-v01.png"
   scourgeRule:
-    trigger: "\\bscourge\\b"
+    trigger: "(?<!\\b(?:non|anti|no|not|without|against|against the|kill|killing|killing the)[\\s-]+)\\bscourge\\b(?![\\s-]+survivors\\b)"
+    hostKinds: ["sprite", "sprite-anim", "pose-reference", "cover"]
+    materialKinds: ["texture", "fx", "projectile", "pickup", "weapon", "viewmodel", "prop"]
+    materialClause: >-
+      Scourge matter reads as infection: invasive tendrils and black chitin
+      over stolen bone or metal, toxic green ({colors.toxic}) only at small
+      breach cores; keep the requested asset itself as the subject
     flags: "i"
     clause: >-
       Scourge subjects must read as one parasite army wearing conquered host
       races: ruptured host flesh, invasive tendrils, embedded toxic-green
       ({colors.toxic}) breach cores, black chitin over stolen bone/metal, fused
-      wreckage or machinery; vary host family among flesh, chitin, mycelial,
+      wreckage or machinery; use one host family per subject: flesh, chitin, mycelial,
       machine-graft, bone-titan, or voidship; never a standalone generic demon
       or alien; if it lacks this grammar it is only a monster, not the Scourge
   gradeParams:
-    pixelGrid: 110
-    downscale: "box"
-    nearestFilter: true
-    dither: "ordered"
-    antialias: false
-    hardRemap: true
     targetPalette: "doom"
     palettePath: "lore/Art/grade/doom.gpl"
-    outline: "subtle-dark"
     preserveEmissive: true
     blackPoint: "{colors.void}"
     encode: "webp-lossless"
@@ -342,7 +302,7 @@ assetgen:
       exampleLimit: 8
     cutout:
       tool: "rembg"
-      order: "after-generate-before-downscale"
+      order: "after-generate-before-resize"
   providers:
     default: "openai"
     size: "1024x1536"
@@ -355,14 +315,14 @@ assetgen:
       seed: null
       negativeMode: "fold"
       styleRef: "image_refs"
-      styleRefNote: "match rendering style, lighting, palette, and pixel fidelity from the reference image; generate the new subject described in the prompt"
+      styleRefNote: "match rendering style, ink contours, flat value blocks, lighting, and palette from the reference image; ignore its subject, layout and lettering; generate the new subject described in the prompt"
     fal:
       model: "fal-ai/flux/dev"
       image_size: "square_hd"
       guidance_scale: 3.5
       num_inference_steps: 28
       seed: 42
-      negativeMode: "param"
+      negativeMode: "fold"
       styleRef: "redux"
       image_prompt_strength: 0.18
       styleRefNote: "reference controls style, palette, and lighting only; prompt controls the new subject"
@@ -386,14 +346,18 @@ shipshit.games is the maker surface. Use the same brutal palette, but bias UI
 toward work surfaces, terminals, agent logs, tool panels, sprite previews, and
 public build-in-progress proof.
 
-### Pixel Art Style
+### Comic Ink Style
 
-Use high-detail medium-chunky pixel art when showing generated game assets,
-DEADROT proof, sprites, icons, or pipeline output. The target read is premium
-modern pixel art crossed with remastered 1990s DOOM: visible square pixels,
-lossless hard edges, ordered dithered shading, readable silhouettes, subtle dark
-outlines, and a low hellfire rim-light. Avoid smooth 3D renders, photorealism,
-painted concept art, anime, cute/chibi proportions, and neon cyan/magenta glow.
+Use clean comic-book / cel-shaded ink for generated game assets, DEADROT proof,
+sprites, icons, and pipeline output: bold black contours, flat readable value
+blocks, hard graphic shadows, controlled grime, and a low hellfire rim light.
+Avoid pixel art, halftone, stipple, speckle, smooth 3D renders, photorealism,
+anime, cute/chibi proportions, and neon cyan/magenta glow.
+
+The Deadrot Style Bible owns this direction, including the rules for panels,
+insets, sound words, and captions. This file carries only what the generator
+needs. Existing pixel sprites are temporary scaffolding until they are replaced;
+the `pixelize` tools remain available to maintain them.
 
 ### DOOM Art Bible
 
@@ -404,22 +368,21 @@ decorative.
 
 Lighting should use one practical hellfire key or rim light with hard contrast.
 Hero plates can be moodier, but gameplay sprites need fuller and flatter light
-so the pixel cutout stays readable after palette locking and alpha cleanup.
+so the cutout stays readable after palette grading and alpha cleanup.
 
 Silhouettes come before detail. Every asset should keep one readable primary
 mass, a few distinctive protrusions, and clear negative space around limbs,
 barrels, wings, blades, or tendrils. At small size, the player should read the
 role before the surface detail.
 
-Asset-type direction lives in the `artBible.assetTypeDirection` and
-`assetgen.assetTypeDirection` front matter. Sprites prioritize transparent
+Asset-type direction lives in the `artBible.assetTypeDirection` front matter. Sprites prioritize transparent
 cutouts and gameplay readability; textures prioritize repeat-safe material;
 UI prioritizes industrial HUD chrome; FX prioritizes short-lived impact shapes;
 cover plates can be more dramatic while staying palette-locked.
 
-Reference slots are explicit. Use style references for rendering style, lighting,
-palette, and pixel fidelity; silhouette references only when a role shape has
-already been approved; the DOOM palette file for pixelize grading; and the
+Reference slots are explicit. Use style references for ink, value
+blocks, lighting, and palette; silhouette references only when a role shape has
+already been approved; the DOOM palette file for palette checks; and the
 validated source image when editing or expanding existing art.
 
 ### Game Art Direction
@@ -463,8 +426,8 @@ asset previews. Avoid neon, pastel, glossy SaaS blue, and clean sci-fi cyan.
   strong section rhythm, and tool-like panels instead of soft marketing cards.
 - Product and docs surfaces can use grids, but keep them industrial and direct.
   Prefer hard dividers, compact rows, and scannable labels.
-- Asset previews should preserve pixelated rendering with nearest-neighbor
-  scaling and stable square/portrait frames.
+- Asset previews use smooth scaling for comic-ink art and nearest-neighbor scaling
+  only for legacy pixel sprites, in stable square/portrait frames.
 
 ## Elevation & Depth
 
@@ -475,7 +438,7 @@ states, warnings, and selected sprite or game artifacts.
 ## Shapes
 
 Use hard geometry. `rounded.sm` is the default; `rounded.none` is correct for
-HUD chrome, terminal panes, and pixel-art frames. Avoid pills, bubbly corners,
+HUD chrome, terminal panes, and art frames. Avoid pills, bubbly corners,
 large soft cards, and clean futuristic glass.
 
 ## Components
@@ -484,13 +447,13 @@ large soft cards, and clean futuristic glass.
 - **button-secondary:** coal background, hellfire text, hard 2px radius.
 - **card:** coal surface, bone title/text, gunmetal border, compact spacing.
 - **terminal:** void background, ash mono text, hard border, no decorative glow.
-- **asset-preview:** pixelated rendering, dark matte background, stable frame,
-  no smoothing or blurred drop shadow.
+- **asset-preview:** dark matte background, stable frame, no blurred drop shadow;
+  pixelated rendering only for legacy pixel sprites.
 
 ## Do's and Don'ts
 
-**Do:** use Oswald + Inter; lead with void, blood, hellfire, gunmetal, bone; make
-pixel art visibly pixelated; keep studio UI utilitarian; use ember glow only
+**Do:** use Oswald + Inter; lead with void, blood, hellfire, gunmetal, bone; keep
+comic contours crisp and value shapes flat; keep studio UI utilitarian; use ember glow only
 when something is active, dangerous, selected, or hot.
 
 **Don't:** use magenta/cyan neon, pastel gradients, soft pill controls, glossy

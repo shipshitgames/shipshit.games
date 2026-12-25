@@ -123,7 +123,7 @@ export function seedAssetCatalog(): AssetCatalog {
             prompt:
               "Scourge melee swarm creature wearing a ruptured rot-flesh host, hunched parasite frame, black chitin over raw muscle, blade-like forearms, invasive tendrils, toxic-green breach cores, wet gore and exposed sinew",
             references: [
-              { slot: "style", path: "lore/Art/style-refs/{game}.webp" },
+              { slot: "style", path: "packages/assets/masters/art/style-tests/comic-v01/cartoon-combat-splash-v01.png" },
               { slot: "palette", path: "lore/Art/grade/doom.gpl" },
             ],
             note: "Entity prompt used by the per-game sprite matrix.",
@@ -143,7 +143,7 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "compact chunky pixel-art blood impact splatter, clotted dark red droplets, hard-edged readable burst shape, transparent background",
+              "compact comic-ink blood impact splatter, clotted dark red droplets, bold black contour, flat readable burst shape, plain near-black background",
             references: [{ slot: "palette", path: "lore/Art/grade/doom.gpl" }],
           },
         ],
@@ -158,7 +158,7 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "short-lived chunky pixel-art hellfire ember burst, orange-to-blood-hot sparks, smoky black edges, transparent background",
+              "short-lived comic-ink hellfire ember burst, flat orange-to-blood-hot flame shapes, solid black smoke edges, plain near-black background",
             references: [{ slot: "palette", path: "lore/Art/grade/doom.gpl" }],
           },
         ],
@@ -175,7 +175,7 @@ export function seedAssetCatalog(): AssetCatalog {
             prompt:
               "Scourge breach core HUD icon, toxic-green parasite node inside blackened gunmetal frame, bone tick marks, no text",
             references: [
-              { slot: "style", path: "lore/Art/style-refs/scourge-survivors.webp" },
+              { slot: "style", path: "packages/assets/masters/art/style-tests/comic-v01/cartoon-combat-splash-v01.png" },
               { slot: "palette", path: "lore/Art/grade/doom.gpl" },
             ],
           },
@@ -191,9 +191,9 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "Pyre sidearm weapon pickup, chunky pixel-art black iron pistol, blood-red grip wrap, hellfire muzzle heat, readable silhouette, transparent background",
+              "Pyre sidearm weapon pickup, bold-contour black iron pistol, blood-red grip wrap, hellfire muzzle heat, readable silhouette, plain near-black background",
             references: [
-              { slot: "style", path: "lore/Art/style-refs/scourge-survivors.webp" },
+              { slot: "style", path: "packages/assets/masters/art/style-tests/comic-v01/cartoon-combat-splash-v01.png" },
               { slot: "palette", path: "lore/Art/grade/doom.gpl" },
               { slot: "source", note: "Use a validated source image when editing or expanding an approved weapon tier sheet." },
             ],
@@ -210,9 +210,9 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "seamless chunky pixel-art arena floor texture, blackened iron plates, rust seams, ash scratches, no horizon, repeat-safe grime",
+              "seamless cel-shaded arena floor texture, flat blackened iron plates, inked rust seams, sparse ash scratches, no horizon, repeat-safe grime",
             references: [
-              { slot: "style", path: "lore/Art/style-refs/scourge-survivors.webp" },
+              { slot: "style", path: "packages/assets/masters/art/style-tests/comic-v01/cartoon-combat-splash-v01.png" },
               { slot: "palette", path: "lore/Art/grade/doom.gpl" },
             ],
           },
@@ -228,9 +228,9 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "Scourge breach node prop, parasite growth consuming stolen metal and bone, invasive tendrils, toxic-green core, chunky pixel-art transparent cutout",
+              "Scourge breach node prop, parasite growth consuming stolen metal and bone, invasive tendrils, toxic-green core, clean comic-ink cutout edges, plain near-black background",
             references: [
-              { slot: "style", path: "lore/Art/style-refs/scourge-survivors.webp" },
+              { slot: "style", path: "packages/assets/masters/art/style-tests/comic-v01/cartoon-combat-splash-v01.png" },
               { slot: "palette", path: "lore/Art/grade/doom.gpl" },
             ],
           },

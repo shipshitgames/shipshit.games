@@ -101,7 +101,7 @@ export function GameHero({ game, lore }: { game: Game; lore: GameLore | null }) 
             <div className="relative aspect-[1200/630] overflow-hidden rounded-md border border-gunmetal bg-void">
               <Image
                 src={game.coverPath}
-                alt={`${game.title} pixel art cover`}
+                alt={`${game.title} cover art`}
                 fill
                 sizes="(min-width: 1024px) 420px, 100vw"
                 className="object-cover [image-rendering:pixelated]"

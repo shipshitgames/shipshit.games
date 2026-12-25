@@ -1,7 +1,7 @@
 # @shipshitgames/assetgen
 
 DOOM-grade asset generation for Ship Shit Games. One enforced pipeline:
-**prompt + `lore/DESIGN.md` DOOM-suffix → provider → post-process/optimize → `assets.json` with license provenance → hot preview.**
+**prompt + `DESIGN.md` house style suffix → provider → post-process/optimize → `assets.json` with license provenance → hot preview.**
 
 This is the engine behind the studio generator surfaces. It runs from the CLI
 today; the desktop/app surfaces can wrap the same core later.
@@ -270,7 +270,7 @@ Default (non-draft) generation is byte-for-byte unchanged.
 
 `assetgen matrix` generates the **per-game sprite variant matrix** from the canon
 roster in Deadrot's `@shipshitgames/assets` package. It expands every `(entity × intended
-game)` cell, builds a per-game prompt (`promptBase` + game framing + DOOM suffix),
+game)` cell, builds a per-game prompt (`promptBase` + game framing + house style suffix),
 generates, writes the render into the assets package at
 `entities/<id>/<game>.webp`, and records the path back into the catalog's
 `variants`. Swap the provider to fill the identical paths with real art.
@@ -810,10 +810,11 @@ source images in the asset package or lore/art review area when they are needed
 to reproduce a promoted asset.
 
 ## Style
-Every prompt is suffixed with the DOOM canon from `lore/DESIGN.md` and framed per game.
-All six games are covered: scourge-survivors (FPS billboard) / deadlane (TD top-down) /
+Every image prompt gets the locked comic-ink house style from the root `DESIGN.md`
+and a per-game framing. Pixel tools (`pixelize`, `import-aseprite --pixelize`) are
+opt-in and exist to maintain legacy pixel sprites. Covered games: scourge-survivors (FPS billboard) / deadlane (TD top-down) /
 pactfall (MOBA iso) / starblight (arcade) / redline (runner side-on) / rothulk
-(platformer side-on), plus `shared`. Output is trimmed, optionally sized, encoded to
+(platformer side-on) / brawl (arena side-on) / warline (strategy map), plus `shared`. Output is trimmed, optionally sized, encoded to
 `.webp`. Single-asset mode can upsert into a target game's local
 `src/assets/assets.json` when `--repo` is provided; Deadrot games should prefer
 the shared package manifest. Matrix mode writes into the Deadrot

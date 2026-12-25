@@ -54,7 +54,7 @@ export function Deadrot() {
         <div className="relative aspect-[1600/759] w-full overflow-hidden border border-gunmetal/70 bg-coal shadow-[0_28px_70px_rgba(0,0,0,0.72)]">
           <Image
             src={DEADROT_KEY_ART}
-            alt="Landscape pixel art Deadrot key art"
+            alt="Deadrot key art"
             fill
             sizes="(min-width: 1024px) 700px, 100vw"
             className="object-cover [image-rendering:pixelated]"

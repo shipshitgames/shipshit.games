@@ -18,11 +18,17 @@ interface AssetgenConfig {
   paletteLine: string;
   negativePrompts: string[];
   perGameFraming: Record<string, string>;
+  perGameCamera: Record<string, string>;
+  framedKinds: string[];
+  cameraKinds: string[];
   kindMap: Record<string, string>;
   scourgeRule: {
     trigger: string;
     flags: string;
     clause: string;
+    hostKinds: string[];
+    materialKinds: string[];
+    materialClause: string;
   };
   gradeParams: JsonObject;
   referenceImages: Record<string, string>;
@@ -107,7 +113,7 @@ function buildTokenArtifacts(opts: {
     spacing: objectMap(opts.design.spacing),
     elevation,
     components,
-    pixelArt: objectMap(opts.design.pixelArt),
+    houseStyle: objectMap(opts.design.houseStyle),
     gameArtDirection: objectMap(opts.design.gameArtDirection),
     artBible: { ...artBible, assetTypeDirection, referenceSlots },
     assetgen,
@@ -137,19 +143,33 @@ function buildTokenArtifacts(opts: {
     `export const REFERENCE_SLOTS: Record<string, string> = ${JSON.stringify(referenceSlots, null, 2)};\n\n` +
     `export const NEGATIVE_PROMPTS: string[] = ${JSON.stringify(assetgen.negativePrompts, null, 2)};\n\n` +
     `export const GAME_FRAMING: Record<string, string> = ${JSON.stringify(assetgen.perGameFraming, null, 2)};\n\n` +
+    `export const GAME_CAMERA: Record<string, string> = ${JSON.stringify(assetgen.perGameCamera, null, 2)};\n\n` +
+    `/** Kinds that show a whole figure and take the full game framing. */\n` +
+    `export const FRAMED_KINDS: string[] = ${JSON.stringify(assetgen.framedKinds)};\n\n` +
+    `/** Kinds that only need the game's viewing angle. Every other kind gets no framing. */\n` +
+    `export const CAMERA_KINDS: string[] = ${JSON.stringify(assetgen.cameraKinds)};\n\n` +
     `export const KIND_MAP: Record<string, string> = ${JSON.stringify(assetgen.kindMap, null, 2)};\n\n` +
-    `export const SCOURGE_RULE = { pattern: /${assetgen.scourgeRule.trigger}/${assetgen.scourgeRule.flags}, clause: ${JSON.stringify(fold(assetgen.scourgeRule.clause))} };\n\n` +
+    `export const SCOURGE_RULE = { pattern: /${assetgen.scourgeRule.trigger}/${assetgen.scourgeRule.flags}, clause: ${JSON.stringify(fold(assetgen.scourgeRule.clause))}, hostKinds: ${JSON.stringify(assetgen.scourgeRule.hostKinds)}, materialClause: ${JSON.stringify(fold(assetgen.scourgeRule.materialClause))}, materialKinds: ${JSON.stringify(assetgen.scourgeRule.materialKinds)} };\n\n` +
     `export const GRADE_PARAMS = ${JSON.stringify(assetgen.gradeParams, null, 2)} as const;\n\n` +
     `export const STYLE_REF: Record<string, string> = ${JSON.stringify(assetgen.referenceImages, null, 2)};\n\n` +
     `export const PROVIDER_SETTINGS = ${JSON.stringify(assetgen.providers, null, 2)} as const;\n\n` +
-    `/** Compose a generation prompt from the subject, asset kind, game framing, and design suffix. */\n` +
+    `function gameFraming(game: string, kind: string): string {\n` +
+    `  if (FRAMED_KINDS.includes(kind)) return GAME_FRAMING[game] ?? GAME_FRAMING.shared ?? "";\n` +
+    `  if (CAMERA_KINDS.includes(kind)) return GAME_CAMERA[game] ?? "";\n` +
+    `  return "";\n` +
+    `}\n\n` +
+    `/** Host anatomy for depicted hosts, surface infection for objects, nothing for UI, icons, and maps. */\n` +
+    `function scourgeDirection(prompt: string, kind: string): string {\n` +
+    `  if (!SCOURGE_RULE.pattern.test(prompt)) return "";\n` +
+    `  if (SCOURGE_RULE.hostKinds.includes(kind)) return SCOURGE_RULE.clause;\n` +
+    `  return SCOURGE_RULE.materialKinds.includes(kind) ? SCOURGE_RULE.materialClause : "";\n` +
+    `}\n\n` +
+    `/** Compose a generation prompt: subject, kind, framing, direction, house style, then exclusions once. */\n` +
     `export function buildPrompt(opts: { prompt: string; game: string; kind: string }): string {\n` +
-    `  const framing = GAME_FRAMING[opts.game] ?? GAME_FRAMING.shared;\n` +
     `  const kind = KIND_MAP[opts.kind] ?? opts.kind;\n` +
     `  const assetDirection = ASSET_TYPE_DIRECTION[opts.kind] ?? "";\n` +
-    `  const scourge = SCOURGE_RULE.pattern.test(opts.prompt) ? SCOURGE_RULE.clause : "";\n` +
-    `  const parts = [opts.prompt, kind, framing, assetDirection, STYLE_SUFFIX].filter(Boolean);\n` +
-    `  if (scourge) parts.push(scourge);\n` +
+    `  const parts = [opts.prompt, kind, gameFraming(opts.game, opts.kind), assetDirection, STYLE_SUFFIX, scourgeDirection(opts.prompt, opts.kind)].filter(Boolean);\n` +
+    `  parts.push("Avoid: " + NEGATIVE_PROMPTS.join(", "));\n` +
     `  return parts.join(". ") + ".";\n` +
     `}\n`;
 
@@ -201,7 +221,7 @@ function buildTokenArtifacts(opts: {
         spacing: objectMap(opts.design.spacing),
         elevation: objectMap(opts.design.elevation),
         components,
-        pixelArt: objectMap(opts.design.pixelArt),
+        houseStyle: objectMap(opts.design.houseStyle),
         gameArtDirection: objectMap(opts.design.gameArtDirection),
         assetgen,
       },
@@ -271,18 +291,24 @@ export async function runTokens(opts: RunTokensOptions = {}): Promise<TokensResu
 function buildAssetgenConfig(design: JsonObject, colors: Record<string, string>): AssetgenConfig {
   const authored = requiredObject(deepResolve(design.assetgen, colors), "assetgen");
   const authoredRule = requiredObject(authored.scourgeRule, "assetgen.scourgeRule");
-  const pixelArt = requiredObject(design.pixelArt, "pixelArt");
+  const houseStyle = requiredObject(design.houseStyle, "houseStyle");
 
   return {
     styleSuffix: requiredString(authored.styleSuffix, "assetgen.styleSuffix"),
-    paletteLine: requiredString(pixelArt.palette, "pixelArt.palette"),
+    paletteLine: requiredString(houseStyle.palette, "houseStyle.palette"),
     negativePrompts: requiredStringArray(authored.negativePrompts, "assetgen.negativePrompts"),
     perGameFraming: requiredStringMap(authored.perGameFraming, "assetgen.perGameFraming"),
+    perGameCamera: requiredStringMap(authored.perGameCamera, "assetgen.perGameCamera"),
+    framedKinds: requiredStringArray(authored.framedKinds, "assetgen.framedKinds"),
+    cameraKinds: requiredStringArray(authored.cameraKinds, "assetgen.cameraKinds"),
     kindMap: requiredStringMap(authored.kindMap, "assetgen.kindMap"),
     scourgeRule: {
       trigger: requiredString(authoredRule.trigger, "assetgen.scourgeRule.trigger"),
       flags: requiredString(authoredRule.flags, "assetgen.scourgeRule.flags"),
       clause: requiredString(authoredRule.clause, "assetgen.scourgeRule.clause"),
+      hostKinds: requiredStringArray(authoredRule.hostKinds, "assetgen.scourgeRule.hostKinds"),
+      materialKinds: requiredStringArray(authoredRule.materialKinds, "assetgen.scourgeRule.materialKinds"),
+      materialClause: requiredString(authoredRule.materialClause, "assetgen.scourgeRule.materialClause"),
     },
     gradeParams: requiredObject(authored.gradeParams, "assetgen.gradeParams"),
     referenceImages: requiredStringMap(authored.referenceImages, "assetgen.referenceImages"),

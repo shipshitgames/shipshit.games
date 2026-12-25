@@ -111,7 +111,7 @@ export function GameCard({
         >
           <Image
             src={game.coverPath}
-            alt={`${game.title} pixel art cover`}
+            alt={`${game.title} cover art`}
             fill
             sizes="160px"
             className="object-cover [image-rendering:pixelated] transition duration-500 group-hover:scale-105"
@@ -153,7 +153,7 @@ export function GameCard({
         <div className={`relative overflow-hidden bg-void ${featured ? "aspect-[16/8]" : "aspect-[1200/630]"}`}>
           <Image
             src={game.coverPath}
-            alt={`${game.title} pixel art cover`}
+            alt={`${game.title} cover art`}
             fill
             sizes={featured ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"}
             className="object-cover [image-rendering:pixelated] transition duration-500 group-hover:scale-105"
