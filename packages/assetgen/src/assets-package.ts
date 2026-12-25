@@ -143,7 +143,7 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "compact comic-ink blood impact splatter, clotted dark red droplets, bold black contour, flat readable burst shape, plain near-black background",
+              "compact comic-ink blood impact splatter, clotted dark red droplets, bold black contour, flat readable burst shape, transparent background",
             references: [{ slot: "palette", path: "lore/Art/grade/doom.gpl" }],
           },
         ],
@@ -158,7 +158,7 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "short-lived comic-ink hellfire ember burst, flat orange-to-blood-hot flame shapes, solid black smoke edges, plain near-black background",
+              "short-lived comic-ink hellfire ember burst, flat orange-to-blood-hot flame shapes, solid black smoke edges, transparent background",
             references: [{ slot: "palette", path: "lore/Art/grade/doom.gpl" }],
           },
         ],
@@ -191,7 +191,7 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "Pyre sidearm weapon pickup, bold-contour black iron pistol, blood-red grip wrap, hellfire muzzle heat, readable silhouette, plain near-black background",
+              "Pyre sidearm weapon pickup, bold-contour black iron pistol, blood-red grip wrap, hellfire muzzle heat, readable silhouette, transparent background",
             references: [
               { slot: "style", path: "packages/assets/masters/art/style-tests/comic-v01/cartoon-combat-splash-v01.png" },
               { slot: "palette", path: "lore/Art/grade/doom.gpl" },
@@ -228,7 +228,7 @@ export function seedAssetCatalog(): AssetCatalog {
           {
             id: "base",
             prompt:
-              "Scourge breach node prop, parasite growth consuming stolen metal and bone, invasive tendrils, toxic-green core, clean comic-ink cutout edges, plain near-black background",
+              "Scourge breach node prop, parasite growth consuming stolen metal and bone, invasive tendrils, toxic-green core, clean comic-ink cutout edges, transparent background",
             references: [
               { slot: "style", path: "packages/assets/masters/art/style-tests/comic-v01/cartoon-combat-splash-v01.png" },
               { slot: "palette", path: "lore/Art/grade/doom.gpl" },

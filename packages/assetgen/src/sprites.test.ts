@@ -193,3 +193,18 @@ test("transparentizeEdgeBackground keys near-black background but keeps the subj
   assert.equal(at(1, 1).a, 0, "near-black background corner should be transparent");
   assert.ok((at(32, 32).a ?? 0) > 0, "subject center should remain opaque");
 });
+
+test("transparentizeEdgeBackground keeps black ink on an image that is already cut out", async () => {
+  // A black contour around a bone fill, delivered with real transparency.
+  const ink = await sharp({ create: { width: 32, height: 32, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 1 } } }).png().toBuffer();
+  const fill = await sharp({ create: { width: 24, height: 24, channels: 4, background: { r: 233, g: 227, b: 214, alpha: 1 } } }).png().toBuffer();
+  const source = await sharp({ create: { width: 64, height: 64, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: ink, left: 16, top: 16 }, { input: fill, left: 20, top: 20 }])
+    .png()
+    .toBuffer();
+
+  const { at } = await rawPixels(await transparentizeEdgeBackground(source));
+  assert.equal(at(1, 1).a, 0, "margin should stay transparent");
+  assert.equal(at(17, 32).a, 255, "black contour should survive");
+  assert.equal(at(32, 32).a, 255, "fill should survive");
+});

@@ -195,3 +195,13 @@ function fakeProcess(opts: {
     kill() {},
   };
 }
+
+test("buildCodexAssetInstruction matches the background and content rules to the asset", () => {
+  const texture = buildCodexAssetInstruction("iron floor", "/tmp/out.png", { kind: "texture", background: "opaque" });
+  assert.match(texture, /fully opaque/);
+  assert.doesNotMatch(texture, /transparent background|single subject/);
+
+  const ui = buildCodexAssetInstruction("pause menu", "/tmp/out.png", { kind: "ui", background: "transparent" });
+  assert.match(ui, /transparent background/);
+  assert.doesNotMatch(ui, /no text|UI, border/);
+});

@@ -13,6 +13,7 @@ import {
   defaultProviderForKind,
   generateAsset,
   generateCodex,
+  imageBackground,
   generateOpenAi,
   meshyClient,
   openAiAssetMeta,
@@ -447,4 +448,23 @@ test("runModelTask rejects a GLB url outside the provider CDN allowlist (SSRF gu
     runModelTask(meshyClient, "a golem", { ...MODEL_OPTS, model: "meshy" }, { fetchImpl, getKeyImpl: () => "fake-key" }),
     /not an allowed download domain/,
   );
+});
+
+test("only frame-filling kinds request an opaque background", async () => {
+  for (const kind of ["texture", "cover", "map"]) assert.equal(imageBackground(kind), "opaque", kind);
+  for (const kind of ["sprite", "icon", "ui", "weapon", undefined]) assert.equal(imageBackground(kind), "transparent", kind);
+
+  let sent: { kind?: string; background?: string } = {};
+  await generateCodex(
+    "iron floor",
+    { size: "64x64", kind: "texture" },
+    {
+      runCodexCliImpl: async (opts) => {
+        sent = { kind: opts.kind, background: opts.background };
+        await writeFile(opts.outPath, "png");
+        return { command: "codex", args: [], output: "", exitCode: 0 };
+      },
+    },
+  );
+  assert.deepEqual(sent, { kind: "texture", background: "opaque" });
 });
