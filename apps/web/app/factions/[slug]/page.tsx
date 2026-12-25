@@ -153,7 +153,7 @@ function GamesList({ faction }: { faction: FactionEntry }) {
               <div className="relative aspect-[1200/630] overflow-hidden bg-void">
                 <Image
                   src={game.coverPath}
-                  alt={`${game.title} pixel art cover`}
+                  alt={`${game.title} cover art`}
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover [image-rendering:pixelated] transition duration-500 group-hover:scale-105"

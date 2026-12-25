@@ -1,6 +1,6 @@
 ---
 name: sprite-concept-batches
-description: Build reviewable Deadrot/Ship Shit Games concept prompt batches for sprites, weapons, textures, props, UI, FX, pickups, maps, and other asset-generation work. Use when planning or writing asset prompts, prompt collections, reference-backed generations, or gpt-image-2/Codex/fal batch instructions that must preserve the documented pixel-art canon.
+description: Build reviewable Deadrot/Ship Shit Games concept prompt batches for sprites, weapons, textures, props, UI, FX, pickups, maps, and other asset-generation work. Use when planning or writing asset prompts, prompt collections, reference-backed generations, or gpt-image-2/Codex/fal batch instructions that must preserve the locked comic-ink canon.
 ---
 
 # Sprite Concept Batches
@@ -25,23 +25,23 @@ Use the structured prompt format:
 Task: Generate one <asset kind> for <game>.
 Main subject: <specific entity/object/material/UI state>.
 Composition: <camera/view/sheet/frame/readability requirements>.
-Style: <pixel-art canon, palette, lighting, parasite/faction rules>.
+Style: <comic-ink house style, palette, lighting, parasite/faction rules>.
 References: <slot -> path, or slot -> needed source>.
-Negative: no text, watermark, smooth 3D, photorealism, anti-aliasing, neon cyan/magenta, cute/chibi, generic monster drift.
+Negative: <only exclusions specific to this request; assetgen adds the house list. Outside assetgen, copy NEGATIVE_PROMPTS from style.generated.ts once>.
 ```
 
 Preserve these rules:
 
 - Scourge assets must read as host takeover: ruptured host material, invasive growth, tendrils, breach cores, parasite grammar.
-- Toxic green belongs only to Scourge infection, breach cores, parasite nodes, and host takeover.
-- Pyre/Warden/non-Scourge assets stay in black, bone, blood red, hellfire orange, rust, and gunmetal.
-- Gameplay sprites need fuller/flatter lighting than hero plates so pixel cutouts stay readable.
+- Toxic green belongs only to Scourge breach cores and nodes, used sparingly.
+- Pyre/Warden/non-Scourge assets stay in black, bone, blood red, hellfire orange, rust, and gunmetal. Wardens may add sparse worn hazard-yellow stencils.
+- Gameplay sprites need fuller/flatter lighting than hero plates so cutouts stay readable.
 
 ## Reference Slots
 
 Name references by slot:
 
-- `style`: rendering style, lighting, palette, pixel fidelity.
+- `style`: rendering style, lighting, palette, ink contours, and value blocks.
 - `silhouette`: approved role shape or pose.
 - `palette`: DOOM/palette-lock file.
 - `source`: validated input image for edits, expansions, or tier-sheet continuity.

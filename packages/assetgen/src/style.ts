@@ -8,6 +8,9 @@ export {
   PALETTE_LINE,
   NEGATIVE_PROMPTS,
   GAME_FRAMING,
+  GAME_CAMERA,
+  FRAMED_KINDS,
+  CAMERA_KINDS,
   ASSET_TYPE_DIRECTION,
   KIND_MAP,
   REFERENCE_SLOTS,
@@ -18,11 +21,6 @@ export {
   buildPrompt,
 } from "./style.generated.ts";
 
-import { STYLE_SUFFIX } from "./style.generated.ts";
-
-/** @deprecated Use STYLE_SUFFIX — kept as an alias for older imports. */
-export const DOOM_SUFFIX = STYLE_SUFFIX;
-
 // Short human label per game view — CLI help + the studio matrix view only.
 // Not canon, not generated (no asset-gen meaning); lives here by hand.
 export const GAME_VIEW: Record<string, string> = {
@@ -32,4 +30,6 @@ export const GAME_VIEW: Record<string, string> = {
   starblight: "arcade",
   redline: "runner side-on",
   rothulk: "platformer side-on",
+  brawl: "arena side-on",
+  warline: "strategy map",
 };

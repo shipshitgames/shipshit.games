@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /**
- * Full-bleed pixel-art backdrop for a marketing section: a covered image dimmed
+ * Full-bleed illustrated backdrop for a marketing section: a covered image dimmed
  * behind dual gradient scrims so foreground copy stays legible. Shared by the
  * home-page sections (moved out of app/page.tsx).
  */

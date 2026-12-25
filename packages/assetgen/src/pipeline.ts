@@ -210,7 +210,7 @@ export async function generateOne(opts: GenerateOneOptions): Promise<GenerateOne
   const fullPrompt = await runStep(opts, "prompt", "build prompt", async () => {
     const promptText = opts.promptForBuild ?? opts.prompt;
     if (isAudioKind(opts.kind)) return buildAudioPrompt({ prompt: promptText, kind: opts.kind });
-    // 3D models (issue #20) drive mesh providers (Meshy/Tripo); the 2D pixel-art
+    // 3D models (issue #20) drive mesh providers (Meshy/Tripo); the 2D comic-ink
     // style suffix would fight a 3D generator, so feed the raw prompt through.
     if (opts.kind === "model" || opts.kind === "3d") return promptText;
     return buildPrompt({ prompt: promptText, game: opts.game, kind: opts.kind });

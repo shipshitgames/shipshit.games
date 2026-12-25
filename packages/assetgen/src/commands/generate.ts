@@ -474,7 +474,7 @@ function printGenerateUsage(): void {
   console.error(
     "usage:\n" +
       "  assetgen generate --id <id> --prompt <text> [--game <slug>|shared]\n" +
-      "           [--kind sprite|texture|icon|music|sfx|voice|model|3d] [--provider openai|fal|codex|replicate|meshy|tripo|suno|elevenlabs|beatoven|mock]\n" +
+      "           [--kind sprite|texture|icon|ui|fx|pickup|weapon|viewmodel|cover|music|sfx|voice|model|3d] [--provider openai|fal|codex|replicate|meshy|tripo|suno|elevenlabs|beatoven|mock]\n" +
       "           [--model <model>] [--size 1024] [--reference <image>|-i <image...>] [--repo <game-repo-path>] [--usage-log <path|off>] [--dry-run]\n" +
       "           [--views front,side,back] [--frames 1] [--fps 8] [--anchor 0.5,1] [--scale 1]\n" +
       "           [--category music|sfx|voice] [--volume 1] [--loop|--no-loop] [--bitrate 128] [--normalize]\n" +
@@ -484,7 +484,7 @@ function printGenerateUsage(): void {
       "           [--license <terms>] [--license-url <url>] [--seed <n>] [--authored] [--edit-kind <label>]\n" +
       "           [--draft]  (stage under src/assets/drafts/; publish later with `assetgen promote`)\n" +
       "  assetgen --id <id> --prompt <text> [--game <slug>|shared]\n" +
-      "           [--kind sprite|texture|icon|music|sfx|voice|model|3d] [--provider openai|fal|codex|replicate|meshy|tripo|suno|elevenlabs|beatoven|mock]\n" +
+      "           [--kind sprite|texture|icon|ui|fx|pickup|weapon|viewmodel|cover|music|sfx|voice|model|3d] [--provider openai|fal|codex|replicate|meshy|tripo|suno|elevenlabs|beatoven|mock]\n" +
       "           [--model <model>] [--size 1024] [--reference <image>|-i <image...>] [--repo <game-repo-path>] [--usage-log <path|off>] [--dry-run]\n" +
       "  assetgen matrix [--game <slug>] [--id <entity>] [--provider mock|openai|fal|codex|replicate]\n" +
       "           [--size 1024] [--only-missing] [--dry-run] [--sync-games] [--assets-dir <path>] [--usage-log <path|off>]\n" +

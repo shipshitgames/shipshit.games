@@ -35,6 +35,10 @@ export interface CodexCliOptions {
    * `-i` as variadic, so references must be appended last.
    */
   referenceImages?: readonly string[];
+  /** Asset kind; UI boards may contain interface elements. */
+  kind?: string;
+  /** Requested background. Defaults to a transparent cutout. */
+  background?: "transparent" | "opaque";
   /** Codex working directory, passed to `codex exec -C`. */
   cwd: string;
   /** PTY process cwd. Defaults to the current process cwd for Bun/node-pty compatibility. */
@@ -54,16 +58,24 @@ export interface CodexCliResult {
   signal?: number | string;
 }
 
-export function buildCodexAssetInstruction(prompt: string, outPath: string): string {
+export interface CodexAssetRules {
+  kind?: string;
+  background?: "transparent" | "opaque";
+}
+
+export function buildCodexAssetInstruction(prompt: string, outPath: string, rules: CodexAssetRules = {}): string {
+  const opaque = rules.background === "opaque";
   return [
     "You are running as @shipshitgames/assetgen's local image provider.",
     "Use gpt-image-2 or the best available image-generation capability.",
     `Create one PNG image and save the final file exactly here: ${outPath}`,
     "",
     "Requirements:",
-    "- transparent background",
-    "- single subject only",
-    "- no text, watermark, UI, border, or extra files",
+    opaque ? "- fully opaque image that fills the frame edge to edge" : "- transparent background",
+    ...(opaque ? [] : ["- single subject only"]),
+    rules.kind === "ui"
+      ? "- no watermark or extra files"
+      : "- no text, watermark, UI, border, or extra files",
     "- if an intermediate image is created elsewhere, copy or convert the final PNG to the exact path above",
     "",
     `Asset prompt: ${prompt}`,
@@ -75,20 +87,24 @@ export function buildCodexExecArgs(
   outPath: string,
   cwd?: string,
   referenceImages: readonly string[] = [],
+  rules: CodexAssetRules = {},
 ): string[] {
   return [
     "exec",
     "--dangerously-bypass-approvals-and-sandbox",
     "--skip-git-repo-check",
     ...(cwd ? ["-C", cwd] : []),
-    buildCodexAssetInstruction(prompt, outPath),
+    buildCodexAssetInstruction(prompt, outPath, rules),
     ...(referenceImages.length > 0 ? ["-i", ...referenceImages] : []),
   ];
 }
 
 export async function runCodexCli(opts: CodexCliOptions): Promise<CodexCliResult> {
   const command = opts.command ?? "codex";
-  const args = buildCodexExecArgs(opts.prompt, opts.outPath, opts.cwd, opts.referenceImages);
+  const args = buildCodexExecArgs(opts.prompt, opts.outPath, opts.cwd, opts.referenceImages, {
+    kind: opts.kind,
+    background: opts.background,
+  });
   const timeoutMs = opts.timeoutMs ?? CODEX_ASSET_TIMEOUT_MS;
 
   if (opts.pty) {

@@ -60,7 +60,7 @@ export function audioMetadata(opts: {
 }
 
 /**
- * Audio direction with NO visual/pixel-art vocabulary — the styled image prompt
+ * Audio direction with NO visual/art-style vocabulary — the styled image prompt
  * (buildPrompt) would poison an audio model, so audio kinds bypass it entirely.
  */
 export function buildAudioPrompt(opts: { prompt: string; kind: string }): string {

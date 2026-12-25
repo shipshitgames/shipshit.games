@@ -256,12 +256,40 @@ function spriteLayout(viewCount: number, frameCount: number): SpriteSheetMetadat
   };
 }
 
+/** Share of transparent border pixels that marks an image as already cut out. */
+const CUTOUT_BORDER_SHARE = 0.5;
+
+/** True when the provider already delivered a cutout, so there is no backdrop left to key. */
+function hasTransparentBorder(data: Buffer, width: number, height: number, channels: number): boolean {
+  let clear = 0;
+  let border = 0;
+  const count = (x: number, y: number) => {
+    border++;
+    if ((data[(y * width + x) * channels + 3] ?? 255) < 8) clear++;
+  };
+  for (let x = 0; x < width; x++) {
+    count(x, 0);
+    count(x, height - 1);
+  }
+  for (let y = 1; y < height - 1; y++) {
+    count(0, y);
+    count(width - 1, y);
+  }
+  return clear / border >= CUTOUT_BORDER_SHARE;
+}
+
+/**
+ * Key an opaque near-black backdrop out from the image edges. An image that is
+ * already cut out is returned as is: flooding in from its transparent margin
+ * would erase the black ink contours of comic art.
+ */
 export async function transparentizeEdgeBackground(input: Buffer): Promise<Buffer> {
   const image = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const data = Buffer.from(image.data);
   const width = image.info.width;
   const height = image.info.height;
   const channels = image.info.channels;
+  if (hasTransparentBorder(data, width, height, channels)) return sharp(input).ensureAlpha().png().toBuffer();
   const total = width * height;
   const visited = new Uint8Array(total);
   const stack: number[] = [];

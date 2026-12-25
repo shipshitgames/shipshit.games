@@ -39,7 +39,7 @@ export function SpriteGallery({
               <div className="flex aspect-square items-center justify-center overflow-hidden border-b border-gunmetal/60 bg-void p-3">
                 <Image
                   src={assetSrc(asset)}
-                  alt={`${asset.name} pixel art asset`}
+                  alt={`${asset.name} game asset`}
                   width={asset.dimensions?.[0] ?? 160}
                   height={asset.dimensions?.[1] ?? 160}
                   className="max-h-full w-auto object-contain [image-rendering:pixelated] transition duration-500 group-hover:scale-105"

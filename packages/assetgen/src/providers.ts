@@ -30,8 +30,18 @@ export { extensionForMediaType } from "./media.ts";
 export { DEFAULT_PROVIDER_BY_KIND, PROVIDER_CATALOG, defaultProviderForKind, providerSupportsKind };
 export type { AssetKind, ProviderDescriptor, ProviderId, ProviderKeyConfig };
 
+/** Kinds that fill the whole frame. Every other image kind is delivered as a cutout. */
+const OPAQUE_KINDS: readonly string[] = ["texture", "cover", "map"];
+
+/** Background to request from providers that can return real transparency. */
+export function imageBackground(kind?: string): "transparent" | "opaque" {
+  return kind !== undefined && OPAQUE_KINDS.includes(kind) ? "opaque" : "transparent";
+}
+
 export interface ProviderOptions {
   size: string;
+  /** Asset kind, so image providers can choose the background and content rules. */
+  kind?: AssetKind;
   model?: string;
   log?: (chunk: string) => void;
   timeoutMs?: number;
@@ -95,12 +105,18 @@ export function openAiImageBody(
   model: string,
   size: string,
   _seed?: number,
+  background: "transparent" | "opaque" = "transparent",
 ): Record<string, unknown> {
-  return { model, prompt, size, background: "transparent", n: 1 };
+  return { model, prompt, size, background, n: 1 };
 }
 
-export function openAiImageEditFields(prompt: string, model: string, size: string): Record<string, string> {
-  return { model, prompt, size, background: "transparent", n: "1" };
+export function openAiImageEditFields(
+  prompt: string,
+  model: string,
+  size: string,
+  background: "transparent" | "opaque" = "transparent",
+): Record<string, string> {
+  return { model, prompt, size, background, n: "1" };
 }
 
 /**
@@ -136,12 +152,12 @@ export async function generateOpenAi(
       ? await fetchImpl("https://api.openai.com/v1/images/edits", {
           method: "POST",
           headers: { authorization: `Bearer ${key}` },
-          body: await openAiImageEditFormData(prompt, model, opts.size, referenceImages),
+          body: await openAiImageEditFormData(prompt, model, opts.size, referenceImages, imageBackground(opts.kind)),
         })
       : await fetchImpl("https://api.openai.com/v1/images/generations", {
           method: "POST",
           headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-          body: JSON.stringify(openAiImageBody(prompt, model, opts.size, opts.seed)),
+          body: JSON.stringify(openAiImageBody(prompt, model, opts.size, opts.seed, imageBackground(opts.kind))),
         });
   if (!res.ok) throw new Error(`OpenAI ${res.status}: ${await res.text()}`);
   const json: any = await res.json();
@@ -157,7 +173,15 @@ export async function generateCodex(
   const dir = await mkdtemp(join(tmpdir(), "assetgen-"));
   const out = join(dir, "out.png");
   const referenceImages = await prepareCodexReferenceImages(opts.referenceImages ?? [], dir);
-  await (deps.runCodexCliImpl ?? runCodexCli)({ prompt, outPath: out, cwd: dir, referenceImages, log: opts.log });
+  await (deps.runCodexCliImpl ?? runCodexCli)({
+    prompt,
+    outPath: out,
+    cwd: dir,
+    referenceImages,
+    kind: opts.kind,
+    background: imageBackground(opts.kind),
+    log: opts.log,
+  });
   // The local Codex agent isn't seed-driven, so a render is never reproducible.
   return imageAsset(await readFile(out), "codex-cli", { model: "codex-cli", reproducible: false });
 }
@@ -167,10 +191,11 @@ async function openAiImageEditFormData(
   model: string,
   size: string,
   referenceImages: readonly string[],
+  background: "transparent" | "opaque",
 ): Promise<FormData> {
   if (referenceImages.length > 16) throw new Error("OpenAI image edits accept at most 16 reference images");
   const form = new FormData();
-  for (const [field, value] of Object.entries(openAiImageEditFields(prompt, model, size))) {
+  for (const [field, value] of Object.entries(openAiImageEditFields(prompt, model, size, background))) {
     form.append(field, value);
   }
   for (const path of referenceImages) {
@@ -640,8 +665,8 @@ async function generateMock(kind: AssetKind, _prompt: string, opts: ProviderOpti
 type GenerateFn = (kind: AssetKind, prompt: string, opts: ProviderOptions) => Promise<GeneratedAsset>;
 
 const GENERATORS: Record<ProviderId, GenerateFn> = {
-  codex: (_kind, prompt, opts) => generateCodex(prompt, opts),
-  openai: (_kind, prompt, opts) => generateOpenAi(prompt, opts),
+  codex: (kind, prompt, opts) => generateCodex(prompt, { ...opts, kind }),
+  openai: (kind, prompt, opts) => generateOpenAi(prompt, { ...opts, kind }),
   fal: (kind, prompt, opts) => generateFalAsset(kind, prompt, opts),
   replicate: (kind, prompt, opts) => generateReplicate(kind, prompt, opts),
   meshy: (_kind, prompt, opts) => runModelTask(meshyClient, prompt, opts),

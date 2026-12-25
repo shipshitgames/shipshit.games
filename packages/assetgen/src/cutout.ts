@@ -1,6 +1,6 @@
 // cutout.ts — optional rembg subject-segmentation cutout, run on the raw provider
 // image BEFORE pixelize box-downscales it (issue #66). DESIGN.md's gradeParams
-// already DECLARE rembg as the cutout tool (after-generate-before-downscale); this
+// already DECLARE rembg as the cutout tool (after-generate-before-resize); this
 // implements it. pixelize's border flood-fill keeps interior darks but struggles
 // when a dark body blends into the void — rembg segments the subject regardless of
 // background. OFF-by-graceful-degradation: when rembg is not installed (or fails),
