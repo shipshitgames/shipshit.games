@@ -59,7 +59,7 @@ interface ReplicateOptions {
 
 export interface AssetGenerateDeps {
   requireAuth: (request: Request) => Promise<AuthenticatedUser | Response>;
-  requireStudioPass: (
+  requireGenerationAccess: (
     auth: AuthenticatedUser,
     request: Request,
   ) => Promise<Response | null>;
@@ -353,8 +353,8 @@ export async function handleAssetGenerate(
 ): Promise<Response> {
   const auth = await deps.requireAuth(request);
   if (auth instanceof Response) return auth;
-  const entitlementFailure = await deps.requireStudioPass(auth, request);
-  if (entitlementFailure) return entitlementFailure;
+  const accessFailure = await deps.requireGenerationAccess(auth, request);
+  if (accessFailure) return accessFailure;
 
   const body = await request
     .json()

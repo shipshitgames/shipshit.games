@@ -3,13 +3,7 @@ import { expect, test } from "bun:test";
 import {
   GAMES,
   GAME_SLUGS,
-  SKILLS_PRO_ONETIME,
-  SKILLS_PRO_ONETIME_FEATURES,
   STATUS_LABELS,
-  STUDIO_PASS,
-  STUDIO_PASS_FEATURES,
-  formatUsd,
-  isActiveSubscriptionStatus,
 } from "./index";
 
 test("every canonical art-target slug exists in the games catalogue", () => {
@@ -86,39 +80,4 @@ test("canon modes stay nested under their public gallery games", () => {
 test("game slugs are unique across the catalogue", () => {
   const slugs = GAMES.map((g) => g.slug);
   expect(new Set(slugs).size).toBe(slugs.length);
-});
-
-test("isActiveSubscriptionStatus only accepts active and trialing", () => {
-  expect(isActiveSubscriptionStatus("active")).toBe(true);
-  expect(isActiveSubscriptionStatus("trialing")).toBe(true);
-  expect(isActiveSubscriptionStatus("canceled")).toBe(false);
-  expect(isActiveSubscriptionStatus("")).toBe(false);
-  expect(isActiveSubscriptionStatus(null)).toBe(false);
-  expect(isActiveSubscriptionStatus(undefined)).toBe(false);
-});
-
-test("formatUsd renders whole and fractional dollars", () => {
-  expect(formatUsd(49)).toBe("$49");
-  expect(formatUsd(29)).toBe("$29");
-  expect(formatUsd(9.5)).toBe("$9.50");
-});
-
-test("STUDIO_PASS founder pricing is internally consistent", () => {
-  expect(STUDIO_PASS.listPriceUsd - STUDIO_PASS.founderDiscountUsd).toBe(STUDIO_PASS.founderPriceUsd);
-  expect(STUDIO_PASS_FEATURES.length).toBeGreaterThan(0);
-});
-
-test("SKILLS_PRO_ONETIME launch pricing is internally consistent", () => {
-  expect(SKILLS_PRO_ONETIME.listPriceUsd - SKILLS_PRO_ONETIME.launchDiscountUsd).toBe(
-    SKILLS_PRO_ONETIME.launchPriceUsd
-  );
-  expect(SKILLS_PRO_ONETIME.interval).toBe("one-time");
-  expect(SKILLS_PRO_ONETIME_FEATURES.length).toBeGreaterThan(0);
-});
-
-test("Skills Pro one-time is games-namespaced and distinct from the Studio Pass sub", () => {
-  expect(SKILLS_PRO_ONETIME.productKey).toBe("games-skills-pro");
-  expect(SKILLS_PRO_ONETIME.priceLookupKey).toContain("shipshitgames");
-  expect(SKILLS_PRO_ONETIME.productKey).not.toBe(STUDIO_PASS.productKey);
-  expect(SKILLS_PRO_ONETIME.priceEnvKey).not.toBe(STUDIO_PASS.priceEnvKey);
 });

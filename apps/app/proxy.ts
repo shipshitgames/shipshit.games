@@ -2,7 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
 // Default-deny: everything is protected unless explicitly listed here.
 // New routes are gated by default — opt a route into public access by adding
-// it below. Stripe webhook ingestion lives exclusively at api.shipshit.games.
+// it below.
 const isPublicRoute = createRouteMatcher([
   "/",
   "/sign-in(.*)",

@@ -1,6 +1,6 @@
 import { db } from "./db";
 
-export type ApiAccessBoundary = "authentication" | "studio-pass";
+export type ApiAccessBoundary = "authentication" | "hosted-generation";
 export type ApiAccessOutcome = "granted" | "denied" | "unavailable";
 
 export interface ApiAccessEventInput {
@@ -35,7 +35,7 @@ export function recordApiAccessEvent(
 }
 
 /**
- * Access decisions must fail closed based on auth/entitlement state, not on
+ * Access decisions must fail closed based on auth/grant state, not on
  * whether the secondary audit write succeeds.
  */
 export async function safelyAuditApiAccess(

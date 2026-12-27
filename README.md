@@ -23,10 +23,10 @@ packages now live in
 
 ## Apps
 
-- `apps/web` - live Next 16 studio site for Skills Pro, DEADROT proof, the asset
-  pipeline, pricing, and public calls to action.
-- `apps/app` - authenticated Studio Pass portal and hosted Asset Lab.
-- `apps/api` - studio billing/webhook, generation, storage, and metadata API.
+- `apps/web` - live Next 16 studio site for DEADROT proof, the asset pipeline, and
+  public calls to action.
+- `apps/app` - sign-in and the hosted Asset Lab.
+- `apps/api` - studio webhook, generation, storage, and metadata API.
 - `apps/docs` - Nextra docs for studio tools, asset generation, ressources,
   shared packages, canon rules, and deployment notes.
 - `apps/cli` - `shipshitgames` / `ssg` command-line entrypoint.

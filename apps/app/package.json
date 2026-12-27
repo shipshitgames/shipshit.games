@@ -17,8 +17,7 @@
     "lucide-react": "1.17.0",
     "next": "16",
     "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "stripe": "^22.2.0"
+    "react-dom": "19.2.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.0",

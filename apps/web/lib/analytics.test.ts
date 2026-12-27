@@ -80,7 +80,7 @@ describe("trackEvent", () => {
     posthog.capture.mockImplementationOnce(() => {
       throw new Error("network down");
     });
-    expect(() => trackEvent("checkout_start")).not.toThrow();
+    expect(() => trackEvent("demo_click")).not.toThrow();
   });
 
   test("no-ops during server-side rendering (no window)", () => {
@@ -88,7 +88,7 @@ describe("trackEvent", () => {
     const saved = (globalThis as { window?: unknown }).window;
     delete (globalThis as { window?: unknown }).window;
     try {
-      trackEvent("pricing_cta_click");
+      trackEvent("community_click");
       expect(posthog.capture).not.toHaveBeenCalled();
     } finally {
       (globalThis as { window?: unknown }).window = saved;
@@ -150,11 +150,11 @@ describe("trackEvent debug mirror", () => {
     process.env.NEXT_PUBLIC_ANALYTICS_DEBUG = "1";
     posthog.__loaded = false; // mirror is independent of PostHog being live.
     trackEvent("video_click", { videoId: "abc123", location: "youtube_latest" });
-    trackEvent("pricing_cta_click", { location: "home_hero" });
+    trackEvent("community_click", { location: "home_hero" });
     const w = (globalThis as { window?: DebugWindow }).window;
     expect(w?.__analyticsEvents).toEqual([
       { name: "video_click", props: { videoId: "abc123", location: "youtube_latest" } },
-      { name: "pricing_cta_click", props: { location: "home_hero" } },
+      { name: "community_click", props: { location: "home_hero" } },
     ]);
   });
 
@@ -171,10 +171,10 @@ describe("trackEvent debug mirror", () => {
     posthog.capture.mockImplementationOnce(() => {
       throw new Error("network down");
     });
-    expect(() => trackEvent("checkout_start", { location: "pricing" })).not.toThrow();
+    expect(() => trackEvent("demo_click", { location: "gallery" })).not.toThrow();
     const w = (globalThis as { window?: DebugWindow }).window;
     expect(w?.__analyticsEvents).toEqual([
-      { name: "checkout_start", props: { location: "pricing" } },
+      { name: "demo_click", props: { location: "gallery" } },
     ]);
   });
 });

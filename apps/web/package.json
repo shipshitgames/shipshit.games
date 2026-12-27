@@ -12,7 +12,6 @@
     "e2e": "playwright test",
     "sync:content": "bun scripts/sync-content.ts",
     "check:content": "bun scripts/sync-content.ts --check",
-    "stripe:provision": "bun scripts/provision-skills-pro-stripe.ts",
     "deps:update": "bunx npm-check-updates -u --cooldown 3h --removeRange && bun install"
   },
   "dependencies": {
@@ -27,7 +26,6 @@
     "posthog-js": "^1.386.8",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "stripe": "^22.2.0",
     "tailwind-merge": "3.6.0",
     "write-excel-file": "4.1.17"
   },

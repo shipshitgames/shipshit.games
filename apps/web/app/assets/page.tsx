@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GAMES } from "@shipshitgames/shared";
 
@@ -94,19 +93,9 @@ export default function AssetsPage() {
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
-                  <Link href="/pricing">
-                    Get Skills Pro
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="xl"
-                  variant="outline"
-                  className="border-gunmetal font-display uppercase tracking-widest text-bone hover:border-hellfire hover:text-hellfire"
-                >
                   <a href="https://docs.shipshit.games/tools/assetgen" target="_blank" rel="noreferrer">
                     Read assetgen docs
+                    <ArrowRight aria-hidden="true" />
                   </a>
                 </Button>
               </div>

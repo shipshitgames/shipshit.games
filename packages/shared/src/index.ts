@@ -3,17 +3,8 @@
  */
 import gamesCatalog from "./games.json";
 
-/** Feature flags — `isEnabled("flag")`. See ./flags and FEATURE_FLAGS.md. */
-export * from "./flags";
-
 /** Shared asset-origin URL helpers for package-relative Deadrot assets. */
 export * from "./assets";
-
-/** Canonical billing and entitlement read model shared by the API and app. */
-export * from "./billing";
-
-/** Canonical member-content access resources and audit outcomes. */
-export * from "./content-access";
 
 /** Lifecycle status of a game in the gallery. */
 export type GameStatus = "finished" | "playable" | "prototype" | "in-dev" | "concept";
@@ -78,66 +69,3 @@ export const GAME_SLUGS = catalog.gameSlugs;
 
 /** The Ship Shit Games catalogue, in gallery order. */
 export const GAMES: Game[] = catalog.games;
-
-/** Studio subscription sold through Stripe and managed in app.shipshit.games. */
-export const STUDIO_PASS = {
-  name: "Studio Pass",
-  shortName: "Studio Pass",
-  productKey: "studio-pass",
-  stripeProductMetadataKey: "studio_pass",
-  tagline: "Skills Pro, hosted SaaS access, the Skool community, and every DEADROT game — one subscription.",
-  listPriceUsd: 49,
-  founderPriceUsd: 29,
-  founderDiscountUsd: 20,
-  interval: "month",
-  defaultCouponId: "STUDIOFOUNDER20",
-  priceLookupKey: "shipshit-studio-pass-49-usd-monthly",
-  priceEnvKey: "STRIPE_STUDIO_PASS_PRICE_ID",
-  couponEnvKey: "STRIPE_STUDIO_PASS_FOUNDER_COUPON_ID",
-} as const;
-
-export const STUDIO_PASS_FEATURES = [
-  "Skills Pro: the agent skills, prompts, QA loops, and shipping workflows behind the studio.",
-  "Hosted SaaS access to the studio labs and generation tools; metered monthly generation credits are on the way.",
-  "Every DEADROT game unlocked on deadrot.com — the games are the proof-of-concept, included with your pass.",
-  "Skool community access is included when the private community opens; founder seats keep their price.",
-  "app.shipshit.games account portal for signed access links, billing, and subscription state.",
-] as const;
-
-/**
- * One-time purchase sold on the shipshit.games games line: the gaming Skills
- * Pro content ONLY (agent skills, prompts, QA loops, shipping workflows).
- * Deliberately narrower than the Studio Pass subscription — no hosted SaaS
- * generation, no DEADROT games, no Skool. Distinct Stripe product from any
- * shipshit.dev/skills (dev) line; identity is games-namespaced.
- */
-export const SKILLS_PRO_ONETIME = {
-  name: "Skills Pro",
-  shortName: "Skills Pro",
-  productKey: "games-skills-pro",
-  stripeProductId: "prod_UeXgHMcvrwmGq9",
-  tagline: "Every agent skill, prompt, and QA loop we use to ship games — yours once, kept forever.",
-  listPriceUsd: 29,
-  launchPriceUsd: 19,
-  launchDiscountUsd: 10,
-  launchMaxRedemptions: 1000,
-  interval: "one-time",
-  defaultCouponId: "SKILLSPRO10",
-  priceLookupKey: "shipshitgames-skills-pro-29-usd",
-  priceEnvKey: "STRIPE_SKILLS_PRO_ONETIME_PRICE_ID",
-  couponEnvKey: "STRIPE_SKILLS_PRO_ONETIME_COUPON_ID",
-} as const;
-
-export const SKILLS_PRO_ONETIME_FEATURES = [
-  "Every game-building agent skill: planning, scaffolding, implementation, review, QA, and ship loops.",
-  "The production prompts and workflows behind DEADROT — copy them, adapt them, ship your own games.",
-  "A one-time purchase you keep forever — no subscription. Skills only: no hosted SaaS generation, no games, no community.",
-] as const;
-
-export function formatUsd(amount: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
-  }).format(amount);
-}
