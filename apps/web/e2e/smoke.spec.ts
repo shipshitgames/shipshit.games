@@ -1,7 +1,6 @@
 import { test, expect, type ConsoleMessage } from "@playwright/test";
 
-// Public, service-free routes. /pricing and /pricing/success need live Stripe
-// and are covered by unit tests, so they are intentionally excluded here.
+// Public, service-free routes.
 const PUBLIC_ROUTES = [
   "/",
   "/games",

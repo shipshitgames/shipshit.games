@@ -56,18 +56,19 @@ model Asset {
 
 /// Mirror of Clerk users, maintained by the Clerk webhook.
 model User {
-  id                      String    @id // Clerk user id
-  email                   String?
-  firstName               String?
-  lastName                String?
-  imageUrl                String?
-  studioPassInternalGrant Boolean   @default(false)
-  createdAt               DateTime  @default(now())
-  updatedAt               DateTime  @updatedAt
-  deletedAt               DateTime?
+  id        String  @id // Clerk user id
+  email     String?
+  firstName String?
+  lastName  String?
+  imageUrl  String?
+  /// Set by an operator to allow hosted generation.
+  generationAccess Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  deletedAt        DateTime?
 }
 
-/// Audit log of every verified webhook delivery (stripe | clerk | github).
+/// Audit log of every verified webhook delivery (clerk | github).
 model WebhookEvent {
   id             String    @id @default(uuid())
   source         String
@@ -89,53 +90,8 @@ model WebhookEvent {
   @@index([receivedAt(sort: Desc)])
 }
 
-/// Canonical durable Studio Pass state. Stripe webhooks are the only writer;
-/// app surfaces read this through the authenticated billing API.
-model StudioPassSubscription {
-  userId               String    @id
-  stripeCustomerId     String
-  stripeSubscriptionId String    @unique
-  stripePriceId        String?
-  status               String
-  active               Boolean
-  currentPeriodEnd     DateTime?
-  checkoutSessionId    String?
-  claimedAt            DateTime?
-  stripeEventCreatedAt BigInt
-  stripeEventRank      Int
-  stripeEventId        String
-  skoolInviteSentAt    DateTime?
-  accessEmailSentAt    DateTime?
-  fulfillmentError     String?
-  createdAt            DateTime  @default(now())
-  updatedAt            DateTime  @updatedAt
-
-  @@index([stripeCustomerId])
-  @@index([active, status])
-}
-
-/// Canonical durable one-time Skills Pro purchase and refund state.
-model SkillsProPurchase {
-  userId                String    @id
-  active                Boolean   @default(true)
-  stripeCustomerId      String?
-  stripePaymentIntentId String?   @unique
-  checkoutSessionId     String?   @unique
-  purchasedAt           DateTime
-  stripeEventCreatedAt  BigInt
-  stripeEventRank       Int
-  stripeEventId         String
-  accessEmailSentAt     DateTime?
-  fulfillmentError      String?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
-
-  @@index([stripeCustomerId])
-  @@index([active])
-}
-
-/// Available generation credits. Included credits reset with their billing
-/// period; purchased credits never expire. Reservations decrement these
+/// Available generation credits. Included credits reset each calendar
+/// month; purchased credits never expire. Reservations decrement these
 /// balances atomically before provider work starts.
 model GenerationCreditAccount {
   ownerId          String   @id
@@ -232,20 +188,7 @@ model GenerationCreditLedger {
   @@index([generationJobId])
 }
 
-/// Durable audit trail for signed member-content grants and denials.
-model ContentAccessEvent {
-  id         String   @id @default(uuid())
-  userId     String
-  resource   String
-  resourceId String?
-  outcome    String
-  createdAt  DateTime @default(now())
-
-  @@index([userId, createdAt(sort: Desc)])
-  @@index([resource, resourceId, createdAt(sort: Desc)])
-}
-
-/// Durable server-side audit trail for API authentication and entitlement
+/// Durable server-side audit trail for API authentication and access
 /// boundary decisions. Authentication failures have no trusted user id.
 model ApiAccessEvent {
   id        String   @id @default(uuid())

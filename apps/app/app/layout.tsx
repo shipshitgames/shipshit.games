@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s - Ship Shit Games App",
   },
   description:
-    "Account, billing, signed access, and member assets for the Ship Shit Games Studio Pass.",
+    "Generate, slice, and download game sprites in the Ship Shit Games Asset Lab.",
 };
 
 export default function RootLayout({

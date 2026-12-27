@@ -287,7 +287,7 @@ function buildDeps(
 ): AssetGenerateDeps {
   return {
     requireAuth: async () => ({ userId: "user-1" }),
-    requireStudioPass: async () => null,
+    requireGenerationAccess: async () => null,
     games: [{ slug: "scourge-survivors", title: "Scourge Survivors" }],
     jobs,
     resolveReplicateKey: () => replicateKey,
@@ -381,14 +381,14 @@ async function post(
   );
 }
 
-test("generation rejects missing Studio Pass before validation or reservation", async () => {
+test("generation rejects missing generation access before validation or reservation", async () => {
   const response = await post(
     {},
     undefined,
     {
-      requireStudioPass: async () =>
+      requireGenerationAccess: async () =>
         Response.json(
-          { error: "studio pass required" },
+          { error: "generation access required" },
           { status: 403 },
         ),
     },
@@ -396,7 +396,7 @@ test("generation rejects missing Studio Pass before validation or reservation", 
 
   expect(response.status).toBe(403);
   expect(await response.json()).toEqual({
-    error: "studio pass required",
+    error: "generation access required",
   });
   expect(jobs.jobs.size).toBe(0);
   expect(generateReplicateAsset).not.toHaveBeenCalled();

@@ -23,7 +23,6 @@
     "next": "16",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "stripe": "^22.2.0",
     "svix": "^1.84.0"
   },
   "devDependencies": {

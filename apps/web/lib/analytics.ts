@@ -5,16 +5,14 @@ import posthog from "posthog-js";
 /**
  * Every custom event the site is allowed to emit. Keep this union tight.
  *
- * These trace the stream → site → buy funnel (#32):
+ * These trace the stream → site → play funnel (#32):
  * - `channel_click` / `video_click` — shipshitshow YouTube channel + video opens
  * - `newsletter_signup` — newsletter capture (carries a `status` prop)
  * - `community_click` — outbound community/social links
- * - `demo_click` → `pricing_cta_click` → `checkout_start` — gallery → demo → buy
+ * - `demo_click` — gallery → playable build
  */
 export type AnalyticsEventName =
   | "demo_click"
-  | "pricing_cta_click"
-  | "checkout_start"
   | "channel_click"
   | "video_click"
   | "newsletter_signup"
@@ -48,7 +46,7 @@ export function initAnalytics(): boolean {
     person_profiles: "identified_only",
   });
   // Lift any UTM/campaign params from the landing URL into super properties so
-  // every funnel event downstream (notably `checkout_start`) carries stream→site
+  // every funnel event downstream carries stream→site
   // attribution. posthog-js sets `__loaded` synchronously inside `init`, so this
   // registers immediately.
   registerCampaignContext();
@@ -137,7 +135,7 @@ export function parseCampaignParams(search: string): Record<string, string> {
 /**
  * Registers any UTM/campaign params from the current URL as PostHog super
  * properties, so they ride along on every subsequent funnel event — the
- * checkout-path attribution required by #32. Called once from
+ * campaign attribution required by #32. Called once from
  * {@link initAnalytics}.
  *
  * No-ops (returning `false`) without PostHog, without a `window`, or when the

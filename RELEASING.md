@@ -161,7 +161,6 @@ the api source:
 | `CLERK_SECRET_KEY`        | Clerk backend key |
 | `CLERK_AUTHORIZED_PARTIES`| Clerk authorized parties |
 | `CLERK_WEBHOOK_SECRET`    | Clerk webhook signing secret |
-| `STRIPE_WEBHOOK_SECRET`   | Stripe webhook signing secret |
 | `GITHUB_WEBHOOK_SECRET`   | GitHub webhook signing secret |
 | `REPLICATE_API_TOKEN`     | Replicate token (asset generation) |
 | `GENERATE_HOURLY_LIMIT`   | Hourly generate rate limit |

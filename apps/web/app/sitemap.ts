@@ -12,7 +12,6 @@ const STATIC_ROUTES = [
   "/log",
   "/game-design",
   "/youtube",
-  "/pricing",
   "/legal",
 ] as const;
 

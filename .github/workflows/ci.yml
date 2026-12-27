@@ -23,14 +23,8 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   # Content fetchers (lib/github, lib/youtube) serve committed snapshots in CI.
   CONTENT_SNAPSHOT_ONLY: "1"
-  ACCESS_SIGNING_SECRET: ci-access-signing-secret
   CLERK_SECRET_KEY: ci-clerk-secret-key
-  NEXT_PUBLIC_APP_URL: http://localhost:3002
   NEXT_PUBLIC_SITE_URL: http://localhost:3000
-  STRIPE_SECRET_KEY: sk_test_ci_placeholder
-  STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
-  STRIPE_SKILLS_PRO_PRICE_ID: price_ci_placeholder
-  STRIPE_STUDIO_PASS_PRICE_ID: price_ci_placeholder
 
 jobs:
   engine-package:

@@ -19,7 +19,7 @@ describe("externalLinkAttrs", () => {
 
   test("internal absolute paths get no target or rel", () => {
     expect(externalLinkAttrs("/games")).toEqual({});
-    expect(externalLinkAttrs("/pricing")).toEqual({});
+    expect(externalLinkAttrs("/games")).toEqual({});
   });
 
   test("protocol-relative links are external", () => {

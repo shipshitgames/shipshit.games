@@ -22,6 +22,12 @@ const assetPattern = assetOriginPattern();
 
 const nextConfig = {
   reactStrictMode: true,
+  // The pricing page is retired; keep old links working.
+  async redirects() {
+    return [
+      { source: "/pricing/:path*", destination: "/", permanent: true },
+    ];
+  },
   images: {
     // Assets are already delivered by the configured CDN/origin.
     unoptimized: true,

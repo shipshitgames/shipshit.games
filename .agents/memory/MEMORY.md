@@ -18,7 +18,7 @@ The studio/tooling monorepo (Turborepo + Bun), GitHub
 This repo owns the studio products and tooling used to build Deadrot:
 
 - `apps/web` - Ship Shit Games studio/build-in-public site.
-- `apps/app` - hosted account, entitlement, Asset Lab, and future project/job
+- `apps/app` - hosted account, Asset Lab, and future project/job
   history control plane.
 - `apps/desktop` - local-first macOS studio cockpit for project folders,
   CLI/terminal execution, keychain providers, streamed logs, generated asset
@@ -83,7 +83,7 @@ which is the Obsidian vault root.
 Planning epic: GitHub issue #301. Canonical roadmap:
 `docs/ship-games-studio-roadmap.md`.
 
-- `apps/app` is the hosted source of truth for account, entitlement, and future
+- `apps/app` is the hosted source of truth for account and future
   cross-device project/job history.
 - `apps/desktop` is an independent local-first cockpit, not a fork or embedded
   copy of the hosted portal. Hosted account/control-plane capabilities may be

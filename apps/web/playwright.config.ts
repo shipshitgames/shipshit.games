@@ -2,8 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * E2E smoke tests for the public Ship Shit Games site. Builds and serves the
- * Next.js app, then drives a real browser against the safe public routes
- * (pricing/checkout needs live Stripe and is covered by unit tests instead).
+ * Next.js app, then drives a real browser against the public routes.
  *
  * Placeholder env mirrors CI so the production build succeeds without secrets.
  */
@@ -37,12 +36,6 @@ const ciEnv = {
   // observe clicks offline — PostHog itself never initializes here (no key).
   NEXT_PUBLIC_ANALYTICS_DEBUG: "1",
   NEXT_PUBLIC_SITE_URL: baseURL,
-  NEXT_PUBLIC_APP_URL: "http://localhost:3002",
-  ACCESS_SIGNING_SECRET: "ci-access-signing-secret",
-  STRIPE_SECRET_KEY: "sk_test_ci_placeholder",
-  STRIPE_WEBHOOK_SECRET: "whsec_ci_placeholder",
-  STRIPE_SKILLS_PRO_PRICE_ID: "price_ci_placeholder",
-  STRIPE_STUDIO_PASS_PRICE_ID: "price_ci_placeholder",
 };
 
 export default defineConfig({
