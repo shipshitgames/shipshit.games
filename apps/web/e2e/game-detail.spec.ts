@@ -15,23 +15,18 @@ test("scourge survivors brief shows the lore-driven sections", async ({ page }) 
   expect(response, "no response for /games/scourge-survivors").toBeTruthy();
   expect(response!.status()).toBeLessThan(400);
 
-  // Hero with lore tagline + Play link-out to the canonical deadrot.com page.
+  // Hero with lore tagline + link-out to the browser preview.
   await expect(
     page.getByRole("heading", { level: 1, name: /scourge survivors/i }),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: /play on deadrot\.com/i })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /play the browser preview/i })).toHaveAttribute(
     "href",
     "https://deadrot.com/scourge-survivors",
   );
-  await expect(page.getByRole("heading", { name: /play the build, then inspect the work/i })).toBeVisible();
-  await expect(page.getByText(/runtime code and shipped game assets stay in the Deadrot repo/i)).toBeVisible();
-  await expect(page.getByRole("link", { name: /live vercel build/i })).toHaveAttribute(
-    "href",
-    "https://scourge-survivors.vercel.app",
-  );
+  await expect(page.getByText(/isn’t on the App Store yet/i)).toBeVisible();
   // Pin the whole href, not a prefix: these once pointed at a `develop` branch
   // deadrot.com does not have, and a loose pattern let the 404 ship.
-  await expect(page.getByRole("link", { name: /source repo/i })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /browser source/i })).toHaveAttribute(
     "href",
     "https://github.com/shipshitgames/deadrot.com/tree/master/apps/games/scourge-survivors",
   );
@@ -39,13 +34,9 @@ test("scourge survivors brief shows the lore-driven sections", async ({ page }) 
     "href",
     "https://github.com/shipshitgames/skills",
   );
-  await expect(page.getByRole("link", { name: /built live on ship shit show/i })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /^ship shit show$/i })).toHaveAttribute(
     "href",
     "/youtube",
-  );
-  await expect(page.getByRole("link", { name: /finished gate/i })).toHaveAttribute(
-    "href",
-    "https://github.com/shipshitgames/deadrot.com/issues/242",
   );
 
   // Lore features grid.
@@ -83,14 +74,25 @@ test("warline brief (no lore entry) renders without errors", async ({ page }) =>
 
   await expect(page.getByRole("heading", { level: 1, name: /warline/i })).toBeVisible();
   // Falls back to the shared summary when no lore exists.
-  await expect(page.getByText(/persistent war board/i).first()).toBeVisible();
-  await expect(page.getByRole("link", { name: /live vercel build/i })).toHaveAttribute(
+  await expect(page.getByText(/secure six districts in fifteen turns/i).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /play the browser preview/i })).toHaveAttribute(
     "href",
-    "https://warline-jet.vercel.app",
+    "https://deadrot.com/warline",
   );
-  await expect(page.getByRole("link", { name: /finished gate/i })).toHaveAttribute(
+
+  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
+
+test("neat nook brief has no browser preview and points to the newsletter", async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+
+  const response = await page.goto("/games/neat-nook", { waitUntil: "domcontentloaded" });
+  expect(response!.status()).toBeLessThan(400);
+  await expect(page.getByRole("heading", { level: 1, name: /neat nook/i })).toBeVisible();
+  await expect(page.locator('main a[href^="https://deadrot.com"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /get the newsletter/i })).toHaveAttribute(
     "href",
-    "https://github.com/shipshitgames/deadrot.com/issues/248",
+    "/#newsletter",
   );
 
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);

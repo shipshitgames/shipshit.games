@@ -88,7 +88,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
       <EnemyBestiary creatures={creatures} />
       <SpriteGallery assets={assets} accent={accent} />
       {board ? (
-        <GameRoadmap board={board} readinessIssueUrl={game.readinessIssueUrl} accent={accent} />
+        <GameRoadmap board={board} accent={accent} />
       ) : null}
       <WatchTheBuild videos={latest.videos} accent={accent} />
       {faction ? <FactionLinkCard faction={faction} /> : null}

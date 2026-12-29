@@ -37,31 +37,27 @@ test("game gallery lists catalogue entries and links to detail pages", async ({ 
   await page.goto("/games", { waitUntil: "domcontentloaded" });
 
   const cards = page.getByTestId("game-card");
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(10);
 
-  const scourge = page.locator('[data-testid="game-card"][data-game-slug="scourge-survivors"]');
+  const card = (slug: string) =>
+    page.locator(`[data-testid="game-card"][data-game-slug="${slug}"]`);
+
+  const scourge = card("scourge-survivors");
   await expect(scourge.getByRole("link", { name: /^scourge survivors$/i })).toHaveAttribute(
     "href",
     "/games/scourge-survivors",
   );
-  await expect(scourge.getByRole("link", { name: /^demo$/i })).toHaveAttribute(
+  await expect(scourge.getByRole("link", { name: /^browser preview$/i })).toHaveAttribute(
     "href",
-    "https://scourge-survivors.vercel.app",
-  );
-  await expect(scourge.getByRole("link", { name: /^source$/i })).toHaveAttribute(
-    "href",
-    "https://github.com/shipshitgames/deadrot.com/tree/master/apps/games/scourge-survivors",
+    "https://deadrot.com/scourge-survivors",
   );
   // The badge is the claim the gallery makes about this game — assert it, or a
   // silent status regression in games.json ships with a green suite.
-  await expect(scourge).toContainText("Finished");
-
-  await expect(
-    page.locator('[data-testid="game-card"][data-game-slug="pactfall"]'),
-  ).toContainText("Concept");
-  await expect(
-    page.locator('[data-testid="game-card"][data-game-slug="pactfall"]').getByRole("link", { name: /^demo$/i }),
-  ).toHaveAttribute("href", "https://pactfall.vercel.app");
+  await expect(scourge).toContainText("In Dev");
+  await expect(card("brawl")).toContainText("In Dev");
+  await expect(card("deadlane")).toContainText("Prototype");
+  await expect(card("neat-nook")).toContainText("In Dev");
+  await expect(card("neat-nook").getByRole("link", { name: /browser preview/i })).toHaveCount(0);
   await expect(page.locator('[data-game-slug="bloodlane"]')).toHaveCount(0);
   await expect(page.locator('[data-game-slug="zero-day"]')).toHaveCount(0);
 });

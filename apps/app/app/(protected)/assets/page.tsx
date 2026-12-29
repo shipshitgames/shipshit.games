@@ -12,7 +12,7 @@ import {
   ImageIcon,
   Scissors,
 } from "lucide-react";
-import { GAMES } from "@shipshitgames/shared";
+import { DEADROT_GAMES } from "@shipshitgames/shared";
 import { AssetEditPanel } from "@/components/asset-edit-panel";
 
 const POSES = [
@@ -86,7 +86,7 @@ export default function AssetsPage() {
   const [sheet, setSheet] = useState(false);
   const [pose, setPose] = useState<string>(POSES[0]);
   const [batch, setBatch] = useState<number>(1);
-  const [gameSlug, setGameSlug] = useState<string>(GAMES[0]?.slug ?? "");
+  const [gameSlug, setGameSlug] = useState<string>(DEADROT_GAMES[0]?.slug ?? "");
   const [pending, setPending] = useState(0);
   const [regeneratingId, setRegeneratingId] = useState<string | null>(null);
   const [slicingId, setSlicingId] = useState<string | null>(null);
@@ -363,7 +363,7 @@ export default function AssetsPage() {
             Game
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {GAMES.map((g) => (
+            {DEADROT_GAMES.map((g) => (
               <button
                 key={g.slug}
                 type="button"
@@ -377,7 +377,7 @@ export default function AssetsPage() {
           </div>
           {gameSlug && (
             <p className="mt-3 text-xs leading-relaxed text-ash/70">
-              {GAMES.find((g) => g.slug === gameSlug)?.summary}
+              {DEADROT_GAMES.find((g) => g.slug === gameSlug)?.summary}
             </p>
           )}
           <label

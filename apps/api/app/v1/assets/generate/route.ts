@@ -5,7 +5,7 @@ import {
   resolveReplicateKey,
   uploadReplicateFile,
 } from "@shipshitgames/assetgen/replicate";
-import { GAMES } from "@shipshitgames/shared";
+import { DEADROT_GAMES } from "@shipshitgames/shared";
 import { requireAuth } from "@/lib/auth";
 import { handleAssetGenerate } from "@/lib/asset-generate";
 import { assetUrl, readAssetImage, saveAsset } from "@/lib/assets";
@@ -21,7 +21,7 @@ export async function POST(request: Request): Promise<Response> {
   return handleAssetGenerate(request, {
     requireAuth,
     requireGenerationAccess,
-    games: GAMES,
+    games: DEADROT_GAMES,
     jobs: generationJobRepository,
     resolveReplicateKey,
     missingReplicateKeyMessage,

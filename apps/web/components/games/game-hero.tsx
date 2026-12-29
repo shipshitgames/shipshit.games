@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Code2, Gamepad2 } from "lucide-react";
+import { Gamepad2 } from "lucide-react";
 import type { Game } from "@shipshitgames/shared";
 
 import { Backdrop } from "@/components/site/atmosphere";
@@ -70,31 +70,20 @@ export function GameHero({ game, lore }: { game: Game; lore: GameLore | null }) 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <StatusBadge status={game.status} />
               <span className="font-display text-xs font-bold uppercase tracking-widest text-ash">
-                {lore?.factionName ?? game.faction}
+                {["iPhone", lore?.factionName ?? game.faction].filter(Boolean).join(" / ")}
               </span>
             </div>
 
-            <div className="mt-9 flex flex-wrap gap-3">
-              {game.demoUrl ? (
+            {game.browserPreview ? (
+              <div className="mt-9">
                 <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
-                  <PlayBuildLink href={game.playUrl} game={game.slug} location="game_detail">
+                  <PlayBuildLink href={game.browserPreview.playUrl} game={game.slug} location="game_detail">
                     <Gamepad2 aria-hidden="true" />
-                    Play on deadrot.com
+                    Play the browser preview
                   </PlayBuildLink>
                 </Button>
-              ) : null}
-              <Button
-                asChild
-                size="xl"
-                variant="outline"
-                className="border-gunmetal font-display uppercase tracking-widest text-bone hover:border-hellfire hover:text-hellfire"
-              >
-                <a href={game.repoUrl} target="_blank" rel="noreferrer">
-                  <Code2 aria-hidden="true" />
-                  Source
-                </a>
-              </Button>
-            </div>
+              </div>
+            ) : null}
           </div>
 
           <div className="rounded-md border border-gunmetal bg-coal/90 p-6 shadow-[0_28px_80px_rgba(0,0,0,0.55)]">
@@ -111,7 +100,7 @@ export function GameHero({ game, lore }: { game: Game; lore: GameLore | null }) 
               className="mt-5 border-l pl-4 text-sm leading-relaxed text-ash"
               style={{ borderColor: "color-mix(in srgb, var(--accent) 60%, transparent)" }}
             >
-              {game.courseAngle}
+              {game.blurb}
             </p>
           </div>
         </div>

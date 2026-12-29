@@ -18,7 +18,10 @@ export type GameSlug =
   | "starblight"
   | "redline"
   | "rothulk"
-  | "warline";
+  | "warline"
+  | "brawl"
+  | "neat-nook"
+  | "bus-jitters";
 
 /**
  * Lore-side game slug. The lore vault also covers games the gallery does not

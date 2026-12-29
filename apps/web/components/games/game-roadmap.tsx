@@ -1,4 +1,4 @@
-import { ClipboardCheck, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 import { Eyebrow } from "@/components/site/eyebrow";
 import { Button } from "@/components/ui/button";
@@ -13,36 +13,28 @@ import {
 /** Live-ish board state for the game: big counts, the open work, board link-outs. */
 export function GameRoadmap({
   board,
-  readinessIssueUrl,
   accent,
 }: {
   board: RoadmapBoard;
-  readinessIssueUrl: string;
   accent: AccentToken;
 }) {
   return (
     <section style={accentStyle(accent)} className="border-b border-gunmetal/40 px-6 py-20">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)]">
         <div>
-          <Eyebrow>Roadmap</Eyebrow>
+          <Eyebrow>Browser preview</Eyebrow>
           <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-            The board is public.
+            The browser board.
           </h2>
           <p className="mt-5 max-w-xl leading-relaxed text-ash">
-            Every slice of this build is tracked on the open project board. The
-            counts below come straight from it — no marketing math.
+            This public board tracked the browser version. It doesn’t show
+            progress on the iPhone game.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="font-display uppercase tracking-widest shadow-ember">
               <a href={board.url} target="_blank" rel="noreferrer">
                 Open board
                 <ExternalLink aria-hidden="true" />
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="font-display uppercase tracking-widest">
-              <a href={readinessIssueUrl} target="_blank" rel="noreferrer">
-                <ClipboardCheck aria-hidden="true" />
-                Readiness issue
               </a>
             </Button>
           </div>

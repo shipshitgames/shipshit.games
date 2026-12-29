@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Code2, Gamepad2 } from "lucide-react";
-import type { GameStatus } from "@shipshitgames/shared";
+import { ArrowRight, Gamepad2 } from "lucide-react";
+import type { BrowserPreview, GameStatus } from "@shipshitgames/shared";
 
 import { Button } from "@/components/ui/button";
 import { PlayBuildLink } from "@/components/games/play-build-link";
@@ -15,21 +15,19 @@ export interface GalleryGame {
   title: string;
   status: GameStatus;
   genre: string;
-  faction: string;
+  /** Absent for games set outside Deadrot. */
+  faction?: string;
   /** Lore tagline, falling back to the shared blurb. */
   tagline: string;
   coverPath: string;
   accent: AccentToken;
-  /** Live playable demo URL for the gallery CTA. */
-  demoUrl?: string;
-  /** Direct play route on the Deadrot hub: deadrot.com/<slug>. */
-  playUrl: string;
-  repoUrl: string;
+  /** Older browser version, if one exists. */
+  browserPreview?: BrowserPreview;
   /** Up to 3 character sprite thumbnails from the lore roster. */
   sprites: { name: string; src: string }[];
 }
 
-export type GameCardVariant = "featured" | "standard" | "compact";
+export type GameCardVariant = "featured" | "standard";
 
 function accentStyle(accent: AccentToken): CSSProperties {
   return { "--accent": `var(--color-${accent})` } as CSSProperties;
@@ -59,36 +57,30 @@ function SpriteStrip({ sprites, size }: { sprites: GalleryGame["sprites"]; size:
   );
 }
 
-function CardActions({ game, compact = false }: { game: GalleryGame; compact?: boolean }) {
+function CardActions({ game }: { game: GalleryGame }) {
   return (
-    <div className={`${compact ? "mt-3" : "mt-5"} flex flex-wrap gap-2`}>
+    <div className="mt-5 flex flex-wrap gap-2">
       <Button asChild size="sm" className="font-display uppercase tracking-widest">
         <Link href={`/games/${game.slug}`}>
           Brief
           <ArrowRight aria-hidden="true" />
         </Link>
       </Button>
-      {game.demoUrl ? (
+      {game.browserPreview ? (
         <Button asChild size="sm" variant="outline" className="font-display uppercase tracking-widest">
-          <PlayBuildLink href={game.demoUrl} game={game.slug} location="gallery">
+          <PlayBuildLink href={game.browserPreview.playUrl} game={game.slug} location="gallery">
             <Gamepad2 aria-hidden="true" />
-            Demo
+            Browser preview
           </PlayBuildLink>
         </Button>
       ) : null}
-      <Button asChild size="sm" variant="outline" className="font-display uppercase tracking-widest">
-        <a href={game.repoUrl} target="_blank" rel="noreferrer">
-          <Code2 aria-hidden="true" />
-          Source
-        </a>
-      </Button>
     </div>
   );
 }
 
 /**
  * Gallery card with accent-colored hover border + glow driven by the game's
- * lore accent (`--accent`). Three variants for the status-tiered layout.
+ * lore accent (`--accent`). Two variants for the status-tiered layout.
  */
 export function GameCard({
   game,
@@ -97,49 +89,6 @@ export function GameCard({
   game: GalleryGame;
   variant?: GameCardVariant;
 }) {
-  if (variant === "compact") {
-    return (
-      <article
-        data-testid="game-card"
-        data-game-slug={game.slug}
-        style={accentStyle(game.accent)}
-        className="group flex items-center gap-5 overflow-hidden rounded-md border border-gunmetal bg-coal p-4 transition-all duration-300 hover:border-[var(--accent)] hover:shadow-[0_0_36px_-14px_var(--accent)]"
-      >
-        <Link
-          href={`/games/${game.slug}`}
-          className="relative block aspect-[1200/630] w-40 shrink-0 overflow-hidden rounded-md border border-gunmetal/70 bg-void"
-        >
-          <Image
-            src={game.coverPath}
-            alt={`${game.title} cover art`}
-            fill
-            sizes="160px"
-            className="object-cover [image-rendering:pixelated] transition duration-500 group-hover:scale-105"
-          />
-        </Link>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-3">
-            <h3 className="font-display text-xl font-bold uppercase leading-none tracking-tight text-bone">
-              <Link href={`/games/${game.slug}`} className="transition-colors hover:text-[var(--accent)]">
-                {game.title}
-              </Link>
-            </h3>
-            <StatusBadge status={game.status} />
-          </div>
-          <p className="mt-2 truncate text-sm leading-relaxed text-ash">{game.tagline}</p>
-          <p className="mt-1 text-xs font-bold uppercase tracking-widest text-ash">
-            {game.genre} <span className="text-gunmetal">/</span> {game.faction}
-          </p>
-          <CardActions game={game} compact />
-        </div>
-        <ArrowRight
-          aria-hidden="true"
-          className="hidden size-5 shrink-0 text-ash transition-colors group-hover:text-[var(--accent)] sm:block"
-        />
-      </article>
-    );
-  }
-
   const featured = variant === "featured";
 
   return (
@@ -169,8 +118,12 @@ export function GameCard({
       <div className={featured ? "p-6" : "p-5"}>
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-ash">
           <span>{game.genre}</span>
-          <span className="text-gunmetal">/</span>
-          <span>{game.faction}</span>
+          {game.faction ? (
+            <>
+              <span className="text-gunmetal">/</span>
+              <span>{game.faction}</span>
+            </>
+          ) : null}
         </div>
 
         <div className="mt-3 flex items-end justify-between gap-4">

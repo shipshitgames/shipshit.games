@@ -19,23 +19,18 @@ export function Newsletter() {
     >
       <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:items-start">
         <div>
-          <Eyebrow>Build log</Eyebrow>
+          <Eyebrow>ShipShit Dev newsletter</Eyebrow>
           <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
             Follow the next release.
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-ash">
-            Get gameplay clips, download links and notes on what broke and
-            how we fixed it. We’ll also announce iOS betas and the hosted MCP
-            here when they’re ready.
+            One newsletter for everything we ship: the games, Ship Shit Show
+            and our dev tools. We’ll announce iOS betas and the hosted MCP
+            there when they’re ready.
           </p>
         </div>
         <div className="lg:pt-2">
-          <Signup
-            cta="Subscribe"
-            publicationName="Ship Shit Games build log"
-            topic="newsletter"
-            successText="You're in. First devlog incoming."
-          />
+          <Signup topic="newsletter" />
         </div>
       </div>
     </PageSection>

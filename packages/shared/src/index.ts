@@ -9,7 +9,15 @@ export * from "./assets";
 /** Lifecycle status of a game in the gallery. */
 export type GameStatus = "finished" | "playable" | "prototype" | "in-dev" | "concept";
 
-/** A single open-source game shown in the gallery. */
+/** Links to a game's frozen browser version, kept online as a free preview. */
+export interface BrowserPreview {
+  /** Play route on the Deadrot hub (deadrot.com/<slug>). */
+  playUrl: string;
+  /** Public source of the browser version. */
+  sourceUrl: string;
+}
+
+/** A single iPhone game shown in the gallery. `status` describes the iPhone game. */
 export interface Game {
   /** URL-safe identifier, e.g. "scourge-survivors". */
   slug: string;
@@ -19,28 +27,18 @@ export interface Game {
   blurb: string;
   /** Where the game is in its lifecycle. */
   status: GameStatus;
-  /** Deadrot faction or product lane. */
-  faction: string;
+  /** Deadrot faction. Absent for games set outside the Deadrot universe. */
+  faction?: string;
   /** Player-facing genre label. */
   genre: string;
-  /** Short course/funnel proof angle for Ship Shit Games. */
-  courseAngle: string;
   /** Longer gallery/detail-page summary. */
   summary: string;
   /** Cover art path in the shipshit.games web app. */
   coverPath: string;
-  /** Public Deadrot hub page or canonical game URL. */
-  deadrotUrl: string;
-  /** Direct play route on the Deadrot hub (deadrot.com/<slug>). */
-  playUrl: string;
-  /** Deadrot finished-product issue URL. */
-  readinessIssueUrl: string;
-  /** Specific proof bullets shown on the detail page. */
-  proofPoints: readonly string[];
-  /** Live playable demo, if any. */
-  demoUrl?: string;
-  /** Source repository. */
-  repoUrl: string;
+  /** What the iPhone game contains today, shown on the detail page. */
+  highlights: readonly string[];
+  /** Older browser version, if one exists. */
+  browserPreview?: BrowserPreview;
 }
 
 /** Human-readable labels for each status. */
@@ -69,3 +67,6 @@ export const GAME_SLUGS = catalog.gameSlugs;
 
 /** The Ship Shit Games catalogue, in gallery order. */
 export const GAMES: Game[] = catalog.games;
+
+/** Games set in the Deadrot universe, which the studio sprite tools can render. */
+export const DEADROT_GAMES: Game[] = GAMES.filter((game) => game.faction !== undefined);

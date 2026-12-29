@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 
 import {
+  DEADROT_GAMES,
   GAMES,
   GAME_SLUGS,
   STATUS_LABELS,
@@ -18,54 +19,52 @@ test("GAME_SLUGS is the six art-target slugs, deduped, without the gallery-only 
   expect(GAME_SLUGS).not.toContain("warline");
 });
 
-test("GAMES is the data-driven public gallery catalogue", () => {
-  expect(GAMES.length).toBe(7);
+test("GAMES lists the ten iPhone games in gallery order", () => {
   expect(GAMES.map((game) => game.slug)).toEqual([
     "scourge-survivors",
-    "deadlane",
+    "brawl",
     "pactfall",
-    "starblight",
+    "neat-nook",
+    "bus-jitters",
+    "deadlane",
     "redline",
     "rothulk",
+    "starblight",
     "warline",
   ]);
 });
 
+test("DEADROT_GAMES leaves out the standalone puzzle games", () => {
+  expect(DEADROT_GAMES.length).toBe(8);
+  const slugs = DEADROT_GAMES.map((game) => game.slug);
+  expect(slugs).not.toContain("neat-nook");
+  expect(slugs).not.toContain("bus-jitters");
+});
+
 test("every game carries a status label and the required gallery fields", () => {
-  const stringFields = [
-    "slug",
-    "title",
-    "blurb",
-    "faction",
-    "genre",
-    "courseAngle",
-    "summary",
-    "coverPath",
-    "deadrotUrl",
-    "playUrl",
-    "demoUrl",
-    "readinessIssueUrl",
-    "repoUrl",
-  ] as const;
+  const stringFields = ["slug", "title", "blurb", "genre", "summary", "coverPath"] as const;
   for (const game of GAMES) {
     expect(typeof STATUS_LABELS[game.status]).toBe("string");
     for (const field of stringFields) {
       expect(typeof game[field]).toBe("string");
-      expect((game[field] as string).length).toBeGreaterThan(0);
+      expect(game[field].length).toBeGreaterThan(0);
     }
-    expect(Array.isArray(game.proofPoints)).toBe(true);
-    expect(game.proofPoints.length).toBeGreaterThan(0);
-    const demoUrl = game.demoUrl as string;
-    // Pin the whole source link, not just its host. These once pointed at a
-    // `develop` branch that deadrot.com does not have, so every card in the
-    // gallery linked to a 404 while a prefix-only assertion stayed green.
-    expect(game.repoUrl).toBe(
-      `https://github.com/shipshitgames/deadrot.com/tree/master/apps/games/${game.slug}`,
+    expect(game.highlights.length).toBeGreaterThan(0);
+  }
+});
+
+test("only Deadrot games link to a browser preview, with exact links", () => {
+  for (const game of GAMES) {
+    // Pin the whole links. Source links once pointed at a branch that does not
+    // exist, and a prefix-only assertion let the 404s ship.
+    expect(game.browserPreview).toEqual(
+      game.faction === undefined
+        ? undefined
+        : {
+            playUrl: `https://deadrot.com/${game.slug}`,
+            sourceUrl: `https://github.com/shipshitgames/deadrot.com/tree/master/apps/games/${game.slug}`,
+          },
     );
-    expect(demoUrl).toStartWith("https://");
-    expect(game.playUrl).toStartWith("https://deadrot.com/");
-    expect(game.readinessIssueUrl).toStartWith("https://github.com/shipshitgames/deadrot.com/issues/");
-    expect(() => new URL(demoUrl)).not.toThrow();
   }
 });
 
