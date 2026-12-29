@@ -5,12 +5,10 @@ import { STATUS_LABELS, type GameStatus } from "@shipshitgames/shared";
 
 import { GameCard, type GalleryGame } from "@/components/games/game-card";
 
-const STATUS_ORDER: GameStatus[] = ["finished", "playable", "prototype", "in-dev", "concept"];
+const STATUS_ORDER: GameStatus[] = ["finished", "playable", "in-dev", "prototype", "concept"];
 
-/** Featured tier: shipped/playable builds get the big cards. */
-const FEATURED_STATUSES: GameStatus[] = ["finished", "playable"];
-/** Standard tier: prototypes and in-dev builds in the 3-up grid. */
-const GRID_STATUSES: GameStatus[] = ["prototype", "in-dev"];
+/** Games under active work get the big cards; the rest share the 3-up grid. */
+const GRID_STATUSES: GameStatus[] = ["prototype", "concept"];
 
 type Filter = "all" | GameStatus;
 
@@ -24,7 +22,7 @@ function TierLabel({ children }: { children: string }) {
 
 /**
  * Client-side gallery: status filter tabs with counts, then a status-tiered
- * layout — featured playable cards, a prototype grid, and a compact concept row.
+ * layout: large cards for games under active work, then a grid of prototypes.
  */
 export function GameGalleryGrid({ games }: { games: GalleryGame[] }) {
   const [filter, setFilter] = useState<Filter>("all");
@@ -34,9 +32,8 @@ export function GameGalleryGrid({ games }: { games: GalleryGame[] }) {
   );
   const filtered = filter === "all" ? games : games.filter((game) => game.status === filter);
 
-  const featured = filtered.filter((game) => FEATURED_STATUSES.includes(game.status));
+  const featured = filtered.filter((game) => !GRID_STATUSES.includes(game.status));
   const grid = filtered.filter((game) => GRID_STATUSES.includes(game.status));
-  const compact = filtered.filter((game) => game.status === "concept");
 
   const tabs: { value: Filter; label: string; count: number }[] = [
     { value: "all", label: "All", count: games.length },
@@ -80,8 +77,8 @@ export function GameGalleryGrid({ games }: { games: GalleryGame[] }) {
 
       <div className="mt-10 space-y-14">
         {featured.length > 0 ? (
-          <section aria-label="Playable builds">
-            <TierLabel>Playable now</TierLabel>
+          <section aria-label="Games in active development">
+            <TierLabel>Working on now</TierLabel>
             <div className="mt-5 grid gap-6 lg:grid-cols-2">
               {featured.map((game) => (
                 <GameCard key={game.slug} game={game} variant="featured" />
@@ -91,22 +88,11 @@ export function GameGalleryGrid({ games }: { games: GalleryGame[] }) {
         ) : null}
 
         {grid.length > 0 ? (
-          <section aria-label="Prototype builds">
-            <TierLabel>Prototypes</TierLabel>
+          <section aria-label="Prototypes">
+            <TierLabel>Early prototypes</TierLabel>
             <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {grid.map((game) => (
                 <GameCard key={game.slug} game={game} variant="standard" />
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {compact.length > 0 ? (
-          <section aria-label="Concepts">
-            <TierLabel>Concepts</TierLabel>
-            <div className="mt-5 grid gap-4">
-              {compact.map((game) => (
-                <GameCard key={game.slug} game={game} variant="compact" />
               ))}
             </div>
           </section>

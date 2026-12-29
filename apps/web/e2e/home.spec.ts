@@ -46,12 +46,15 @@ test("home separates plans from available downloads and tools", async ({ page })
   await expect(page.getByRole("link", { name: "Watch builds" })).toHaveAttribute("href", "/youtube");
 });
 
-test("home newsletter section mounts the signup form", async ({ page }) => {
+test("home newsletter section links to the newsletter", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const newsletter = page.locator("section#newsletter");
   await expect(
     newsletter.getByRole("heading", { name: /follow the next release/i })
   ).toBeVisible();
-  await expect(newsletter.getByRole("button", { name: "Subscribe" })).toBeVisible();
+  await expect(newsletter.getByRole("link", { name: /subscribe on substack/i })).toHaveAttribute(
+    "href",
+    "https://shipshitdev.substack.com/subscribe",
+  );
 });

@@ -30,10 +30,9 @@ export function videoGameJsonLd(game: Game, lore: GameLore | null) {
     image: `${SITE_URL}${game.coverPath}`,
     description: lore?.overview ?? game.summary,
     genre: game.genre,
-    gamePlatform: "Web browser",
+    gamePlatform: "iOS",
     applicationCategory: "Game",
     publisher: { "@type": "Organization", name: "Ship Shit Games", url: SITE_URL },
-    gameServer: game.playUrl,
   };
 }
 

@@ -154,17 +154,14 @@ test.describe("funnel analytics", () => {
     );
   });
 
-  test("newsletter submit fires newsletter_signup tagged with the topic", async ({
+  test("newsletter click fires newsletter_signup tagged with the topic", async ({
     page,
   }) => {
     await ready(page, "/");
-    const form = page.locator("#newsletter form");
-    await form.getByPlaceholder("you@example.com").fill("ci@example.com");
-    await form.getByRole("button", { name: /subscribe/i }).click();
-    // No FORMSPREE_ID in e2e, so the submit takes the error branch and reports it.
+    await page.locator("#newsletter").getByRole("link", { name: /subscribe on substack/i }).click();
     await expect.poll(() => readEvents(page)).toContainEqual({
       name: "newsletter_signup",
-      props: { status: "error", topic: "newsletter" },
+      props: { status: "intent", topic: "newsletter" },
     });
   });
 });

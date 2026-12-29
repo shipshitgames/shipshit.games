@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, ExternalLink } from "lucide-react";
+import { ExternalLink, Smartphone } from "lucide-react";
 import { GAMES } from "@shipshitgames/shared";
 
 import { Backdrop } from "@/components/site/atmosphere";
@@ -13,11 +13,11 @@ import { getCharacters, getGameLore } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Game Gallery",
   description:
-    "Playable Deadrot game builds and finished-product readiness tracks from Ship Shit Games.",
+    "The ten iPhone games in the works at Ship Shit Games, and how far along each one is.",
   openGraph: {
     title: "Ship Shit Games Game Gallery",
     description:
-      "Playable Deadrot game builds, prototypes, source links, and finished-product readiness tracks.",
+      "The ten iPhone games in the works at Ship Shit Games, and how far along each one is.",
     url: "https://shipshit.games/games",
     images: [
       {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ship Shit Games Game Gallery",
     description:
-      "Playable Deadrot game builds, prototypes, source links, and finished-product readiness tracks.",
+      "The ten iPhone games in the works at Ship Shit Games, and how far along each one is.",
     images: ["/images/og/shipshit-games.jpg"],
   },
 };
@@ -58,9 +58,7 @@ function buildGalleryGames(): GalleryGame[] {
       tagline: lore?.tagline ?? game.blurb,
       coverPath: game.coverPath,
       accent: lore?.accent ?? "blood",
-      demoUrl: game.demoUrl,
-      playUrl: game.playUrl,
-      repoUrl: game.repoUrl,
+      browserPreview: game.browserPreview,
       sprites,
     };
   });
@@ -76,19 +74,19 @@ export default function GamesPage() {
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(320px,0.58fr)] lg:items-end">
             <div>
-              <Eyebrow>Playable proof</Eyebrow>
+              <Eyebrow>iPhone games</Eyebrow>
               <h1 className="text-glow mt-5 max-w-4xl font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone sm:text-7xl">
-                The games are the receipts.
+                Ten games in the works.
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ash">
-                DEADROT builds live in the sibling runtime repo. This gallery tracks
-                what can be played now, what is still a prototype, and which
-                finished-product gate each title must clear before we call it done.
+                Eight are set in the world of Deadrot. Neat Nook and Bus Jitters are
+                puzzle games of their own. None is on the App Store yet, so each
+                card shows how far along the game is.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
                   <a href="https://deadrot.com" target="_blank" rel="noreferrer">
-                    Play Deadrot
+                    Play the browser previews
                     <ExternalLink aria-hidden="true" />
                   </a>
                 </Button>
@@ -105,15 +103,15 @@ export default function GamesPage() {
 
             <div className="rounded-md border border-gunmetal bg-coal/90 p-6">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="size-5 text-hellfire" aria-hidden="true" />
+                <Smartphone className="size-5 text-hellfire" aria-hidden="true" />
                 <h2 className="font-display text-xl font-bold uppercase tracking-tight text-bone">
-                  Gallery rule
+                  What you can play today
                 </h2>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-ash">
-                A demo can be playable before it is finished. Finished means a
-                complete loop, production assets, audio, responsive controls,
-                and desktop/mobile E2E proof in Deadrot.
+                The Deadrot games began in the browser. Those early versions are
+                still free to play and need no account. The iPhone games are
+                separate builds, so expect them to look and play differently.
               </p>
             </div>
           </div>
