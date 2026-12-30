@@ -5,7 +5,7 @@ import { GameTitle } from "@/components/games/game-title";
 import { gameArt } from "@/lib/games/art";
 import type { ShowcaseEntry } from "@/lib/games/showcase";
 
-/** Portrait cover on phones, wide art from 821px. Only the visible one loads. */
+/** Portrait cover on phones, wide art from 450px. Only the visible one loads. */
 function HeroArt({ game, eager }: { game: ShowcaseEntry; eager: boolean }) {
   const shared = { alt: "", loading: eager ? "eager" : "lazy" } as const;
   const wide = getImageProps({
@@ -27,12 +27,12 @@ function HeroArt({ game, eager }: { game: ShowcaseEntry; eager: boolean }) {
   return (
     <div data-for={game.slug} className="hero-slide absolute inset-0">
       <picture>
-        <source media="(min-width: 821px)" srcSet={wide.props.srcSet} sizes="100vw" />
+        <source media="(min-width: 450px)" srcSet={wide.props.srcSet} sizes="100vw" />
         <img
           {...portrait.props}
           alt=""
           style={{ "--cover-y": game.coverY } as CSSProperties}
-          className="h-[508px] w-full object-cover object-[50%_var(--cover-y,0)] desk:h-full desk:object-[72%_20%]"
+          className="h-[508px] w-full object-cover object-[50%_var(--cover-y,0)] min-[450px]:object-[72%_0] desk:h-full desk:object-[72%_20%]"
         />
       </picture>
     </div>
