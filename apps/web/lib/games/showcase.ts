@@ -82,10 +82,9 @@ export const SHOWCASE: Record<EntrySlug, EntryShowcase> = {
     },
     titleSize: [1946, 754],
     coverY: "clamp(-50px, 345px - 91.5vw, 0px)",
-    playHeading: "471 kills in. The Crown is awake.",
-    playBody:
-      "A last stand in one of the eight games, with the horde behind and the boss in front.",
-    footage: { width: 1280, height: 590 },
+    playHeading: "400 kills in. The Crown falls.",
+    playBody: "Up close with a shotgun in one of the eight games, until the boss goes down.",
+    footage: { width: 1280, height: 720 },
   },
   "neat-nook": {
     theme: {
