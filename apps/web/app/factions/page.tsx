@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Skull } from "lucide-react";
 
-import { Backdrop } from "@/components/site/atmosphere";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { SectionHeading } from "@/components/site/section-heading";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { accentStyle } from "@/components/games/accent";
 import { getCharacters, getCreature, getCreatures, getFactions } from "@/lib/content";
@@ -26,14 +26,15 @@ export const metadata: Metadata = {
 function PortraitStrip({ sprites }: { sprites: { name: string; src: string }[] }) {
   if (sprites.length === 0) return null;
   return (
-    <div className="mt-6 flex items-end gap-2 border-t border-gunmetal/60 pt-5">
+    <div className="mt-6 flex items-end gap-2 border-t border-border/60 pt-5">
       {sprites.map((sprite) => (
         <div
           key={sprite.src}
           title={sprite.name}
-          className="size-12 overflow-hidden rounded-md border border-gunmetal/70 bg-void/80"
+          className="size-12 overflow-hidden rounded-md border border-border/70 bg-background/80"
         >
           <Image
+            unoptimized
             src={sprite.src}
             alt={`${sprite.name} sprite`}
             width={48}
@@ -56,20 +57,20 @@ function FactionCard({ faction }: { faction: FactionEntry }) {
     <Link
       href={`/factions/${faction.slug}`}
       style={accentStyle(faction.accent)}
-      className="group flex flex-col rounded-md border border-gunmetal bg-coal p-7 transition-all duration-300 hover:border-[var(--accent)] hover:shadow-[0_0_44px_-14px_var(--accent)]"
+      className="group flex flex-col rounded-md border border-border bg-card p-7 transition-all duration-300 hover:border-[var(--accent)] hover:shadow-[0_0_44px_-14px_var(--accent)]"
     >
       <Eyebrow>{faction.doctrine}</Eyebrow>
-      <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-none tracking-tight text-bone">
+      <h2 className="mt-3 font-display text-3xl uppercase leading-none text-foreground">
         {faction.name}
       </h2>
       <p
-        className="mt-4 flex-1 border-l pl-4 text-sm leading-relaxed text-ash"
+        className="mt-4 flex-1 border-l pl-4 text-sm leading-relaxed text-muted-foreground"
         style={{ borderColor: "color-mix(in srgb, var(--accent) 60%, transparent)" }}
       >
         {faction.tagline}
       </p>
       <PortraitStrip sprites={sprites} />
-      <span className="mt-6 inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-widest text-[var(--accent)] transition-colors group-hover:text-bone">
+      <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-[var(--accent)] transition-colors group-hover:text-foreground">
         Read the dossier
         <ArrowRight aria-hidden="true" className="size-4" />
       </span>
@@ -87,17 +88,17 @@ function ScourgeThreatCard() {
     <Link
       href="/factions/scourge"
       style={accentStyle("toxic")}
-      className="group mt-6 flex flex-col gap-6 rounded-md border border-gunmetal bg-coal p-7 transition-all duration-300 hover:border-toxic/70 hover:shadow-[0_0_44px_-14px_var(--color-toxic)] md:flex-row md:items-center md:justify-between"
+      className="group mt-6 flex flex-col gap-6 rounded-md border border-border bg-card p-7 transition-all duration-300 hover:border-toxic/70 hover:shadow-[0_0_44px_-14px_var(--color-toxic)] md:flex-row md:items-center md:justify-between"
     >
       <div className="flex-1">
-        <p className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.35em] text-toxic">
+        <p className="flex items-center gap-2 text-xs font-bold text-toxic">
           <Skull aria-hidden="true" className="size-4" />
           The enemy — one mind, every body
         </p>
-        <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-none tracking-tight text-bone">
+        <h2 className="mt-3 font-display text-3xl uppercase leading-none text-foreground">
           The Scourge
         </h2>
-        <p className="mt-4 max-w-2xl border-l border-toxic/60 pl-4 text-sm leading-relaxed text-ash">
+        <p className="mt-4 max-w-2xl border-l border-toxic/60 pl-4 text-sm leading-relaxed text-muted-foreground">
           {overview?.tagline ?? "It doesn't want to kill you. It wants to wear you."}
         </p>
       </div>
@@ -107,9 +108,10 @@ function ScourgeThreatCard() {
             <div
               key={sprite.src}
               title={sprite.name}
-              className="size-12 overflow-hidden rounded-md border border-gunmetal/70 bg-void/80"
+              className="size-12 overflow-hidden rounded-md border border-border/70 bg-background/80"
             >
               <Image
+                unoptimized
                 src={sprite.src}
                 alt={`${sprite.name} sprite`}
                 width={48}
@@ -119,7 +121,7 @@ function ScourgeThreatCard() {
             </div>
           ))}
         </div>
-        <span className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-widest text-toxic transition-colors group-hover:text-bone">
+        <span className="inline-flex items-center gap-2 text-xs font-bold text-toxic transition-colors group-hover:text-foreground">
           Know the threat
           <ArrowRight aria-hidden="true" className="size-4" />
         </span>
@@ -133,9 +135,8 @@ export default function FactionsPage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-gunmetal/40 px-6 pb-16 pt-32">
-        <Backdrop />
-        <div className="relative z-10 mx-auto max-w-7xl">
+      <section className="relative overflow-hidden page-gutter pb-16 pt-32">
+        <div className="relative z-10">
           <Breadcrumbs
             items={[
               { name: "Home", href: "/" },
@@ -143,10 +144,10 @@ export default function FactionsPage() {
             ]}
           />
           <Eyebrow className="mt-10">One Pact, three doctrines</Eyebrow>
-          <h1 className="text-glow mt-5 max-w-4xl font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone sm:text-7xl">
+          <SectionHeading as="h1" className="mt-5 max-w-4xl">
             Humanity split over how to survive.
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ash">
+          </SectionHeading>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             The Wardens wall up and outlast. The Pyre walk into the breach and
             burn the source. The Listeners commit the heresy of trying to
             understand it. Whatever the feud — when a breach opens, every human
@@ -155,8 +156,8 @@ export default function FactionsPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-7xl">
+      <section className="page-gutter py-16">
+        <div>
           <div className="grid gap-6 md:grid-cols-3">
             {factions.map((faction) => (
               <FactionCard key={faction.slug} faction={faction} />

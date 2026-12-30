@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function FilterRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-wrap items-baseline gap-2">
-      <span className="w-16 shrink-0 font-display text-[11px] font-bold uppercase tracking-[0.3em] text-ash">
+      <span className="w-16 shrink-0 text-[11px] font-bold text-muted-foreground">
         {label}
       </span>
       {children}
@@ -30,14 +30,14 @@ export function FilterPill({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-bold uppercase tracking-widest transition-colors",
+        "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-bold transition-colors",
         active
-          ? "border-blood bg-blood text-bone"
-          : "border-gunmetal bg-coal text-ash hover:border-hellfire hover:text-bone"
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border bg-card text-muted-foreground hover:border-accent hover:text-foreground"
       )}
     >
       {label}
-      <span className={cn("font-mono text-[10px]", active ? "text-bone/80" : "text-ash/70")}>
+      <span className={cn("font-mono text-[10px]", active ? "text-primary-foreground" : "text-muted-foreground")}>
         {count}
       </span>
     </button>

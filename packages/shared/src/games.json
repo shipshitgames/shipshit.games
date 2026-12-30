@@ -11,12 +11,12 @@
     {
       "slug": "scourge-survivors",
       "title": "Scourge Survivors",
-      "blurb": "A first-person fight against a swarm that keeps growing.",
+      "blurb": "Pick a fighter. Hold Ashgate. Kill the Ashen Crown.",
       "status": "in-dev",
       "faction": "Pyre",
-      "genre": "FPS Survivors",
+      "genre": "First-person horde shooter",
       "summary": "Pick a Pyre fighter, survive six waves of Scourge and beat the Breach Boss. A full run takes about three minutes.",
-      "coverPath": "/images/games/scourge-survivors.webp",
+      "coverPath": "/art/games/scourge-survivors/cover-1032.webp",
       "highlights": [
         "Four Pyre fighters, each with a different weapon",
         "Six waves, then the Breach Boss",
@@ -30,12 +30,12 @@
     {
       "slug": "brawl",
       "title": "Brawl",
-      "blurb": "A one-on-one trench duel where you read the attack before you answer it.",
+      "blurb": "Two fighters, one trench. Read the blow before it lands.",
       "status": "in-dev",
       "faction": "Wardens",
-      "genre": "Fighting",
+      "genre": "One-on-one fighting",
       "summary": "Fight as Ditch, the Warden who never got the order to fall back, against a Scourge Ripper in a trench crater. Step, jab, charge a heavy blow or guard, and watch for the tell before each attack.",
-      "coverPath": "/images/games/brawl.webp",
+      "coverPath": "/art/games/brawl/cover-1032.webp",
       "highlights": [
         "Tap to jab, hold to charge a heavy blow",
         "Two enemy attacks, each with its own tell and answer",
@@ -49,12 +49,12 @@
     {
       "slug": "pactfall",
       "title": "Pactfall",
-      "blurb": "Pyre against Warden in a lane battle built around the Pact.",
+      "blurb": "Lead the Pyre across the Sunder and break the Warden seal.",
       "status": "in-dev",
       "faction": "Pyre vs Wardens",
-      "genre": "Lane Battle",
+      "genre": "Lane battle",
       "summary": "Lead the Pyre Duelist across the Sunder. Fight the Warden Bastion, escort your troops to the enemy seal and keep your own standing.",
-      "coverPath": "/images/games/pactfall.webp",
+      "coverPath": "/art/games/pactfall/cover-1032.webp",
       "highlights": [
         "Play as the Pyre Duelist against the Warden Bastion",
         "Escort your side to the enemy seal",
@@ -68,11 +68,11 @@
     {
       "slug": "neat-nook",
       "title": "Neat Nook",
-      "blurb": "A calm 3D puzzle about tidying messy rooms.",
+      "blurb": "A messy room, five spare spaces and all the time you need.",
       "status": "in-dev",
-      "genre": "Puzzle",
+      "genre": "Tidy-up puzzle",
       "summary": "Find the matching objects hidden around a room, clear each request and keep your tray from filling up. It plays offline.",
-      "coverPath": "/images/games/neat-nook.webp",
+      "coverPath": "/art/games/neat-nook/cover-1032.webp",
       "highlights": [
         "Thirty rooms across six chapters, plus a daily challenge",
         "Bedrooms, kitchens, offices, bathrooms and lounges",
@@ -84,9 +84,9 @@
       "title": "Bus Jitters",
       "blurb": "Get every Pomeranian on the right bus before the loop jams.",
       "status": "in-dev",
-      "genre": "Puzzle",
+      "genre": "Bus puzzle",
       "summary": "Send buses out of a packed seaside depot and match them to the pups going round the loop. Fill every bay with the wrong colors and the loop jams.",
-      "coverPath": "/images/games/bus-jitters.webp",
+      "coverPath": "/art/games/bus-jitters/cover-1032.webp",
       "highlights": [
         "Buses that carry 16, 20 or 24 Pomeranians",
         "Three worlds, then endless levels",
@@ -96,12 +96,12 @@
     {
       "slug": "deadlane",
       "title": "Deadlane",
-      "blurb": "Tower defense for the Wardens. Hold the lane.",
+      "blurb": "Eight tower sites, five waves and one lane to hold.",
       "status": "prototype",
       "faction": "Wardens",
-      "genre": "Lane Defense",
+      "genre": "Tower defence",
       "summary": "Build and upgrade towers along the lane and hold the line through five waves of Scourge.",
-      "coverPath": "/images/games/deadlane.webp",
+      "coverPath": "/art/games/deadlane/cover-1032.webp",
       "highlights": [
         "Five waves to survive",
         "Eight tower sites to build and upgrade"
@@ -114,12 +114,12 @@
     {
       "slug": "redline",
       "title": "Redline",
-      "blurb": "Run messages through a burning route and don't stop.",
+      "blurb": "Over the barriers, under the gates. Never stop.",
       "status": "prototype",
       "faction": "Pyre",
-      "genre": "Courier Runner",
+      "genre": "Courier runner",
       "summary": "Carry the message as far as you can. Jump the barriers, roll under the gates and keep moving.",
-      "coverPath": "/images/games/redline.webp",
+      "coverPath": "/art/games/redline/cover-1032.webp",
       "highlights": [
         "Jump over barriers and roll under gates",
         "Go for distance and beat your best run"
@@ -132,12 +132,12 @@
     {
       "slug": "rothulk",
       "title": "Rothulk",
-      "blurb": "Fight your way through a living Scourge ship.",
+      "blurb": "Climb inside the hulk, stomp the parasites and reach the core.",
       "status": "prototype",
       "faction": "Scourge",
-      "genre": "Platform Infiltration",
+      "genre": "Infiltration platformer",
       "summary": "Cross the decks of a beached Scourge breach-ship, stomp the parasites and reach the core.",
-      "coverPath": "/images/games/rothulk.webp",
+      "coverPath": "/art/games/rothulk/cover-1032.webp",
       "highlights": [
         "Deck-by-deck platforming",
         "Stomp parasites on the way to the core"
@@ -150,12 +150,12 @@
     {
       "slug": "starblight",
       "title": "Starblight",
-      "blurb": "Shoot the infection out of orbit.",
+      "blurb": "Dodge the orbital fire and bring the carrier down.",
       "status": "prototype",
       "faction": "Orbital Front",
-      "genre": "Arcade Shooter",
+      "genre": "Space shooter",
       "summary": "Fly through Scourge infection above the planet, dodge the orbital fire and destroy the carrier.",
-      "coverPath": "/images/games/starblight.webp",
+      "coverPath": "/art/games/starblight/cover-1032.webp",
       "highlights": [
         "Dodge orbital fire",
         "Destroy the carrier to win"
@@ -168,12 +168,12 @@
     {
       "slug": "warline",
       "title": "Warline",
-      "blurb": "A turn-based fight for six districts.",
+      "blurb": "Six districts to secure in fifteen turns.",
       "status": "prototype",
       "faction": "The Front",
-      "genre": "Strategy",
+      "genre": "Turn-based strategy",
       "summary": "Invest in mills, raise armies and secure six districts in fifteen turns.",
-      "coverPath": "/images/hero.webp",
+      "coverPath": "/art/games/warline/cover-1032.webp",
       "highlights": [
         "Six districts, fifteen turns",
         "Balance your economy against your army"

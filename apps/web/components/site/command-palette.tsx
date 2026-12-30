@@ -26,9 +26,9 @@ const FACTIONS = [
 ] as const;
 
 const PAGES = [
-  { label: "Game Studio MCP", href: "/#mcp" },
+  { label: "Studio tools and MCP", href: "/mcp" },
   { label: "Home", href: "/" },
-  { label: "Games & apps", href: "/#releases" },
+  { label: "All ten games", href: "/games" },
   { label: "Factions", href: "/factions" },
   { label: "Assets", href: "/assets" },
   { label: "Build Log", href: "/log" },

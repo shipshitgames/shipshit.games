@@ -1,0 +1,98 @@
+#!/usr/bin/env bun
+/**
+ * Builds every size of the game art the site serves, from one folder of masters.
+ *
+ *   bun scripts/game-media.ts <masters-dir>
+ *
+ * Expected layout, all files optional:
+ *
+ *   <masters-dir>/<game-slug>/title.png     drawn title, transparent
+ *   <masters-dir>/<game-slug>/hero.webp     wide art, 16:9
+ *   <masters-dir>/<game-slug>/cover.webp    portrait cover, 3:4
+ *   <masters-dir>/<game-slug>/footage.mp4   gameplay clip
+ *
+ * To replace a clip, put the new footage.mp4 in its game folder and run this
+ * again: the poster is cut from the clip, so the two never disagree.
+ *
+ * Needs `cwebp` and `ffmpeg` on the PATH.
+ */
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import path from "node:path";
+
+import { GAMES } from "@shipshitgames/shared";
+
+import { ART_WIDTHS, GAME_ART_ROOT, type ArtKind } from "../lib/games/art";
+import { WEB_ROOT } from "./sync/paths";
+
+const MASTERS: Record<ArtKind, string> = {
+  title: "title.png",
+  hero: "hero.webp",
+  cover: "cover.webp",
+};
+
+const WEBP_QUALITY: Record<ArtKind, string> = { title: "86", hero: "80", cover: "80" };
+
+async function run(command: string[]): Promise<void> {
+  const child = Bun.spawn(command, { stdout: "ignore", stderr: "pipe" });
+  const [code, stderr] = await Promise.all([child.exited, new Response(child.stderr).text()]);
+  if (code !== 0) throw new Error(`${command.join(" ")}\n${stderr}`);
+}
+
+async function buildImages(source: string, output: string, kind: ArtKind): Promise<void> {
+  await Promise.all(
+    ART_WIDTHS[kind].map((width) => {
+      const args = ["-quiet", "-m", "6", "-q", WEBP_QUALITY[kind], "-resize", String(width), "0"];
+      return run(["cwebp", ...args, source, "-o", path.join(output, `${kind}-${width}.webp`)]);
+    }),
+  );
+}
+
+/** The poster is the frame a little past the middle, when the action is on. */
+async function posterTime(source: string): Promise<string> {
+  const probe = Bun.spawn([
+    "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", source,
+  ]);
+  const duration = Number(await new Response(probe.stdout).text());
+  if (!Number.isFinite(duration) || duration <= 0) throw new Error(`no duration in ${source}`);
+  return (duration * 0.57).toFixed(2);
+}
+
+async function buildFootage(source: string, output: string): Promise<void> {
+  const ffmpeg = ["ffmpeg", "-y", "-v", "error"];
+  const scale = "scale='min(1280,iw)':-2";
+  await Promise.all([
+    run([
+      ...ffmpeg, "-i", source, "-an", "-vf", `fps=30,${scale}`,
+      "-c:v", "libx264", "-preset", "medium", "-crf", "30", "-maxrate", "1600k", "-bufsize", "3200k",
+      "-pix_fmt", "yuv420p", "-movflags", "+faststart", path.join(output, "footage.mp4"),
+    ]),
+    run([
+      ...ffmpeg, "-ss", await posterTime(source), "-i", source, "-frames:v", "1", "-vf", scale,
+      "-c:v", "libwebp", "-quality", "78", path.join(output, "footage-poster.webp"),
+    ]),
+  ]);
+}
+
+const mastersDir = process.argv[2];
+if (!mastersDir) throw new Error("usage: bun scripts/game-media.ts <masters-dir>");
+
+const known = new Set(GAMES.map((game) => game.slug));
+const slugs = readdirSync(mastersDir).filter((name) => known.has(name));
+if (slugs.length === 0) throw new Error(`no game folders in ${mastersDir}`);
+
+await Promise.all(
+  slugs.map(async (slug) => {
+    const input = path.join(mastersDir, slug);
+    const output = path.join(WEB_ROOT, "public", GAME_ART_ROOT, slug);
+    mkdirSync(output, { recursive: true });
+
+    const jobs = (Object.keys(MASTERS) as ArtKind[])
+      .filter((kind) => existsSync(path.join(input, MASTERS[kind])))
+      .map((kind) => buildImages(path.join(input, MASTERS[kind]), output, kind));
+    const footage = path.join(input, "footage.mp4");
+    if (existsSync(footage)) jobs.push(buildFootage(footage, output));
+
+    await Promise.all(jobs);
+    console.log(`${slug}: ${jobs.length} masters`);
+  }),
+);

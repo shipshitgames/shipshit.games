@@ -1,7 +1,7 @@
 import { test, expect, type ConsoleMessage, type Page } from "@playwright/test";
 
 /**
- * Lane B coverage: /log terminal feed, restructured home (real stats + release slate), and the /youtube latest-uploads grid. e2e runs with
+ * Lane B coverage: /log terminal feed and the /youtube latest-uploads grid. e2e runs with
  * CONTENT_SNAPSHOT_ONLY=1, so every fetcher serves the committed snapshot
  * (live=false) — the /log snapshot notice must therefore be visible.
  */
@@ -35,26 +35,6 @@ test("/log renders the grouped terminal feed from the snapshot", async ({ page }
   await expect(page.getByTestId("snapshot-notice")).toContainText(/snapshot from \d{4}-\d{2}-\d{2}/);
 
   expect(errors, `console errors on /log: ${errors.join(" | ")}`).toEqual([]);
-});
-
-test("home shows real stats and the release slate", async ({ page }) => {
-  const errors = trackConsoleErrors(page);
-
-  const response = await page.goto("/", { waitUntil: "domcontentloaded" });
-  expect(response!.status(), "bad status for /").toBeLessThan(400);
-
-  // Stats strip renders with at least one numeric value > 0.
-  await expect(page.getByTestId("stats-strip")).toBeVisible();
-  const firstStat = await page.getByTestId("stat-value").first().innerText();
-  expect(Number(firstStat.replace(/[^\d]/g, ""))).toBeGreaterThan(0);
-
-  // Latest shipped strip links to the full build log.
-  await expect(page.getByTestId("latest-shipped")).toBeVisible();
-  await expect(page.getByRole("link", { name: /full build log/i })).toBeVisible();
-
-  await expect(page.locator("#releases")).toBeVisible();
-
-  expect(errors, `console errors on /: ${errors.join(" | ")}`).toEqual([]);
 });
 
 test("/youtube lists latest uploads with thumbnails", async ({ page }) => {

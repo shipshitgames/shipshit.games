@@ -1,32 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Oswald } from "next/font/google";
-import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-  variable: "--font-oswald",
-});
-
-import { PostHogAnalytics } from "@/components/site/posthog-analytics";
-
-import { SiteHeader } from "@/components/site/site-header";
-import { SiteFooter } from "@/components/site/site-footer";
-import { Grain } from "@/components/site/atmosphere";
+import { fontVariables } from "@/app/fonts";
 import { CommandPalette } from "@/components/site/command-palette";
 import { Konami } from "@/components/site/konami";
+import { PostHogAnalytics } from "@/components/site/posthog-analytics";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
+import { themeCss } from "@/lib/games/theme-css";
 import { jsonLdString, organizationJsonLd } from "@/lib/seo";
 
+import "./globals.css";
+
 const description =
-  "Watch Ship Shit Games build Deadrot with AI agents. Follow the 2027 lineup of download-only mobile games and iOS apps and the upcoming hosted Game Studio MCP.";
+  "Ship Shit Games is making ten iPhone games in public: eight set in the world of Deadrot, plus the puzzles Neat Nook and Bus Jitters.";
 
 export const metadata: Metadata = {
   // `||` not `??`: the env var exists as an empty string on Vercel and
@@ -35,7 +21,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://shipshit.games"
   ),
   title: {
-    default: "Ship Shit Games — building games with AI, in public",
+    default: "Ship Shit Games: ten iPhone games in the works",
     template: "%s — Ship Shit Games",
   },
   description,
@@ -50,7 +36,7 @@ export const metadata: Metadata = {
         url: "/images/og/shipshit-games.jpg",
         width: 1200,
         height: 630,
-        alt: "Ship Shit Games",
+        alt: "Ship Shit Games and the covers of its ten games",
         type: "image/jpeg",
       },
     ],
@@ -61,11 +47,9 @@ export const metadata: Metadata = {
     description,
     images: ["/images/og/shipshit-games.jpg"],
   },
-  icons: {
-    icon: [{ url: "/icon.png", sizes: "420x420", type: "image/png" }],
-    apple: [{ url: "/apple-icon.png", sizes: "420x420", type: "image/png" }],
-  },
 };
+
+const THEME_CSS = themeCss();
 
 export default function RootLayout({
   children,
@@ -73,24 +57,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${oswald.variable}`}
-      style={
-        {
-          "--font-body": 'var(--font-inter), system-ui, sans-serif',
-          "--font-display":
-            'var(--font-oswald), "Arial Narrow", "Helvetica Neue", sans-serif',
-          "--font-label":
-            'var(--font-oswald), "Arial Narrow", "Helvetica Neue", sans-serif',
-        } as React.CSSProperties
-      }
-    >
-      <body className="min-h-screen bg-void font-body text-ash antialiased">
+    <html lang="en" className={fontVariables}>
+      <head>
+        <style>{THEME_CSS}</style>
+      </head>
+      <body className="theme-fade min-h-screen antialiased">
         <script type="application/ld+json">
           {jsonLdString(organizationJsonLd())}
         </script>
-        <Grain />
         <SiteHeader />
         {children}
         <SiteFooter />

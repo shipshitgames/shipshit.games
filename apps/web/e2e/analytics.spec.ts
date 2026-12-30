@@ -89,11 +89,11 @@ test.describe("funnel analytics", () => {
     );
   }
 
-  test("home hero tracks the build channel", async ({ page }) => {
+  test("home gameplay section tracks the build channel", async ({ page }) => {
     await ready(page, "/");
     await page
-      .getByRole("link", { name: /watch builds/i })
-      .first()
+      .locator("#play")
+      .getByRole("link", { name: /more videos/i })
       .click();
     await expect.poll(() => readEvents(page)).toContainEqual({
       name: "channel_click",
@@ -138,7 +138,7 @@ test.describe("funnel analytics", () => {
     const footer = page.locator("footer");
 
     await footer.getByRole("link", { name: /github/i }).click();
-    await footer.getByRole("link", { name: /shipshitshow/i }).click();
+    await footer.getByRole("link", { name: /youtube/i }).click();
 
     await expect.poll(() => readEvents(page)).toEqual(
       expect.arrayContaining([

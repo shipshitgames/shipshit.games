@@ -1,4 +1,5 @@
 import { test, expect, type ConsoleMessage, type Page } from "@playwright/test";
+import { GAMES } from "@shipshitgames/shared";
 
 function trackConsoleErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -30,27 +31,16 @@ test("scourge survivors brief shows the lore-driven sections", async ({ page }) 
     "href",
     "https://github.com/shipshitgames/deadrot.com/tree/master/apps/games/scourge-survivors",
   );
-  await expect(page.getByRole("link", { name: /skills library/i })).toHaveAttribute(
-    "href",
-    "https://github.com/shipshitgames/skills",
-  );
-  await expect(page.getByRole("link", { name: /^ship shit show$/i })).toHaveAttribute(
-    "href",
-    "/youtube",
-  );
 
-  // Lore features grid.
+  // The design behind the game: features, fighters and enemies, in words.
   await expect(page.getByText("Survive, then go deeper")).toBeVisible();
   await expect(page.getByText("The loop IS the game")).toBeVisible();
-
-  // Playable operators roster (eyebrow label + character cards).
-  await expect(page.getByText("Playable operators", { exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Ranger", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Bulwark", exact: true })).toBeVisible();
-
-  // Known threats bestiary.
-  await expect(page.getByText("Known threats", { exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Swarm Ripper" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Fighters", exact: true })).toBeVisible();
+  await expect(page.locator("dt", { hasText: "Ranger" })).toBeVisible();
+  await expect(page.locator("dt", { hasText: "Bulwark" })).toBeVisible();
+  await expect(page.locator("dt", { hasText: "Swarm Ripper" })).toBeVisible();
+  // No pixel sprites and no older art on a game page.
+  await expect(page.locator('main img[src*="/sprites/"], main img[src*="/images/"]')).toHaveCount(0);
 
   // Roadmap counts from the committed board snapshot.
   const counts = page.getByTestId("roadmap-counts");
@@ -92,8 +82,20 @@ test("neat nook brief has no browser preview and points to the newsletter", asyn
   await expect(page.locator('main a[href^="https://deadrot.com"]')).toHaveCount(0);
   await expect(page.getByRole("link", { name: /get the newsletter/i })).toHaveAttribute(
     "href",
-    "/#newsletter",
+    "#newsletter",
   );
 
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+});
+
+test("every game page has its own theme, title and share image", async ({ page }) => {
+  for (const { slug, title } of GAMES) {
+    await page.goto(`/games/${slug}`, { waitUntil: "domcontentloaded" });
+    await expect(page.locator("main")).toHaveAttribute("data-theme", slug);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      new RegExp(`/art/games/${slug}/share\\.jpg$`),
+    );
+  }
 });

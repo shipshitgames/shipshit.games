@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { Backdrop } from "@/components/site/atmosphere";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { SectionHeading } from "@/components/site/section-heading";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { EventRow } from "@/components/log/event-feed";
 import { groupEventsByDay, utcDay } from "@/components/log/event-feed-utils";
@@ -28,9 +28,8 @@ export default async function LogPage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-gunmetal/40 px-6 pb-12 pt-32">
-        <Backdrop />
-        <div className="relative z-10 mx-auto max-w-5xl">
+      <section className="relative overflow-hidden page-gutter pb-12 pt-32">
+        <div className="relative z-10 max-w-5xl">
           <Breadcrumbs
             items={[
               { name: "Home", href: "/" },
@@ -39,31 +38,31 @@ export default async function LogPage() {
           />
           <div className="mt-8">
             <Eyebrow>Build log</Eyebrow>
-            <h1 className="text-glow mt-5 max-w-3xl font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone sm:text-6xl">
+            <SectionHeading as="h1" className="mt-5 max-w-3xl">
               Every ship leaves a trail.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash">
+            </SectionHeading>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               Merged pull requests and commits across the studio and DEADROT
               repos — the unedited record of the build, pulled from GitHub.
             </p>
-            <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm text-ash">
+            <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm text-muted-foreground">
               <span>
-                <span className="font-bold text-bone">{data.events.length}</span> events
+                <span className="font-bold text-foreground">{data.events.length}</span> events
               </span>
-              <span className="text-gunmetal">/</span>
+              <span className="text-muted-foreground">/</span>
               <span>
-                <span className="font-bold text-hellfire">{data.stats.mergedPrsTotal}</span>{" "}
+                <span className="font-bold text-accent">{data.stats.mergedPrsTotal}</span>{" "}
                 PRs merged all-time
               </span>
-              <span className="text-gunmetal">/</span>
+              <span className="text-muted-foreground">/</span>
               <span>
-                <span className="font-bold text-bone">{prCount}</span> merges in this window
+                <span className="font-bold text-foreground">{prCount}</span> merges in this window
               </span>
             </p>
             {!live ? (
               <p
                 data-testid="snapshot-notice"
-                className="mt-3 font-mono text-xs text-ash/60"
+                className="mt-3 font-mono text-xs text-muted-foreground"
               >
                 snapshot from {utcDay(data.generatedAt)} — live feed resumes on next sync
               </p>
@@ -72,13 +71,13 @@ export default async function LogPage() {
         </div>
       </section>
 
-      <section className="px-6 py-14">
-        <div className="mx-auto max-w-5xl">
-          <div className="hud-frame overflow-hidden rounded-md bg-void">
-            <div className="flex items-center gap-2 border-b border-gunmetal/60 bg-coal px-4 py-2.5 font-mono text-xs text-ash">
+      <section className="page-gutter py-14">
+        <div className="max-w-5xl">
+          <div className="border overflow-hidden rounded-md bg-background">
+            <div className="flex items-center gap-2 border-b border-border/60 bg-card px-4 py-2.5 font-mono text-xs text-muted-foreground">
               <span aria-hidden className="size-2 rounded-full bg-blood" />
-              <span aria-hidden className="size-2 rounded-full bg-hellfire" />
-              <span aria-hidden className="size-2 rounded-full bg-gunmetal" />
+              <span aria-hidden className="size-2 rounded-full bg-accent" />
+              <span aria-hidden className="size-2 rounded-full bg-border" />
               <span className="ml-2 uppercase tracking-widest">
                 shipshitgames · activity feed
               </span>
@@ -87,7 +86,7 @@ export default async function LogPage() {
               <section key={group.day} aria-label={`Activity on ${group.day}`}>
                 <h2
                   data-testid="log-day"
-                  className="border-b border-gunmetal/60 bg-coal/60 px-4 py-2 font-display text-sm font-bold uppercase tracking-[0.25em] text-hellfire"
+                  className="border-b border-border/60 bg-card/60 px-4 py-2 text-sm font-bold text-accent"
                 >
                   {group.day}
                 </h2>
@@ -105,14 +104,14 @@ export default async function LogPage() {
                 </ul>
               </section>
             ))}
-            <p className="px-4 py-3 font-mono text-xs text-ash/60">
-              <span className="text-hellfire">$</span> end of window — full history lives
+            <p className="px-4 py-3 font-mono text-xs text-muted-foreground">
+              <span className="text-accent">$</span> end of window — full history lives
               on{" "}
               <a
                 href="https://github.com/shipshitgames"
                 target="_blank"
                 rel="noreferrer"
-                className="text-ash underline decoration-gunmetal underline-offset-2 transition-colors hover:text-bone"
+                className="text-muted-foreground underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
               >
                 github.com/shipshitgames
               </a>

@@ -1,31 +1,25 @@
 import { cva } from "class-variance-authority";
 
+/** Filled buttons take their colour, cut and corner radius from the page theme. */
+const FILLED =
+  "[clip-path:var(--button-cut)] rounded-(--button-radius) hover:brightness-110";
+
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium outline-none transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-display uppercase leading-none transition-[background-color,color,filter] focus-visible:outline-3 focus-visible:-outline-offset-6 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90",
-        outline:
-          "border border-gunmetal bg-coal/80 text-bone shadow-xs hover:border-hellfire hover:bg-iron hover:text-hellfire",
-        secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        default: `bg-primary text-primary-foreground ${FILLED}`,
+        inverse: `bg-foreground text-background ${FILLED}`,
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5",
-        lg: "h-11 rounded-md px-6 has-[>svg]:px-4",
-        xl: "h-13 rounded-md px-8 text-base has-[>svg]:px-6",
-        icon: "size-9",
+        sm: "h-10 px-3.5 text-[13px] desk:px-5.5 desk:text-[15px]",
+        lg: "h-11 px-4 text-[17px] desk:h-13 desk:px-7.5 desk:text-xl",
       },
     },
     defaultVariants: {
       variant: "default",
-      size: "default",
+      size: "lg",
     },
   }
 );

@@ -4,6 +4,9 @@ import { test, expect, type ConsoleMessage } from "@playwright/test";
 const PUBLIC_ROUTES = [
   "/",
   "/games",
+  "/games/scourge-survivors",
+  "/games/neat-nook",
+  "/mcp",
   "/assets",
   "/youtube",
   "/legal",
@@ -43,20 +46,17 @@ test("game gallery lists catalogue entries and links to detail pages", async ({ 
     page.locator(`[data-testid="game-card"][data-game-slug="${slug}"]`);
 
   const scourge = card("scourge-survivors");
-  await expect(scourge.getByRole("link", { name: /^scourge survivors$/i })).toHaveAttribute(
-    "href",
-    "/games/scourge-survivors",
-  );
-  await expect(scourge.getByRole("link", { name: /^browser preview$/i })).toHaveAttribute(
+  await expect(scourge.locator('a[href="/games/scourge-survivors"]')).toBeVisible();
+  await expect(scourge.getByRole("link", { name: /^browser preview/i })).toHaveAttribute(
     "href",
     "https://deadrot.com/scourge-survivors",
   );
-  // The badge is the claim the gallery makes about this game — assert it, or a
-  // silent status regression in games.json ships with a green suite.
-  await expect(scourge).toContainText("In Dev");
-  await expect(card("brawl")).toContainText("In Dev");
-  await expect(card("deadlane")).toContainText("Prototype");
-  await expect(card("neat-nook")).toContainText("In Dev");
+  // The status is the claim the gallery makes about a game: assert it, or a
+  // silent regression in games.json ships with a green suite.
+  await expect(cards.filter({ hasText: "In development for iPhone" })).toHaveCount(5);
+  await expect(cards.filter({ hasText: "iPhone prototype" })).toHaveCount(5);
+  await expect(card("brawl")).toContainText("In development for iPhone");
+  await expect(card("deadlane")).toContainText("iPhone prototype");
   await expect(card("neat-nook").getByRole("link", { name: /browser preview/i })).toHaveCount(0);
   await expect(page.locator('[data-game-slug="bloodlane"]')).toHaveCount(0);
   await expect(page.locator('[data-game-slug="zero-day"]')).toHaveCount(0);

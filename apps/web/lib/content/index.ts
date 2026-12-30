@@ -67,10 +67,6 @@ export function getAssetIndex(): AssetIndexEntry[] {
   return assetIndex;
 }
 
-export function getAssetsForGame(slug: string): AssetIndexEntry[] {
-  return assetIndex.filter((entry) => entry.game === slug);
-}
-
 /** Committed board snapshot; lib/github.ts may serve a fresher copy via ISR. */
 export function getRoadmapSnapshot(): RoadmapSnapshot {
   return roadmapSnapshot as RoadmapSnapshot;
