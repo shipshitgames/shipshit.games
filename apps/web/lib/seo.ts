@@ -1,8 +1,6 @@
 /** JSON-LD structured-data helpers. Render via a script tag in server components. */
 import type { Game } from "@shipshitgames/shared";
 
-import type { GameLore } from "@/lib/content/types";
-
 // `||` not `??`: tolerate the env var existing as an empty string.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://shipshit.games";
 
@@ -12,7 +10,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: "Ship Shit Games",
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/shipshit-games-wordmark.png`,
+    logo: `${SITE_URL}/brand/ship-shit-games.png`,
     sameAs: [
       "https://github.com/shipshitgames",
       "https://youtube.com/@ShipShitShow",
@@ -21,14 +19,14 @@ export function organizationJsonLd() {
   };
 }
 
-export function videoGameJsonLd(game: Game, lore: GameLore | null) {
+export function videoGameJsonLd(game: Game) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     name: game.title,
     url: `${SITE_URL}/games/${game.slug}`,
     image: `${SITE_URL}${game.coverPath}`,
-    description: lore?.overview ?? game.summary,
+    description: game.summary,
     genre: game.genre,
     gamePlatform: "iOS",
     applicationCategory: "Game",

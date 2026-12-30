@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { GAMES } from "@shipshitgames/shared";
 
 import loreJson from "@/content/lore.json";
-import { Backdrop } from "@/components/site/atmosphere";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { CharacterRoster } from "@/components/games/character-roster";
 import { EnemyBestiary } from "@/components/games/enemy-bestiary";
-import { StatusBadge } from "@/components/games/status-badge";
+import { GameWall } from "@/components/games/game-wall";
 import { accentStyle } from "@/components/games/accent";
+import { SectionHeading } from "@/components/site/section-heading";
 import { getCharacters, getFaction, UNIVERSE } from "@/lib/content";
+import { SHOWCASE_GAMES } from "@/lib/games/showcase";
 import type { FactionEntry, LoreSnapshot } from "@/lib/content/types";
 
 const SCOURGE_SLUG = "scourge";
@@ -95,9 +94,8 @@ function FactionHero({
   aside?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-gunmetal/40 px-6 pb-16 pt-32">
-      <Backdrop />
-      <div className="relative z-10 mx-auto max-w-7xl">
+    <section className="relative overflow-hidden page-gutter pb-16 pt-32">
+      <div className="relative z-10">
         <Breadcrumbs
           items={[
             { name: "Home", href: "/" },
@@ -109,17 +107,17 @@ function FactionHero({
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.5fr)] lg:items-start">
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="text-glow mt-5 font-display text-6xl font-bold uppercase leading-[0.84] tracking-tight text-bone sm:text-8xl">
+            <SectionHeading as="h1" className="mt-5">
               {name}
-            </h1>
+            </SectionHeading>
             <p
-              className="mt-7 max-w-2xl border-l-2 pl-4 font-display text-xl font-bold uppercase tracking-tight text-bone"
+              className="mt-7 max-w-2xl border-l-2 pl-4 font-display text-xl uppercase text-foreground"
               style={{ borderColor: "var(--accent)" }}
             >
               {tagline}
             </p>
             <div className="mt-6 max-w-2xl space-y-4">
-              <Paragraphs text={overview} className="leading-relaxed text-ash" />
+              <Paragraphs text={overview} className="leading-relaxed text-muted-foreground" />
             </div>
           </div>
           {aside}
@@ -130,55 +128,20 @@ function FactionHero({
 }
 
 function GamesList({ faction }: { faction: FactionEntry }) {
-  const games = faction.gameSlugs
-    .map((slug) => GAMES.find((game) => game.slug === slug))
-    .filter((game): game is (typeof GAMES)[number] => game !== undefined);
+  const games = SHOWCASE_GAMES.filter((game) => faction.gameSlugs.includes(game.slug));
   if (games.length === 0) return null;
 
   return (
-    <section className="px-6 py-20">
-      <div className="mx-auto max-w-7xl">
-        <Eyebrow>Active fronts</Eyebrow>
-        <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-          Where {faction.name} fights.
-        </h2>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {games.map((game) => (
-            <Link
-              key={game.slug}
-              href={`/games/${game.slug}`}
-              className="group overflow-hidden rounded-md border border-gunmetal bg-coal transition-all duration-300 hover:border-[var(--accent)] hover:shadow-[0_0_36px_-14px_var(--accent)]"
-            >
-              <div className="relative aspect-[1200/630] overflow-hidden bg-void">
-                <Image
-                  src={game.coverPath}
-                  alt={`${game.title} cover art`}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover [image-rendering:pixelated] transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent" />
-                <div className="absolute left-4 top-4">
-                  <StatusBadge status={game.status} />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-3 p-5">
-                <div>
-                  <h3 className="font-display text-xl font-bold uppercase leading-none tracking-tight text-bone">
-                    {game.title}
-                  </h3>
-                  <p className="mt-2 text-xs font-bold uppercase tracking-widest text-ash">{game.genre}</p>
-                </div>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-5 shrink-0 text-ash transition-colors group-hover:text-[var(--accent)]"
-                />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
+    <section className="page-gutter py-20">
+      <SectionHeading>Where they fight</SectionHeading>
+      <GameWall
+        games={games}
+        link={(game, card) => (
+          <Link href={`/games/${game.slug}`} className="group block">
+            {card}
+          </Link>
+        )}
+      />
     </section>
   );
 }
@@ -193,15 +156,15 @@ function ScourgePage() {
         tagline="It doesn't want to kill you. It wants to wear you."
         overview={UNIVERSE.premise}
         aside={
-          <aside className="rounded-md border border-gunmetal bg-coal/90 p-6">
+          <aside className="rounded-md border border-border bg-card/90 p-6">
             <Eyebrow>How the war is fought</Eyebrow>
             <div className="mt-4 space-y-5">
               {UNIVERSE.pillars.map((pillar) => (
                 <div key={pillar.title} className="border-l border-toxic/50 pl-4">
-                  <h2 className="font-display text-base font-bold uppercase tracking-tight text-bone">
+                  <h2 className="text-base font-bold text-foreground">
                     {pillar.title}
                   </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-ash">{pillar.desc}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pillar.desc}</p>
                 </div>
               ))}
             </div>
@@ -215,23 +178,23 @@ function ScourgePage() {
         title="Every known form of the rot."
       />
 
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-7xl rounded-md border border-gunmetal bg-coal p-8">
+      <section className="page-gutter py-20">
+        <div className="rounded-md border border-border bg-card p-8">
           <Eyebrow>Fight back</Eyebrow>
-          <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-bone">
+          <SectionHeading className="mt-3">
             Pick a doctrine and hold the lane.
-          </h2>
+          </SectionHeading>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/factions"
-              className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-widest text-toxic transition-colors hover:text-bone"
+              className="inline-flex items-center gap-2 text-xs font-bold text-toxic transition-colors hover:text-foreground"
             >
               The factions
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
             <Link
               href="/games"
-              className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-widest text-toxic transition-colors hover:text-bone"
+              className="inline-flex items-center gap-2 text-xs font-bold text-toxic transition-colors hover:text-foreground"
             >
               The games
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -262,23 +225,23 @@ export default async function FactionPage({ params }: { params: Promise<{ slug: 
         overview={faction.overview}
         aside={
           <aside className="space-y-6">
-            <div className="rounded-md border border-gunmetal bg-coal/90 p-6">
+            <div className="rounded-md border border-border bg-card/90 p-6">
               <Eyebrow>Playstyle</Eyebrow>
-              <p className="mt-4 text-sm leading-relaxed text-ash">{faction.playstyle}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{faction.playstyle}</p>
             </div>
-            <div className="rounded-md border border-gunmetal bg-coal/90 p-6">
+            <div className="rounded-md border border-border bg-card/90 p-6">
               <Eyebrow>Crest</Eyebrow>
-              <p className="mt-4 font-mono text-xs leading-relaxed text-ash">{faction.crestMotif}</p>
+              <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">{faction.crestMotif}</p>
             </div>
           </aside>
         }
       />
 
-      <section className="border-b border-gunmetal/40 px-6 py-20">
-        <div className="mx-auto max-w-7xl">
+      <section className="page-gutter py-20">
+        <div>
           <Eyebrow>The rivalry, the Pact</Eyebrow>
           <blockquote
-            className="mt-6 max-w-4xl space-y-4 border-l-2 bg-void/40 p-6 text-lg leading-relaxed text-bone"
+            className="mt-6 max-w-4xl space-y-4 border-l-2 bg-background/40 p-6 text-lg leading-relaxed text-foreground"
             style={{ borderColor: "var(--accent)" }}
           >
             <Paragraphs text={faction.rivalry} />

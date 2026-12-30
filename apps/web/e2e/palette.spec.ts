@@ -75,20 +75,49 @@ test("konami code triggers the scourge takeover", async ({ page }) => {
   await expect(takeover).toContainText(/the scourge sees you/i);
 });
 
-test("header nav exposes Build Log and Factions hrefs without navigating", async ({
-  page,
-}) => {
-  // /log and /factions are other lanes' routes — assert hrefs only.
+test("header and footer lead to every part of the site", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  const header = page.locator("header");
+  const expectLinks = async (scope: string, links: [string, string][]) => {
+    for (const [name, href] of links) {
+      await expect(page.locator(scope).getByRole("link", { name, exact: true })).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+  };
+  await expectLinks("body > header", [
+    ["Games", "/games"],
+    ["Deadrot", "https://deadrot.com"],
+    ["Videos", "/youtube"],
+    ["Studio", "/mcp"],
+    ["Get news", "/#newsletter"],
+  ]);
+  await expectLinks("body > footer", [
+    ["Factions", "/factions"],
+    ["Build log", "/log"],
+    ["Asset library", "/assets"],
+    ["Game design", "/game-design"],
+    ["Studio tools", "/mcp"],
+    ["Legal", "/legal"],
+  ]);
+});
 
-  const buildLog = header.getByRole("link", { name: "Build Log" });
-  await expect(buildLog).toBeVisible();
-  await expect(buildLog).toHaveAttribute("href", "/log");
+test("the phone menu opens, closes with Escape and follows links", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("body")).toHaveAttribute("data-palette-ready", "true");
 
-  const factions = header.getByRole("link", { name: "Factions" });
-  await expect(factions).toBeVisible();
-  await expect(factions).toHaveAttribute("href", "/factions");
+  const button = page.getByRole("button", { name: "Menu" });
+  const menu = page.locator("#site-menu");
+  await button.click();
+  await expect(menu).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+
+  await button.click();
+  await menu.getByRole("link", { name: "Games" }).click();
+  await page.waitForURL("**/games");
+  await expect(menu).toBeHidden();
 });
 
 test("no console errors on /", async ({ page }) => {

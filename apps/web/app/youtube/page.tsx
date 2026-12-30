@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, MonitorPlay, Radio, Terminal } from "lucide-react";
 
-import { Backdrop } from "@/components/site/atmosphere";
+import { SectionHeading } from "@/components/site/section-heading";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { Button } from "@/components/ui/button";
@@ -63,24 +63,23 @@ export default async function YoutubePage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-gunmetal/40 px-6 pb-20 pt-32">
-        <Backdrop />
-        <div className="relative z-10 mx-auto max-w-7xl">
+      <section className="relative overflow-hidden page-gutter pb-20 pt-32">
+        <div className="relative z-10">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-end">
             <div>
               <Eyebrow>Ship Shit Show</Eyebrow>
-              <h1 className="text-glow mt-5 max-w-3xl font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone sm:text-7xl">
+              <SectionHeading as="h1" className="mt-5 max-w-3xl">
                 The game builds are on YouTube.
-              </h1>
+              </SectionHeading>
             </div>
             <div>
-              <p className="text-lg leading-relaxed text-ash">
+              <p className="text-lg leading-relaxed text-muted-foreground">
                 Watch us test frontier coding models against real game work:
                 browser FPS builds, agent workflows, tool routing, and the messy
                 parts of shipping in public.
               </p>
               <div className="mt-7">
-                <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
+                <Button asChild>
                   <TrackedLink
                     href={CHANNEL_URL}
                     event="channel_click"
@@ -102,9 +101,9 @@ export default async function YoutubePage() {
               return (
                 <article
                   key={video.videoId}
-                  className="rounded-md border border-gunmetal bg-coal/90 p-5"
+                  className="rounded-md border border-border bg-card/90 p-5"
                 >
-                  <div className="aspect-video overflow-hidden rounded-md border border-gunmetal bg-void">
+                  <div className="aspect-video overflow-hidden rounded-md border border-border bg-background">
                     <iframe
                       className="h-full w-full"
                       src={`https://www.youtube.com/embed/${video.videoId}`}
@@ -115,23 +114,23 @@ export default async function YoutubePage() {
                       allowFullScreen
                     />
                   </div>
-                  <div className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-hellfire">
+                  <div className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent">
                     <Icon className="size-4" aria-hidden="true" />
                     <span>{label}</span>
-                    <span className="text-gunmetal">/</span>
-                    <span className="text-ash">{formatPublished(video.published)}</span>
+                    <span className="text-muted-foreground">/</span>
+                    <span className="text-muted-foreground">{formatPublished(video.published)}</span>
                   </div>
-                  <h2 className="mt-3 font-display text-2xl font-bold uppercase leading-tight tracking-tight text-bone">
+                  <h2 className="mt-3 font-display text-2xl uppercase leading-tight text-foreground">
                     {video.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ash">
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {video.summary}
                   </p>
                   <TrackedLink
                     href={watchUrl}
                     event="video_click"
                     eventProps={{ videoId: video.videoId, location: "youtube_featured" }}
-                    className="mt-5 inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-widest text-hellfire transition-colors hover:text-blood"
+                    className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-accent transition-colors hover:text-foreground"
                   >
                     Watch on YouTube
                     <ArrowRight className="size-4" aria-hidden="true" />
@@ -143,20 +142,20 @@ export default async function YoutubePage() {
         </div>
       </section>
 
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-7xl">
+      <section className="page-gutter py-16">
+        <div>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Eyebrow>Fresh from the channel</Eyebrow>
-              <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-bone sm:text-4xl">
+              <SectionHeading className="mt-3">
                 Latest uploads
-              </h2>
+              </SectionHeading>
             </div>
             <TrackedLink
               href={CHANNEL_URL}
               event="channel_click"
               eventProps={{ location: "youtube_page", action: "all_videos" }}
-              className="font-display text-xs font-bold uppercase tracking-widest text-hellfire transition-colors hover:text-blood"
+              className="text-xs font-bold text-accent transition-colors hover:text-foreground"
             >
               All videos →
             </TrackedLink>
@@ -172,10 +171,11 @@ export default async function YoutubePage() {
                 href={`https://www.youtube.com/watch?v=${video.videoId}`}
                 event="video_click"
                 eventProps={{ videoId: video.videoId, location: "youtube_latest" }}
-                className="group overflow-hidden rounded-md border border-gunmetal bg-coal transition-colors duration-300 hover:border-hellfire"
+                className="group overflow-hidden rounded-md border border-border bg-card transition-colors duration-300 hover:border-accent"
               >
-                <div className="relative aspect-video overflow-hidden bg-void">
+                <div className="relative aspect-video overflow-hidden bg-background">
                   <Image
+                    unoptimized
                     src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
                     alt={`${video.title} thumbnail`}
                     fill
@@ -184,10 +184,10 @@ export default async function YoutubePage() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="font-mono text-xs text-ash/70">
+                  <p className="font-mono text-xs text-muted-foreground">
                     {formatPublished(video.published)}
                   </p>
-                  <h3 className="mt-2 font-display text-lg font-bold uppercase leading-tight tracking-tight text-bone group-hover:text-hellfire">
+                  <h3 className="mt-2 font-display text-lg uppercase leading-tight text-foreground group-hover:text-accent">
                     {video.title}
                   </h3>
                 </div>

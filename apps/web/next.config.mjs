@@ -29,8 +29,12 @@ const nextConfig = {
     ];
   },
   images: {
-    // Assets are already delivered by the configured CDN/origin.
-    unoptimized: true,
+    // Game art is prepared in a few widths and picked by our own loader. No
+    // image goes through an optimization service.
+    loader: "custom",
+    loaderFile: "./lib/games/image-loader.ts",
+    deviceSizes: [640, 1032, 1280, 1664],
+    imageSizes: [320, 480],
     remotePatterns: [
       {
         protocol: "https",

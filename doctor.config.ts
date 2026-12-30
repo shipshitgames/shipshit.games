@@ -60,8 +60,31 @@ export default defineConfig({
       },
       {
         // Small visual primitive files intentionally colocate sibling components.
-        files: ["components/site/atmosphere.tsx", "src/Card.tsx"],
+        files: ["src/Card.tsx"],
         rules: ["react-doctor/no-multi-comp"],
+      },
+      {
+        // The server page hands the hero its game strip as a slot. Nothing here
+        // re-renders on the client, so there is no memoized child to protect.
+        files: ["app/page.tsx", "app/games/[[]slug]/page.tsx"],
+        rules: ["react-doctor/jsx-no-jsx-as-prop"],
+      },
+      {
+        // Different crops for phone and desktop need <picture>. The sources
+        // still come from next/image through getImageProps.
+        files: ["components/games/game-hero.tsx"],
+        rules: ["react-doctor/nextjs-no-img-element"],
+      },
+      {
+        // This inline script has to run while the HTML is parsed, so a link to a
+        // game theme never flashes the default one first.
+        files: ["components/home/showcase-provider.tsx"],
+        rules: ["react-doctor/nextjs-no-native-script"],
+      },
+      {
+        // Loaded by path from next.config.mjs (images.loaderFile).
+        files: ["lib/games/image-loader.ts"],
+        rules: ["deslop/unused-file"],
       },
       {
         // Desktop and package UI are not Next apps, so next/image is not

@@ -1,7 +1,5 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 
@@ -10,7 +8,7 @@ const NEWSLETTER_URL = "https://shipshitdev.substack.com/subscribe";
 
 export function Signup({ topic }: { topic: string }) {
   return (
-    <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
+    <Button asChild>
       <a
         href={NEWSLETTER_URL}
         target="_blank"
@@ -18,7 +16,6 @@ export function Signup({ topic }: { topic: string }) {
         onClick={() => trackEvent("newsletter_signup", { status: "intent", topic })}
       >
         Subscribe on Substack
-        <ExternalLink aria-hidden="true" />
       </a>
     </Button>
   );

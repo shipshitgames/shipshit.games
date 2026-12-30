@@ -9,12 +9,7 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <p
-      className={cn(
-        "font-display text-xs font-bold uppercase tracking-[0.35em] text-[var(--page-accent)]",
-        className
-      )}
-    >
+    <p className={cn("text-[17px] font-bold text-[var(--page-accent)]", className)}>
       {children}
     </p>
   );

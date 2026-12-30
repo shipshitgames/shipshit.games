@@ -61,24 +61,24 @@ export function VariantMatrix({
         return (
           <article
             key={entityId}
-            className="grid gap-6 rounded-md border border-gunmetal bg-coal p-6 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,1fr)] lg:items-center"
+            className="grid gap-6 rounded-md border border-border bg-card p-6 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,1fr)] lg:items-center"
           >
             <div>
-              <h3 className="font-display text-2xl font-bold uppercase leading-none tracking-tight text-bone">
+              <h3 className="font-display text-2xl uppercase leading-none text-foreground">
                 {lead.name}
               </h3>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-ash">
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
                 {entityId} · {variants.length} front{variants.length > 1 ? "s" : ""}
               </p>
               {lead.canon ? (
-                <p className="mt-3 text-sm leading-relaxed text-ash">{lead.canon}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{lead.canon}</p>
               ) : null}
             </div>
 
             <div className="flex flex-wrap gap-3">
               {variants.map((variant) => (
                 <figure key={variant.id} className="w-28 sm:w-32">
-                  <div className="relative flex aspect-square items-center justify-center rounded-md border border-gunmetal bg-void">
+                  <div className="relative flex aspect-square items-center justify-center rounded-md border border-border bg-background">
                     <Image
                       src={assetSrc(variant)}
                       alt={`${variant.name} as rendered for ${gameLabel(variant.game, gameTitles) ?? "the shared canon"}`}
@@ -89,11 +89,11 @@ export function VariantMatrix({
                     />
                   </div>
                   <figcaption className="mt-2 text-center">
-                    <span className="block truncate font-display text-[11px] font-bold uppercase tracking-widest text-hellfire">
+                    <span className="block truncate text-[11px] font-bold text-accent">
                       {gameLabel(variant.game, gameTitles) ?? "Canon"}
                     </span>
                     {variant.dimensions ? (
-                      <span className="block font-mono text-[10px] text-ash">
+                      <span className="block font-mono text-[10px] text-muted-foreground">
                         {formatDimensions(variant.dimensions)}
                       </span>
                     ) : null}

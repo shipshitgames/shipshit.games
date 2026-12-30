@@ -29,3 +29,25 @@ snapshots:
 ```bash
 bun apps/web/scripts/sync-content.ts --asset-base-url https://<cdn-origin>/assets
 ```
+
+## Game themes and art
+
+`lib/games/showcase.ts` holds the look of every game: colours, display font,
+button and tile shapes, gameplay text and footage size. The homepage, `/games`
+and the game pages all read it. Titles, genres and pitches come from
+`packages/shared/src/games.json`.
+
+The images and clips in `public/art/games` are generated. Put the masters in one
+folder per game and run:
+
+```bash
+bun scripts/game-media.ts <masters-dir>
+```
+
+To replace a gameplay clip, put the new `footage.mp4` in the game's folder and
+run the script again. It also cuts a new poster from the clip. After a change to
+the titles, art or theme colours, refresh the share images and icons:
+
+```bash
+bun scripts/share-images.ts
+```

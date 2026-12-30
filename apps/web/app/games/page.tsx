@@ -1,128 +1,97 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink, Smartphone } from "lucide-react";
-import { GAMES } from "@shipshitgames/shared";
+import type { GameStatus } from "@shipshitgames/shared";
 
-import { Backdrop } from "@/components/site/atmosphere";
-import { Eyebrow } from "@/components/site/eyebrow";
-import { Button } from "@/components/ui/button";
-import { GameGalleryGrid } from "@/components/games/game-gallery-grid";
-import type { GalleryGame } from "@/components/games/game-card";
-import { getCharacters, getGameLore } from "@/lib/content";
+import { GameWall } from "@/components/games/game-wall";
+import { PlayBuildLink } from "@/components/games/play-build-link";
+import { Newsletter } from "@/components/site/newsletter";
+import { SectionHeading } from "@/components/site/section-heading";
+import { SHOWCASE_GAMES, STATUS_LINES, type ShowcaseGame } from "@/lib/games/showcase";
+
+const DESCRIPTION =
+  "The ten iPhone games in the works at Ship Shit Games, and how far along each one is.";
+const SHARE_IMAGE = "/images/og/shipshit-games.jpg";
 
 export const metadata: Metadata = {
-  title: "Game Gallery",
-  description:
-    "The ten iPhone games in the works at Ship Shit Games, and how far along each one is.",
+  title: "All ten games",
+  description: DESCRIPTION,
   openGraph: {
-    title: "Ship Shit Games Game Gallery",
-    description:
-      "The ten iPhone games in the works at Ship Shit Games, and how far along each one is.",
+    title: "All ten games - Ship Shit Games",
+    description: DESCRIPTION,
     url: "https://shipshit.games/games",
     images: [
       {
-        url: "/images/og/shipshit-games.jpg",
+        url: SHARE_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Ship Shit Games game gallery",
+        alt: "Ship Shit Games and the covers of its ten games",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ship Shit Games Game Gallery",
-    description:
-      "The ten iPhone games in the works at Ship Shit Games, and how far along each one is.",
-    images: ["/images/og/shipshit-games.jpg"],
+    title: "All ten games - Ship Shit Games",
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
 };
 
-/** Join the shared gallery catalogue with committed lore (tagline, accent, roster sprites). */
-function buildGalleryGames(): GalleryGame[] {
-  return GAMES.map((game) => {
-    const lore = getGameLore(game.slug);
-    const sprites = lore
-      ? getCharacters(lore.characterSlugs)
-          .filter((character) => character.spritePath !== null)
-          .slice(0, 3)
-          .map((character) => ({ name: character.name, src: character.spritePath as string }))
-      : [];
+const STATUS_ORDER: GameStatus[] = ["finished", "playable", "in-dev", "prototype", "concept"];
 
-    return {
-      slug: game.slug,
-      title: game.title,
-      status: game.status,
-      genre: lore?.genre ?? game.genre,
-      faction: lore?.factionName ?? game.faction,
-      tagline: lore?.tagline ?? game.blurb,
-      coverPath: game.coverPath,
-      accent: lore?.accent ?? "blood",
-      browserPreview: game.browserPreview,
-      sprites,
-    };
-  });
+const HEADINGS: Record<GameStatus, string> = {
+  ...STATUS_LINES,
+  prototype: "iPhone prototypes",
+  concept: "iPhone concepts",
+};
+
+const GROUPS = STATUS_ORDER.flatMap((status) => {
+  const games = SHOWCASE_GAMES.filter((game) => game.status === status);
+  return games.length > 0 ? [{ status, games }] : [];
+});
+
+function BrowserPreview({ game }: { game: ShowcaseGame }) {
+  if (!game.browserPreview) return null;
+  return (
+    <PlayBuildLink
+      href={game.browserPreview.playUrl}
+      game={game.slug}
+      location="gallery"
+      className="mt-1 inline-block py-1 text-[15px] font-bold underline underline-offset-4"
+    >
+      Browser preview<span className="sr-only"> of {game.title}</span>
+    </PlayBuildLink>
+  );
 }
 
 export default function GamesPage() {
-  const games = buildGalleryGames();
-
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-gunmetal/40 px-6 pb-16 pt-32">
-        <Backdrop />
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(320px,0.58fr)] lg:items-end">
-            <div>
-              <Eyebrow>iPhone games</Eyebrow>
-              <h1 className="text-glow mt-5 max-w-4xl font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone sm:text-7xl">
-                Ten games in the works.
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ash">
-                Eight are set in the world of Deadrot. Neat Nook and Bus Jitters are
-                puzzle games of their own. None is on the App Store yet, so each
-                card shows how far along the game is.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
-                  <a href="https://deadrot.com" target="_blank" rel="noreferrer">
-                    Play the browser previews
-                    <ExternalLink aria-hidden="true" />
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="xl"
-                  variant="outline"
-                  className="border-gunmetal font-display uppercase tracking-widest text-bone hover:border-hellfire hover:text-hellfire"
-                >
-                  <Link href="/factions">Meet the factions</Link>
-                </Button>
-              </div>
-            </div>
-
-            <div className="rounded-md border border-gunmetal bg-coal/90 p-6">
-              <div className="flex items-center gap-3">
-                <Smartphone className="size-5 text-hellfire" aria-hidden="true" />
-                <h2 className="font-display text-xl font-bold uppercase tracking-tight text-bone">
-                  What you can play today
-                </h2>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-ash">
-                The Deadrot games began in the browser. Those early versions are
-                still free to play and need no account. The iPhone games are
-                separate builds, so expect them to look and play differently.
-              </p>
-            </div>
-          </div>
-        </div>
+      <section className="page-gutter pb-17 pt-32 desk:pb-24 desk:pt-40">
+        <SectionHeading as="h1">All ten games</SectionHeading>
+        <p className="mt-5 max-w-[62ch] text-[19px] leading-[1.55]">
+          Eight are set in the world of Deadrot. Neat Nook and Bus Jitters are puzzle games of
+          their own. None is on the App Store yet. The Deadrot games began in the browser, and
+          those early versions are still free to play.
+        </p>
+        {GROUPS.map(({ status, games }) => (
+          <section key={status} aria-labelledby={`games-${status}`} className="mt-16">
+            <h2 id={`games-${status}`} className="font-display text-3xl uppercase leading-none">
+              {HEADINGS[status]}
+            </h2>
+            <GameWall
+              games={games}
+              link={(game, card) => (
+                <Link href={`/games/${game.slug}`} className="group block">
+                  {card}
+                </Link>
+              )}
+              footer={(game) => <BrowserPreview game={game} />}
+            />
+          </section>
+        ))}
       </section>
-
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-7xl">
-          <GameGalleryGrid games={games} />
-        </div>
-      </section>
+      <Newsletter />
     </main>
   );
 }

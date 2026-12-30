@@ -121,7 +121,7 @@ export function AssetLightbox({
     <dialog
       ref={dialogRef}
       aria-label={entry ? `${entry.name} asset details` : "Asset details"}
-      className="m-auto w-[min(96vw,68rem)] overflow-hidden rounded-md border border-gunmetal bg-coal p-0 text-ash shadow-[0_28px_70px_rgba(0,0,0,0.72)] backdrop:bg-void/85 backdrop:backdrop-blur-[2px]"
+      className="m-auto w-[min(96vw,68rem)] overflow-hidden rounded-md border border-border bg-card p-0 text-muted-foreground shadow-[0_28px_70px_rgba(0,0,0,0.72)] backdrop:bg-background/85 backdrop:backdrop-blur-[2px]"
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") {
           event.preventDefault();
@@ -141,7 +141,7 @@ export function AssetLightbox({
           {/* ── Pixel-perfect preview ─────────────────────────────────────── */}
           <div
             ref={previewRef}
-            className="relative flex h-[46vh] items-center justify-center overflow-hidden bg-void p-6 lg:h-[64vh]"
+            className="relative flex h-[46vh] items-center justify-center overflow-hidden bg-background p-6 lg:h-[64vh]"
           >
             <div aria-hidden className="vignette pointer-events-none absolute inset-0" />
             <Image
@@ -170,7 +170,7 @@ export function AssetLightbox({
               onClick={goPrev}
               disabled={count < 2}
               aria-label="Previous asset"
-              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-md border border-gunmetal bg-coal/85 p-2 text-ash transition-colors hover:border-hellfire hover:text-bone disabled:opacity-40"
+              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-md border border-border bg-card/85 p-2 text-muted-foreground transition-colors hover:border-accent hover:text-foreground disabled:opacity-40"
             >
               <ChevronLeft className="size-5" aria-hidden="true" />
             </button>
@@ -179,11 +179,11 @@ export function AssetLightbox({
               onClick={goNext}
               disabled={count < 2}
               aria-label="Next asset"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-gunmetal bg-coal/85 p-2 text-ash transition-colors hover:border-hellfire hover:text-bone disabled:opacity-40"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-border bg-card/85 p-2 text-muted-foreground transition-colors hover:border-accent hover:text-foreground disabled:opacity-40"
             >
               <ChevronRight className="size-5" aria-hidden="true" />
             </button>
-            <p className="absolute bottom-3 left-1/2 -translate-x-1/2 font-mono text-xs text-ash">
+            <p className="absolute bottom-3 left-1/2 -translate-x-1/2 font-mono text-xs text-muted-foreground">
               {(index ?? 0) + 1} / {count}
               {pixelScale !== null ? ` · ${pixelScale}×` : null}
             </p>
@@ -192,22 +192,22 @@ export function AssetLightbox({
           {/* ── Provenance panel ──────────────────────────────────────────── */}
           <aside
             data-testid="asset-provenance"
-            className="relative flex max-h-[42vh] flex-col gap-5 overflow-y-auto border-t border-gunmetal bg-coal p-6 lg:max-h-[64vh] lg:border-l lg:border-t-0"
+            className="relative flex max-h-[42vh] flex-col gap-5 overflow-y-auto border-t border-border bg-card p-6 lg:max-h-[64vh] lg:border-l lg:border-t-0"
           >
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Close asset details"
-              className="absolute right-4 top-4 rounded-md border border-gunmetal bg-void p-1.5 text-ash transition-colors hover:border-hellfire hover:text-bone"
+              className="absolute right-4 top-4 rounded-md border border-border bg-background p-1.5 text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
 
             <div>
-              <p className="font-display text-xs font-bold uppercase tracking-[0.35em] text-hellfire">
+              <p className="text-xs font-bold text-accent">
                 Provenance
               </p>
-              <h2 className="mt-2 pr-8 font-display text-2xl font-bold uppercase leading-none tracking-tight text-bone">
+              <h2 className="mt-2 pr-8 font-display text-2xl uppercase leading-none text-foreground">
                 {entry.name}
               </h2>
             </div>
@@ -221,32 +221,32 @@ export function AssetLightbox({
             </dl>
 
             {entry.kind === "entity-variant" ? (
-              <span className="inline-flex w-fit items-center rounded-md border border-rust/70 bg-rust/15 px-2 py-1 font-display text-[11px] font-bold uppercase tracking-widest text-bone">
+              <span className="inline-flex w-fit items-center rounded-md border border-rust/70 bg-rust/15 px-2 py-1 text-[11px] font-bold text-foreground">
                 palette-locked · DOOM ramp
               </span>
             ) : null}
 
             {entry.provenance ? (
-              <div className="rounded-md border border-gunmetal bg-void p-4">
-                <p className="font-display text-[11px] font-bold uppercase tracking-widest text-hellfire">
+              <div className="rounded-md border border-border bg-background p-4">
+                <p className="text-[11px] font-bold text-accent">
                   AI provenance
                 </p>
                 <dl className="mt-3 space-y-2 font-mono text-xs leading-relaxed">
                   <div>
-                    <dt className="inline text-ash">tool · </dt>
-                    <dd className="inline text-bone">{entry.provenance.tool}</dd>
+                    <dt className="inline text-muted-foreground">tool · </dt>
+                    <dd className="inline text-foreground">{entry.provenance.tool}</dd>
                   </div>
                   <div>
-                    <dt className="inline text-ash">date · </dt>
-                    <dd className="inline text-bone">{entry.provenance.date}</dd>
+                    <dt className="inline text-muted-foreground">date · </dt>
+                    <dd className="inline text-foreground">{entry.provenance.date}</dd>
                   </div>
                   <div>
-                    <dt className="inline text-ash">kind · </dt>
-                    <dd className="inline text-bone">{entry.provenance.kind}</dd>
+                    <dt className="inline text-muted-foreground">kind · </dt>
+                    <dd className="inline text-foreground">{entry.provenance.kind}</dd>
                   </div>
                   <div>
-                    <dt className="inline text-ash">scope · </dt>
-                    <dd className="inline text-bone">{entry.provenance.scope}</dd>
+                    <dt className="inline text-muted-foreground">scope · </dt>
+                    <dd className="inline text-foreground">{entry.provenance.scope}</dd>
                   </div>
                 </dl>
               </div>
@@ -254,17 +254,17 @@ export function AssetLightbox({
 
             {entry.promptBase ? (
               <figure>
-                <figcaption className="font-display text-[11px] font-bold uppercase tracking-widest text-ash">
+                <figcaption className="text-[11px] font-bold text-muted-foreground">
                   Prompt base
                 </figcaption>
-                <blockquote className="mt-2 line-clamp-3 border-l border-hellfire/60 pl-3 font-mono text-xs leading-relaxed text-ash">
+                <blockquote className="mt-2 line-clamp-3 border-l border-accent/60 pl-3 font-mono text-xs leading-relaxed text-muted-foreground">
                   “{entry.promptBase}”
                 </blockquote>
               </figure>
             ) : null}
 
             {entry.canon ? (
-              <p className="text-sm leading-relaxed text-ash">{entry.canon}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{entry.canon}</p>
             ) : null}
           </aside>
         </div>
@@ -277,8 +277,8 @@ function ProvenanceFact({ label, value }: { label: string; value: string | null 
   if (!value) return null;
   return (
     <div>
-      <dt className="text-ash">{label}</dt>
-      <dd className="mt-0.5 capitalize text-bone">{value}</dd>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 capitalize text-foreground">{value}</dd>
     </div>
   );
 }

@@ -1,110 +1,94 @@
-import Image from "next/image";
-import { Gamepad2 } from "lucide-react";
-import type { Game } from "@shipshitgames/shared";
+import type { ReactNode } from "react";
+import { getImageProps } from "next/image";
 
-import { Backdrop } from "@/components/site/atmosphere";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { Eyebrow } from "@/components/site/eyebrow";
-import { Button } from "@/components/ui/button";
-import { accentStyle } from "@/components/games/accent";
-import { PlayBuildLink } from "@/components/games/play-build-link";
-import { StatusBadge } from "@/components/games/status-badge";
-import type { GameLore } from "@/lib/content/types";
+import { GameTitle } from "@/components/games/game-title";
+import { gameArt } from "@/lib/games/art";
+import { STATUS_LINES, type ShowcaseGame } from "@/lib/games/showcase";
 
-/**
- * Detail-page hero: cover backdrop, title, status, and link-out actions,
- * themed by the game's lore accent. Copy is the lore tagline + overview,
- * falling back to the shared summary when no lore exists (e.g. warline).
- */
-export function GameHero({ game, lore }: { game: Game; lore: GameLore | null }) {
-  const accent = lore?.accent ?? "blood";
+/** Portrait cover on phones, wide art from 821px. Only the visible one loads. */
+function HeroArt({ game, eager }: { game: ShowcaseGame; eager: boolean }) {
+  const shared = { alt: "", loading: eager ? "eager" : "lazy" } as const;
+  const wide = getImageProps({
+    ...shared,
+    src: gameArt(game.slug, "hero"),
+    width: 1664,
+    height: 936,
+    sizes: "100vw",
+  });
+  const portrait = getImageProps({
+    ...shared,
+    src: gameArt(game.slug, "cover"),
+    width: 1032,
+    height: 1376,
+    sizes: "100vw",
+    fetchPriority: eager ? "high" : undefined,
+  });
 
   return (
-    <section
-      style={accentStyle(accent)}
-      className="relative min-h-[620px] overflow-hidden border-b border-gunmetal/40 px-6 pb-16 pt-32"
-    >
-      <Backdrop />
-      <Image
-        src={game.coverPath}
-        alt=""
-        aria-hidden="true"
-        fill
-        priority
-        sizes="100vw"
-        className="pointer-events-none object-cover opacity-35 saturate-125 [image-rendering:pixelated]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-void via-void/82 to-void/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-void via-transparent to-void/60" />
-
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <Breadcrumbs
-          items={[
-            { name: "Home", href: "/" },
-            { name: "Games", href: "/games" },
-            { name: game.title, href: `/games/${game.slug}` },
-          ]}
+    <div data-for={game.slug} className="hero-slide absolute inset-0">
+      <picture>
+        <source media="(min-width: 821px)" srcSet={wide.props.srcSet} sizes="100vw" />
+        <img
+          {...portrait.props}
+          alt=""
+          className="h-[62%] w-full object-cover object-[50%_0] desk:h-full desk:object-[72%_20%]"
         />
+      </picture>
+    </div>
+  );
+}
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(320px,0.52fr)] lg:items-end">
-          <div>
-            <Eyebrow>{lore?.genre ?? game.genre}</Eyebrow>
-            <h1 className="text-glow mt-5 max-w-4xl font-display text-6xl font-bold uppercase leading-[0.84] tracking-tight text-bone sm:text-8xl">
-              {game.title}
-            </h1>
-
-            {lore ? (
-              <>
-                <p
-                  className="mt-7 max-w-2xl border-l-2 pl-4 font-display text-xl font-bold uppercase tracking-tight text-bone"
-                  style={{ borderColor: "var(--accent)" }}
-                >
-                  {lore.tagline}
-                </p>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ash">{lore.overview}</p>
-              </>
-            ) : (
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ash">{game.summary}</p>
-            )}
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <StatusBadge status={game.status} />
-              <span className="font-display text-xs font-bold uppercase tracking-widest text-ash">
-                {["iPhone", lore?.factionName ?? game.faction].filter(Boolean).join(" / ")}
-              </span>
-            </div>
-
-            {game.browserPreview ? (
-              <div className="mt-9">
-                <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
-                  <PlayBuildLink href={game.browserPreview.playUrl} game={game.slug} location="game_detail">
-                    <Gamepad2 aria-hidden="true" />
-                    Play the browser preview
-                  </PlayBuildLink>
-                </Button>
-              </div>
-            ) : null}
-          </div>
-
-          <div className="rounded-md border border-gunmetal bg-coal/90 p-6 shadow-[0_28px_80px_rgba(0,0,0,0.55)]">
-            <div className="relative aspect-[1200/630] overflow-hidden rounded-md border border-gunmetal bg-void">
-              <Image
-                src={game.coverPath}
-                alt={`${game.title} cover art`}
-                fill
-                sizes="(min-width: 1024px) 420px, 100vw"
-                className="object-cover [image-rendering:pixelated]"
+/**
+ * The full-height hero: art, drawn title, pitch, status and actions, with the
+ * game strip along the bottom. The homepage passes all ten games and the page
+ * theme shows one; a game page passes its own game.
+ */
+export function GameHero({
+  games,
+  eagerSlug,
+  titleTag: TitleTag,
+  actions,
+  strip,
+  children,
+}: {
+  games: ShowcaseGame[];
+  /** The game whose art is on screen first. The others load when shown. */
+  eagerSlug: string;
+  titleTag: "h1" | "h2";
+  actions: (game: ShowcaseGame) => ReactNode;
+  strip: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section
+      data-hero
+      className="scope-hero theme-fade relative h-[820px] overflow-hidden bg-background text-foreground desk:h-screen desk:max-h-[1000px] desk:min-h-[760px]"
+    >
+      {children}
+      {games.map((game) => (
+        <HeroArt key={game.slug} game={game} eager={game.slug === eagerSlug} />
+      ))}
+      <div aria-hidden className="hero-shade pointer-events-none absolute inset-0" />
+      <div className="page-gutter absolute inset-x-0 bottom-[150px] z-10 desk:bottom-[216px]">
+        {games.map((game) => (
+          <div key={game.slug} data-for={game.slug} className="max-w-[560px]">
+            <TitleTag>
+              <GameTitle
+                game={game}
+                eager={game.slug === eagerSlug}
+                sizes="(min-width: 821px) 560px, 300px"
+                className="mb-3.5 h-auto max-h-[150px] w-full object-contain object-[0_100%] desk:mb-5.5 desk:max-h-[330px]"
               />
-            </div>
-            <p
-              className="mt-5 border-l pl-4 text-sm leading-relaxed text-ash"
-              style={{ borderColor: "color-mix(in srgb, var(--accent) 60%, transparent)" }}
-            >
-              {game.blurb}
+            </TitleTag>
+            <p className="mb-1.5 max-w-[34ch] text-xl leading-[1.55]">{game.blurb}</p>
+            <p className="mb-4 text-base text-muted-foreground desk:mb-5.5">
+              {game.genre}. {STATUS_LINES[game.status]}.
             </p>
+            <div className="flex flex-wrap gap-2.5">{actions(game)}</div>
           </div>
-        </div>
+        ))}
       </div>
+      {strip}
     </section>
   );
 }

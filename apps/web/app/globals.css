@@ -2,30 +2,30 @@
 @import "tw-animate-css";
 @import "./theme.css";
 
-/* ── shadcn semantic tokens mapped onto the DOOM palette ───────────────────── */
+/* ── Semantic tokens ───────────────────────────────────────────────────────────
+   Page, text, accent, button, panel and hero colours come from the typed game
+   themes in lib/games/showcase.ts, printed by the root layout. The tokens below
+   are derived from them. */
 :root {
+  --font-body: var(--font-archivo), system-ui, sans-serif;
   --radius: 0.25rem;
-  --background: var(--color-void);
-  --foreground: var(--color-bone);
-  --card: var(--color-coal);
-  --card-foreground: var(--color-bone);
-  --popover: var(--color-coal);
-  --popover-foreground: var(--color-bone);
-  --primary: #c1121f;
-  --primary-foreground: #f4efe6;
-  --secondary: #1e1e22;
-  --secondary-foreground: #e9e3d6;
-  --muted: #1e1e22;
-  --muted-foreground: #9b958a;
-  --accent: #ff6a00;
-  --accent-foreground: #0a0a0a;
+  --card: color-mix(in srgb, white 6%, var(--page));
+  --card-foreground: var(--page-foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--page-foreground);
+  --secondary: var(--card);
+  --secondary-foreground: var(--page-foreground);
+  --muted: var(--card);
   --destructive: #c1121f;
   --destructive-foreground: #f4efe6;
-  --border: #34343c;
-  --input: #34343c;
-  --ring: #ff6a00;
-  /* Default page accent (overridden per-page via inline style). */
-  --page-accent: var(--color-hellfire);
+  --border: color-mix(in srgb, var(--page-foreground) 22%, var(--page));
+  --input: var(--border);
+  --ring: var(--accent);
+}
+
+@theme {
+  /* Below this the hero stacks and the navigation folds into a menu. */
+  --breakpoint-desk: 821px;
 }
 
 @theme inline {
@@ -48,6 +48,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-hero: var(--hero);
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
@@ -59,81 +62,130 @@
     border-color: var(--border);
   }
   html {
-    color-scheme: dark;
     scroll-behavior: smooth;
   }
   body {
-    background-color: var(--color-void);
-    color: var(--color-ash);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-body);
+    font-weight: 500;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+  :focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 3px;
+  }
   ::selection {
-    background: var(--color-blood);
-    color: var(--color-bone);
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 
-/* ── Cinematic atmosphere ──────────────────────────────────────────────────── */
-
-/* Film grain overlay — drop onto a full-bleed, pointer-events-none element. */
-.grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+@layer components {
+  /* Display fonts ship one weight each: slant them where the theme says so, and
+     never let the browser fake a bolder one. */
+  .font-display {
+    font-style: var(--display-style);
+    font-synthesis-weight: none;
+  }
 }
 
-/* Radial ember bloom anchored bottom — tinted by --page-accent. */
-.bloom-accent {
+/* ── Colour scopes ─────────────────────────────────────────────────────────────
+   Re-point the semantic tokens inside a band, so buttons and text in it need no
+   special cases. */
+@utility scope-hero {
+  --background: var(--hero);
+  --foreground: var(--hero-foreground);
+  --muted-foreground: var(--hero-muted);
+}
+@utility scope-panel {
+  --background: var(--panel);
+  --foreground: var(--panel-foreground);
+  --muted-foreground: var(--panel-foreground);
+  --primary: var(--page);
+  --primary-foreground: var(--page-foreground);
+}
+@utility scope-invert {
+  --background: var(--page-foreground);
+  --foreground: var(--page);
+  --muted-foreground: var(--page);
+  --primary: var(--page);
+  --primary-foreground: var(--page-foreground);
+}
+
+@utility page-gutter {
+  padding-inline: clamp(20px, 5vw, 72px);
+}
+
+/* Colours glide when the theme changes. */
+@utility theme-fade {
+  transition:
+    background-color 0.5s,
+    color 0.5s;
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────────── */
+
+/* Fades the art into the page colour behind the title and the picker. */
+@utility hero-shade {
   background:
-    radial-gradient(60% 50% at 50% 100%, color-mix(in srgb, var(--page-accent) 24%, transparent) 0%, transparent 70%),
-    radial-gradient(90% 70% at 50% 120%, rgba(193, 18, 31, 0.18) 0%, transparent 65%);
+    linear-gradient(transparent 26%, var(--background) 60%),
+    linear-gradient(var(--background) 3%, transparent 20%);
+  opacity: 0.9;
+  @variant desk {
+    background:
+      linear-gradient(90deg, var(--background) 4%, transparent 56%),
+      linear-gradient(transparent 58%, var(--background) 97%),
+      linear-gradient(var(--background), transparent 16%);
+  }
 }
 
-/* Vignette to keep edges dark and center readable. */
-.vignette {
-  background: radial-gradient(120% 90% at 50% 30%, transparent 40%, rgba(0, 0, 0, 0.75) 100%);
+/* A picker tile. `--picked` is 1 on the tile of the current theme. */
+@utility pick-tile {
+  flex: 0 0 calc(74px + 30px * var(--picked, 0));
+  height: 104px;
+  transform: skewX(var(--tile-skew));
+  border: 3px solid color-mix(in srgb, var(--accent) calc(var(--picked, 0) * 100%), transparent);
+  border-radius: var(--tile-radius);
+  transition:
+    flex 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.4s;
+  @variant desk {
+    flex: calc(1 + 0.7 * var(--picked, 0)) 1 0;
+    height: 140px;
+  }
+}
+@utility pick-art {
+  transform: skewX(calc(-1 * var(--tile-skew)));
+  filter: brightness(calc(0.62 + 0.38 * var(--picked, 0)));
 }
 
-.text-glow {
-  text-shadow: 0 0 36px color-mix(in srgb, var(--page-accent) 45%, transparent);
+/* Crossfade between heroes, but only after the first change: the first paint
+   shows the right hero at once. The theme rule for `data-for` (theme-css.ts)
+   sets the current slide to `display: block; opacity: 1`. */
+[data-live] .hero-slide {
+  opacity: 0;
+  transition:
+    opacity 0.6s,
+    display 0.6s allow-discrete;
 }
-.text-glow-blood {
-  text-shadow: 0 0 32px rgba(193, 18, 31, 0.55);
-}
-
-/* Fade an element's bottom edge into the void (for sprite art on tiles). */
-.mask-fade-b {
-  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
-}
-
-/* Hairline industrial frame. */
-.hud-frame {
-  box-shadow: inset 0 0 0 1px var(--color-gunmetal);
+@starting-style {
+  [data-live] .hero-slide.hero-slide.hero-slide {
+    opacity: 0;
+  }
 }
 
-@keyframes drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(0, -18px, 0) scale(1.03); }
-  100% { transform: translate3d(0, 0, 0) scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
-.animate-drift { animation: drift 14s ease-in-out infinite; }
-
-@keyframes flicker {
-  0%, 100% { opacity: 0.85; }
-  45% { opacity: 1; }
-  50% { opacity: 0.6; }
-  55% { opacity: 0.95; }
-}
-.animate-flicker { animation: flicker 5s ease-in-out infinite; }
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(7px); }
-}
-.animate-bob { animation: bob 2.4s ease-in-out infinite; }
 
 /* ── Lane D polish utilities ───────────────────────────────────────────────── */
 
@@ -146,40 +198,6 @@
     transparent 1px,
     transparent 3px
   );
-}
-
-/* Sprite hover pop — scale + accent drop-shadow, tinted by --page-accent. */
-.sprite-pop:hover {
-  transform: scale(1.1);
-  filter: drop-shadow(
-    0 0 12px color-mix(in srgb, var(--page-accent) 60%, transparent)
-  );
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .sprite-pop {
-    transition:
-      transform 200ms ease,
-      filter 200ms ease;
-  }
-
-  /* Soft hellfire glow pulse for "playable" status badges. */
-  @keyframes ember-pulse {
-    0%,
-    100% {
-      box-shadow:
-        0 0 0 1px rgba(255, 106, 0, 0.35),
-        0 0 10px -2px rgba(255, 106, 0, 0.35);
-    }
-    50% {
-      box-shadow:
-        0 0 0 1px rgba(255, 106, 0, 0.65),
-        0 0 18px -2px rgba(255, 106, 0, 0.7);
-    }
-  }
-  .badge-pulse {
-    animation: ember-pulse 2.6s ease-in-out infinite;
-  }
 }
 
 /* ── Scourge takeover (konami) ─────────────────────────────────────────────── */

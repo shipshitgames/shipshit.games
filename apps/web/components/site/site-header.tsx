@@ -1,153 +1,99 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 
-import { cn } from "@/lib/utils";
 import { PALETTE_OPEN_EVENT } from "@/components/site/command-palette";
+import { Logo } from "@/components/site/logo";
+import { TrackedLink } from "@/components/site/tracked-link";
+import { Button } from "@/components/ui/button";
 
-const NAV = [
-  { label: "Games & apps", href: "/#releases" },
-  { label: "Factions", href: "/factions" },
-  { label: "Assets", href: "/assets" },
-  { label: "Build Log", href: "/log" },
-  { label: "Game design", href: "/game-design" },
-  { label: "Videos", href: "/youtube" },
-] as const;
+const LINK = "text-[15px] font-bold underline-offset-6 hover:underline aria-[current=page]:underline";
 
-const MCP = { label: "MCP", href: "/#mcp" } as const;
-
-function isActive(pathname: string, href: string): boolean {
-  return pathname === href || pathname.startsWith(`${href}/`);
+function NavLinks({ pathname, className = LINK }: { pathname: string; className?: string }) {
+  const current = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
+  return (
+    <>
+      <Link href="/games" aria-current={current("/games")} className={className}>
+        Games
+      </Link>
+      <TrackedLink
+        href="https://deadrot.com"
+        event="community_click"
+        eventProps={{ location: "header", platform: "deadrot" }}
+        className={className}
+      >
+        Deadrot
+      </TrackedLink>
+      <Link href="/youtube" aria-current={current("/youtube")} className={className}>
+        Videos
+      </Link>
+      <Link href="/mcp" aria-current={current("/mcp")} className={className}>
+        Studio
+      </Link>
+    </>
+  );
 }
 
-function openPalette() {
-  window.dispatchEvent(new Event(PALETTE_OPEN_EVENT));
-}
-
-function subscribeToScroll(callback: () => void) {
-  window.addEventListener("scroll", callback, { passive: true });
-  return () => window.removeEventListener("scroll", callback);
-}
-
-function getScrolledSnapshot() {
-  return window.scrollY > 24;
-}
-
+/** Sits on top of the hero in the colours of the page theme. */
 export function SiteHeader() {
   const pathname = usePathname();
-  const scrolled = useSyncExternalStore(
-    subscribeToScroll,
-    getScrolledSnapshot,
-    () => false
-  );
-  const [open, setOpen] = useState(false);
+  // The path the menu was opened on: following a link closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenOn(null);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-        scrolled
-          ? "border-b border-gunmetal/60 bg-void/85 backdrop-blur-md"
-          : "bg-gradient-to-b from-void/80 to-transparent"
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link
-          href="/"
-          className="flex items-center"
-          aria-label="Ship Shit Games home"
-        >
-          <Image
-            src="/brand/shipshit-games-logo-transparent.png"
-            alt=""
-            aria-hidden="true"
-            width={44}
-            height={44}
-            className="h-11 w-11 object-contain drop-shadow-[0_0_12px_rgba(193,18,31,0.28)]"
-          />
+    <header className="scope-hero absolute inset-x-0 top-0 z-40 text-foreground">
+      <div className="page-gutter flex h-[72px] items-center gap-2 min-[380px]:gap-3 desk:gap-8.5">
+        <Link href="/" aria-label="Ship Shit Games home" className="mr-auto">
+          <Logo />
         </Link>
-
-        <nav className="hidden items-center gap-6 lg:flex">
-          {NAV.map((i) => (
-            <Link
-              key={i.href}
-              href={i.href}
-              aria-current={isActive(pathname, i.href) ? "page" : undefined}
-              className={cn(
-                "border-b-2 font-display text-sm font-bold uppercase tracking-widest transition-colors",
-                isActive(pathname, i.href)
-                  ? "border-hellfire text-bone"
-                  : "border-transparent text-ash hover:text-bone"
-              )}
-            >
-              {i.label}
-            </Link>
-          ))}
-          <Link
-            href={MCP.href}
-            className="border-b-2 border-transparent font-display text-sm font-bold uppercase tracking-widest text-hellfire transition-colors hover:text-blood-hot"
-          >
-            {MCP.label}
-          </Link>
-          <button
-            type="button"
-            onClick={openPalette}
-            aria-label="Open command palette"
-            className="rounded-md border border-gunmetal bg-coal/80 px-2 py-1 font-mono text-xs text-ash transition-colors hover:border-hellfire hover:text-bone"
-          >
-            <kbd className="tracking-widest">⌘K</kbd>
-          </button>
+        <nav aria-label="Main" className="hidden items-center gap-8.5 desk:flex">
+          <NavLinks pathname={pathname} />
         </nav>
-
+        <Button asChild size="sm">
+          <Link href="/#newsletter">Get news</Link>
+        </Button>
         <button
           type="button"
-          onClick={() => setOpen((o) => !o)}
-          className="text-bone lg:hidden"
-          aria-label="Toggle menu"
+          onClick={() => setOpenOn(open ? null : pathname)}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label="Menu"
+          className="-mr-2.5 grid size-11 cursor-pointer place-items-center desk:hidden"
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
-
       {open ? (
-        <nav className="flex flex-col gap-1 border-t border-gunmetal/60 bg-void/95 px-6 py-4 backdrop-blur-md lg:hidden">
-          {NAV.map((i) => (
-            <Link
-              key={i.href}
-              href={i.href}
-              onClick={() => setOpen(false)}
-              aria-current={isActive(pathname, i.href) ? "page" : undefined}
-              className={cn(
-                "py-2 font-display text-sm font-bold uppercase tracking-widest",
-                isActive(pathname, i.href)
-                  ? "text-bone"
-                  : "text-ash hover:text-bone"
-              )}
-            >
-              {i.label}
-            </Link>
-          ))}
-          <Link
-            href={MCP.href}
-            onClick={() => setOpen(false)}
-            className="py-2 font-display text-sm font-bold uppercase tracking-widest text-hellfire hover:text-blood-hot"
-          >
-            {MCP.label}
-          </Link>
+        <nav
+          id="site-menu"
+          aria-label="Menu"
+          className="page-gutter flex flex-col border-y border-foreground/20 bg-background py-3 desk:hidden"
+        >
+          <NavLinks pathname={pathname} className="py-3 text-lg font-bold" />
           <button
             type="button"
             onClick={() => {
-              setOpen(false);
-              openPalette();
+              setOpenOn(null);
+              window.dispatchEvent(new Event(PALETTE_OPEN_EVENT));
             }}
-            className="mt-2 w-fit rounded-md border border-gunmetal bg-coal/80 px-3 py-1.5 text-left font-mono text-xs text-ash hover:border-hellfire hover:text-bone"
+            className="flex cursor-pointer items-center gap-2 py-3 text-lg font-bold"
           >
-            <kbd className="tracking-widest">⌘K</kbd>
-            <span className="ml-2 uppercase tracking-widest">Search</span>
+            <Search aria-hidden="true" className="size-5" />
+            Search
           </button>
         </nav>
       ) : null}

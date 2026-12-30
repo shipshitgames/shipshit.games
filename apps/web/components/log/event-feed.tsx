@@ -6,11 +6,11 @@ import type { ActivityEvent } from "@/lib/content/types";
 import { repoLabel, utcTime } from "./event-feed-utils";
 
 /** Type glyph: [PR] burns hellfire, [commit] stays ash. */
-export function EventGlyph({ type }: { type: ActivityEvent["type"] }) {
+function EventGlyph({ type }: { type: ActivityEvent["type"] }) {
   return type === "pr_merged" ? (
-    <span className="shrink-0 font-bold text-hellfire">[PR]</span>
+    <span className="shrink-0 font-bold text-accent">[PR]</span>
   ) : (
-    <span className="shrink-0 text-ash">[commit]</span>
+    <span className="shrink-0 text-muted-foreground">[commit]</span>
   );
 }
 
@@ -21,23 +21,23 @@ export function EventRow({ event }: { event: ActivityEvent }) {
   return (
     <li
       data-testid="log-event"
-      className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-gunmetal/30 px-4 py-2.5 font-mono text-sm leading-snug last:border-b-0"
+      className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border/30 px-4 py-2.5 font-mono text-sm leading-snug last:border-b-0"
     >
-      <span className="shrink-0 text-xs text-ash/60">{utcTime(event.date)}</span>
+      <span className="shrink-0 text-xs text-muted-foreground">{utcTime(event.date)}</span>
       <EventGlyph type={event.type} />
       <a
         href={event.url}
         target="_blank"
         rel="noreferrer"
-        className="min-w-0 flex-1 basis-64 truncate text-bone transition-colors hover:text-hellfire"
+        className="min-w-0 flex-1 basis-64 truncate text-foreground transition-colors hover:text-accent"
         title={title}
       >
         {title}
       </a>
-      <span className="shrink-0 text-xs uppercase tracking-wider text-rust">
+      <span className="shrink-0 text-xs uppercase tracking-wider text-muted-foreground">
         {repoLabel(event.repo)}
       </span>
-      <span className="shrink-0 text-xs text-ash/70">{ref}</span>
+      <span className="shrink-0 text-xs text-muted-foreground">{ref}</span>
     </li>
   );
 }

@@ -149,9 +149,9 @@ export function AssetBrowser({
               type="button"
               data-testid="asset-card"
               onClick={() => setActiveIndex(entryIndex)}
-              className="group overflow-hidden rounded-md border border-gunmetal bg-coal text-left transition duration-300 hover:border-hellfire focus-visible:border-hellfire focus-visible:outline-none"
+              className="group overflow-hidden rounded-md border border-border bg-card text-left transition duration-300 hover:border-accent focus-visible:border-accent focus-visible:outline-none"
             >
-              <span className="relative flex aspect-square items-center justify-center bg-void">
+              <span className="relative flex aspect-square items-center justify-center bg-background">
                 <Image
                   src={assetSrc(entry)}
                   alt=""
@@ -161,14 +161,14 @@ export function AssetBrowser({
                   className="object-contain p-4 [image-rendering:pixelated] transition duration-500 group-hover:scale-105"
                 />
               </span>
-              <span className="block border-t border-gunmetal p-3">
-                <span className="block truncate font-display text-sm font-bold uppercase leading-tight tracking-tight text-bone">
+              <span className="block border-t border-border p-3">
+                <span className="block truncate text-sm font-bold leading-tight text-foreground">
                   {entry.name}
                 </span>
-                <span className="mt-1 block truncate text-[11px] font-bold uppercase tracking-widest text-ash">
+                <span className="mt-1 block truncate text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                   {KIND_SINGULAR[entry.kind]}
                   {entry.game ? (
-                    <span className="text-hellfire"> · {gameLabel(entry.game, gameTitles)}</span>
+                    <span className="text-accent"> · {gameLabel(entry.game, gameTitles)}</span>
                   ) : null}
                 </span>
               </span>
@@ -176,7 +176,7 @@ export function AssetBrowser({
           ))}
         </div>
       ) : (
-        <p className="mt-10 rounded-md border border-gunmetal bg-coal p-6 font-mono text-sm text-ash">
+        <p className="mt-10 rounded-md border border-border bg-card p-6 font-mono text-sm text-muted-foreground">
           No assets on this front yet. Clear a filter to widen the sweep.
         </p>
       )}
