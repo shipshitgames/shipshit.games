@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
-// shipshit.games — the studio + lessons site. The game hub (and the per-game
-// proxy rewrites) now live in the deadrotcom repo (deadrot.com).
+// shipshit.games is the studio site. Deadrot, its games and its factions live on
+// deadrot.com, whose addresses end in a slash.
+const DEADROT_GAMES =
+  "scourge-survivors|brawl|pactfall|deadlane|redline|rothulk|starblight|warline";
+
 const nextConfig = {
   reactStrictMode: true,
   // Retired pages; keep old links working.
@@ -8,6 +11,26 @@ const nextConfig = {
     return [
       { source: "/pricing/:path*", destination: "/", permanent: true },
       { source: "/assets/:path*", destination: "/games", permanent: true },
+      {
+        source: `/games/:slug(${DEADROT_GAMES})`,
+        destination: "https://deadrot.com/games/:slug/",
+        permanent: true,
+      },
+      {
+        source: "/factions",
+        destination: "https://deadrot.com/universe/#factions",
+        permanent: true,
+      },
+      {
+        source: "/factions/scourge",
+        destination: "https://deadrot.com/bestiary/scourge/",
+        permanent: true,
+      },
+      {
+        source: "/factions/:slug(the-pyre|the-wardens|the-listeners)",
+        destination: "https://deadrot.com/factions/:slug/",
+        permanent: true,
+      },
     ];
   },
   images: {

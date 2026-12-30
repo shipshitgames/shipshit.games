@@ -12,20 +12,20 @@ test("command palette opens with Ctrl+K, filters, navigates, and closes", async 
   await expect(dialog).toBeVisible();
 
   // The cmdk input is autofocused — typing filters the list.
-  await page.keyboard.type("scourge");
-  const survivors = dialog.locator("[cmdk-item]", {
-    hasText: "Scourge Survivors",
+  await page.keyboard.type("neat");
+  const neatNook = dialog.locator("[cmdk-item]", {
+    hasText: "Neat Nook",
   });
-  await expect(survivors).toBeVisible();
+  await expect(neatNook).toBeVisible();
   await expect(
-    dialog.locator("[cmdk-item]", { hasText: "Deadlane" })
+    dialog.locator("[cmdk-item]", { hasText: "Bus Jitters" })
   ).toBeHidden();
 
-  // Make sure Scourge Survivors is the selected item, then press Enter on it.
-  await survivors.hover();
-  await expect(survivors).toHaveAttribute("data-selected", "true");
+  // Make sure Neat Nook is the selected item, then press Enter on it.
+  await neatNook.hover();
+  await expect(neatNook).toHaveAttribute("data-selected", "true");
   await page.keyboard.press("Enter");
-  await page.waitForURL("**/games/scourge-survivors");
+  await page.waitForURL("**/games/neat-nook");
   await expect(dialog).toBeHidden();
 
   // Escape closes a reopened palette.
@@ -33,15 +33,6 @@ test("command palette opens with Ctrl+K, filters, navigates, and closes", async 
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
-});
-
-test("sitemap.xml responds 200 and lists scourge-survivors", async ({
-  request,
-}) => {
-  const response = await request.get("/sitemap.xml");
-  expect(response.status()).toBe(200);
-  const body = await response.text();
-  expect(body).toContain("/games/scourge-survivors");
 });
 
 test("robots.txt responds 200", async ({ request }) => {
@@ -93,7 +84,6 @@ test("header and footer lead to every part of the site", async ({ page }) => {
     ["Get news", "/#newsletter"],
   ]);
   await expectLinks("body > footer", [
-    ["Factions", "/factions"],
     ["Build log", "/log"],
     ["Game design", "/game-design"],
     ["Studio tools", "/mcp"],

@@ -1,15 +1,45 @@
 import { test, expect } from "@playwright/test";
 
-test("old asset library links lead to the games page", async ({ page, request }) => {
-  const redirect = await request.get("/assets", { maxRedirects: 0 });
-  expect(redirect.status()).toBe(308);
-  expect(redirect.headers().location).toBe("/games");
+const DEADROT_REDIRECTS = [
+  ...[
+    "scourge-survivors",
+    "brawl",
+    "pactfall",
+    "deadlane",
+    "redline",
+    "rothulk",
+    "starblight",
+    "warline",
+  ].map((slug) => [`/games/${slug}`, `https://deadrot.com/games/${slug}/`]),
+  ["/factions", "https://deadrot.com/universe/#factions"],
+  ["/factions/the-pyre", "https://deadrot.com/factions/the-pyre/"],
+  ["/factions/the-wardens", "https://deadrot.com/factions/the-wardens/"],
+  ["/factions/the-listeners", "https://deadrot.com/factions/the-listeners/"],
+  ["/factions/scourge", "https://deadrot.com/bestiary/scourge/"],
+];
 
-  await page.goto("/assets/old-link", { waitUntil: "domcontentloaded" });
-  await expect(page).toHaveURL(/\/games$/);
+test("retired pages redirect for good, in one step", async ({ request }) => {
+  for (const [from, to] of [["/assets", "/games"], ...DEADROT_REDIRECTS]) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(308);
+    expect(response.headers().location, from).toBe(to);
+  }
+});
 
+test("the sitemap lists the pages of this site and nothing else", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).not.toContain("/assets");
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+  expect(paths).toEqual([
+    "/",
+    "/games",
+    "/log",
+    "/game-design",
+    "/youtube",
+    "/mcp",
+    "/legal",
+    "/games/neat-nook",
+    "/games/bus-jitters",
+  ]);
 });
 
 for (const [name, viewport] of [
@@ -20,7 +50,7 @@ for (const [name, viewport] of [
     await page.setViewportSize(viewport);
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
-    expect(paths.length).toBeGreaterThan(20);
+    expect(paths.length).toBeGreaterThan(5);
 
     const targets = new Set<string>();
     for (const path of paths) {

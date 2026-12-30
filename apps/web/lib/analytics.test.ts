@@ -62,10 +62,10 @@ describe("trackEvent", () => {
 
   test("forwards the event name and props once loaded", () => {
     posthog.__loaded = true;
-    trackEvent("demo_click", { game: "scourge-survivors" });
+    trackEvent("community_click", { platform: "deadrot" });
     expect(posthog.capture).toHaveBeenCalledTimes(1);
-    expect(posthog.capture).toHaveBeenCalledWith("demo_click", {
-      game: "scourge-survivors",
+    expect(posthog.capture).toHaveBeenCalledWith("community_click", {
+      platform: "deadrot",
     });
   });
 
@@ -80,7 +80,7 @@ describe("trackEvent", () => {
     posthog.capture.mockImplementationOnce(() => {
       throw new Error("network down");
     });
-    expect(() => trackEvent("demo_click")).not.toThrow();
+    expect(() => trackEvent("community_click")).not.toThrow();
   });
 
   test("no-ops during server-side rendering (no window)", () => {
@@ -171,10 +171,10 @@ describe("trackEvent debug mirror", () => {
     posthog.capture.mockImplementationOnce(() => {
       throw new Error("network down");
     });
-    expect(() => trackEvent("demo_click", { location: "gallery" })).not.toThrow();
+    expect(() => trackEvent("community_click", { location: "gallery" })).not.toThrow();
     const w = (globalThis as { window?: DebugWindow }).window;
     expect(w?.__analyticsEvents).toEqual([
-      { name: "demo_click", props: { location: "gallery" } },
+      { name: "community_click", props: { location: "gallery" } },
     ]);
   });
 });

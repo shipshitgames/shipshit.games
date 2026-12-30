@@ -13,7 +13,12 @@ import path from "node:path";
 import { chromium, type Browser } from "@playwright/test";
 
 import { gameArt, shareImage, sizedArt } from "../lib/games/art";
-import { SHOWCASE_GAMES, STATUS_LINES, STUDIO_THEME } from "../lib/games/showcase";
+import {
+  SHOWCASE_ENTRIES,
+  SHOWCASE_GAMES,
+  STUDIO_THEME,
+  type ShowcaseGame,
+} from "../lib/games/showcase";
 import { WEB_ROOT } from "./sync/paths";
 
 interface Picture {
@@ -31,7 +36,7 @@ const LETTERING = `Ship <b style="color:${accent}">Shit</b> Games`;
 
 /** The studio lettering over the wall of covers, with an optional line below it. */
 function wall(line: string): string {
-  const covers = SHOWCASE_GAMES.map(
+  const covers = SHOWCASE_ENTRIES.map(
     (game) => `<img src="${inline(sizedArt(gameArt(game.slug, "cover"), 1032))}">`,
   ).join("");
   return `<style>
@@ -44,7 +49,7 @@ function wall(line: string): string {
   <div style="color:${foreground};font-size:32px;margin-top:18px">${line}</div></div>`;
 }
 
-function gameCard(game: (typeof SHOWCASE_GAMES)[number]): string {
+function gameCard(game: ShowcaseGame): string {
   const hero = game.theme.hero ?? game.theme;
   return `<style>
     .h{width:100%;height:100%;object-fit:cover;object-position:72% 20%}
@@ -53,7 +58,7 @@ function gameCard(game: (typeof SHOWCASE_GAMES)[number]): string {
     .t img{width:100%}
   </style><img class="h" src="${inline(sizedArt(gameArt(game.slug, "hero"), 1664))}"><div class="s"></div>
   <div class="t"><img src="${inline(sizedArt(gameArt(game.slug, "title"), 1120))}">
-  <div style="color:${hero.foreground};font-size:28px;line-height:1.4">${game.genre}.<br>${STATUS_LINES[game.status]}.</div></div>
+  <div style="color:${hero.foreground};font-size:28px;line-height:1.4">${game.genre}.<br>${game.statusLine}.</div></div>
   <div class="l" style="position:absolute;left:60px;top:42px;font-size:34px;color:${hero.foreground}">Ship <b style="color:${game.theme.accent}">Shit</b> Games</div>`;
 }
 
@@ -68,7 +73,7 @@ const PICTURES: Picture[] = [
     html: gameCard(game),
   })),
   ...[
-    ["shipshit-games", "Ten iPhone games in the works."],
+    ["shipshit-games", "Deadrot, Neat Nook and Bus Jitters. In the making for iPhone."],
     ["ship-shit-show", "Ship Shit Show: watch the games being built."],
   ].map(([name, line]) => ({
     file: `public/images/og/${name}.jpg`,

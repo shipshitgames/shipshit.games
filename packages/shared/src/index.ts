@@ -33,8 +33,6 @@ export interface Game {
   genre: string;
   /** Longer gallery/detail-page summary. */
   summary: string;
-  /** Cover art path in the shipshit.games web app. */
-  coverPath: string;
   /** What the iPhone game contains today, shown on the detail page. */
   highlights: readonly string[];
   /** Older browser version, if one exists. */

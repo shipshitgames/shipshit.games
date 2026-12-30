@@ -1,18 +1,18 @@
 import { test, expect, type ConsoleMessage } from "@playwright/test";
 
+import { SHOWCASE_GAMES, SHOWCASE_SLUGS } from "../lib/games/showcase";
+
 // Public, service-free routes.
 const PUBLIC_ROUTES = [
   "/",
   "/games",
-  "/games/scourge-survivors",
   "/games/neat-nook",
+  "/games/bus-jitters",
   "/mcp",
   "/youtube",
   "/legal",
   "/log",
   "/game-design",
-  "/factions",
-  "/factions/the-pyre",
 ];
 
 for (const route of PUBLIC_ROUTES) {
@@ -35,36 +35,22 @@ for (const route of PUBLIC_ROUTES) {
   });
 }
 
-test("game gallery lists catalogue entries and links to detail pages", async ({ page }) => {
+test("the gallery shows Deadrot, which leads to its own site, and the two games", async ({
+  page,
+}) => {
   await page.goto("/games", { waitUntil: "domcontentloaded" });
+  await expect(page.getByTestId("game-card")).toHaveCount(3);
 
-  const cards = page.getByTestId("game-card");
-  await expect(cards).toHaveCount(10);
-
-  const card = (slug: string) =>
-    page.locator(`[data-testid="game-card"][data-game-slug="${slug}"]`);
-
-  const scourge = card("scourge-survivors");
-  await expect(scourge.locator('a[href="/games/scourge-survivors"]')).toBeVisible();
-  await expect(scourge.getByRole("link", { name: /^browser preview/i })).toHaveAttribute(
-    "href",
-    "https://deadrot.com/scourge-survivors",
-  );
-  // The status is the claim the gallery makes about a game: assert it, or a
-  // silent regression in games.json ships with a green suite.
-  await expect(cards.filter({ hasText: "In development for iPhone" })).toHaveCount(5);
-  await expect(cards.filter({ hasText: "iPhone prototype" })).toHaveCount(5);
-  await expect(card("brawl")).toContainText("In development for iPhone");
-  await expect(card("deadlane")).toContainText("iPhone prototype");
-  await expect(card("neat-nook").getByRole("link", { name: /browser preview/i })).toHaveCount(0);
-  await expect(page.locator('[data-game-slug="bloodlane"]')).toHaveCount(0);
-  await expect(page.locator('[data-game-slug="zero-day"]')).toHaveCount(0);
-});
-
-test("game detail page renders for a known slug", async ({ page }) => {
-  const response = await page.goto("/games/scourge-survivors", { waitUntil: "domcontentloaded" });
-  expect(response!.status()).toBeLessThan(400);
-  await expect(page.getByText(/scourge survivors/i).first()).toBeVisible();
+  for (const [slug, href, status] of [
+    ["deadrot", "https://deadrot.com", "In the making for iPhone"],
+    ["neat-nook", "/games/neat-nook", "In development for iPhone"],
+    ["bus-jitters", "/games/bus-jitters", "In development for iPhone"],
+  ]) {
+    const card = page.locator(`[data-game-slug="${slug}"]`);
+    await expect(card.getByRole("link")).toHaveAttribute("href", href);
+    // The status is the claim the gallery makes about a game: hold it.
+    await expect(card).toContainText(status);
+  }
 });
 
 test("legal page surfaces privacy and AI-asset disclosures", async ({ page }) => {
@@ -73,30 +59,16 @@ test("legal page surfaces privacy and AI-asset disclosures", async ({ page }) =>
   await expect(page.getByText(/AI-generated asset/i).first()).toBeVisible();
 });
 
-const GAME_SLUGS = [
-  "scourge-survivors",
-  "brawl",
-  "pactfall",
-  "neat-nook",
-  "bus-jitters",
-  "deadlane",
-  "redline",
-  "rothulk",
-  "starblight",
-  "warline",
-];
-
 // The display fonts differ a lot in width, so every theme is checked.
 for (const width of [320, 390]) {
   test(`no page scrolls sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     const wide: string[] = [];
     for (const path of [
-      ...GAME_SLUGS.map((slug) => `/#${slug}`),
-      ...GAME_SLUGS.map((slug) => `/games/${slug}`),
+      ...SHOWCASE_SLUGS.map((slug) => `/#${slug}`),
+      ...SHOWCASE_GAMES.map((game) => game.href),
       "/games",
       "/mcp",
-      "/factions",
       "/log",
     ]) {
       await page.goto("about:blank");

@@ -8,30 +8,44 @@ import { GameWall } from "@/components/games/game-wall";
 import { ShowcaseLink, ShowcaseProvider } from "@/components/home/showcase-provider";
 import { Newsletter } from "@/components/site/newsletter";
 import { SectionHeading } from "@/components/site/section-heading";
+import { TrackedLink } from "@/components/site/tracked-link";
 import { Button } from "@/components/ui/button";
-import { DEFAULT_GAME, SHOWCASE_GAMES, type ShowcaseGame } from "@/lib/games/showcase";
-
-const DESCRIPTION =
-  "Ten iPhone games in the works, from the horde shooter Scourge Survivors to the puzzles Neat Nook and Bus Jitters. Watch them played and hear when they ship.";
+import { DEFAULT_ENTRY, SHOWCASE_ENTRIES, type ShowcaseEntry } from "@/lib/games/showcase";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ship Shit Games: ten iPhone games in the works" },
-  description: DESCRIPTION,
+  title: { absolute: "Ship Shit Games: Deadrot, Neat Nook and Bus Jitters" },
+  description:
+    "The iPhone games in the works at Ship Shit Games: the world of Deadrot and the puzzles Neat Nook and Bus Jitters. Watch them played and hear when they ship.",
 };
 
-const STRIP_GAMES = SHOWCASE_GAMES.map(({ slug, title }) => ({ slug, title }));
+const STRIP = SHOWCASE_ENTRIES.map(({ slug, title, href }) => ({ slug, title, href }));
 
-function heroActions(game: ShowcaseGame) {
+function heroActions({ slug, title, href }: ShowcaseEntry) {
+  const watch = <a href="#play">Watch it played</a>;
+  if (slug === "deadrot") {
+    return (
+      <>
+        <Button asChild>
+          <TrackedLink
+            href={href}
+            event="game_click"
+            eventProps={{ location: "home_hero", game: slug }}
+          >
+            Go to deadrot.com
+          </TrackedLink>
+        </Button>
+        <Button asChild variant="inverse">
+          {watch}
+        </Button>
+      </>
+    );
+  }
   return (
     <>
-      {game.footage ? (
-        <Button asChild>
-          <a href="#play">Watch it played</a>
-        </Button>
-      ) : null}
-      <Button asChild variant={game.footage ? "inverse" : "default"}>
-        <Link href={`/games/${game.slug}`}>
-          Game page<span className="sr-only">: {game.title}</span>
+      <Button asChild>{watch}</Button>
+      <Button asChild variant="inverse">
+        <Link href={href}>
+          Game page<span className="sr-only">: {title}</span>
         </Link>
       </Button>
     </>
@@ -43,22 +57,21 @@ export default function Home() {
     <ShowcaseProvider>
       <h1 className="sr-only">Ship Shit Games</h1>
       <GameHero
-        games={SHOWCASE_GAMES}
-        eagerSlug={DEFAULT_GAME}
+        entries={SHOWCASE_ENTRIES}
+        eagerSlug={DEFAULT_ENTRY}
         titleTag="h2"
         actions={heroActions}
-        strip={<GamePicker games={STRIP_GAMES} />}
+        strip={<GamePicker entries={STRIP} />}
       />
-      <GamePlay games={SHOWCASE_GAMES} location="home_hero" />
-      {/* Old links to homepage sections (/#releases, /#deadrot) land here. */}
+      <GamePlay entries={SHOWCASE_ENTRIES} location="home_hero" />
+      {/* Old links to the homepage section /#releases land here. */}
       <span id="releases" />
-      <span id="deadrot" />
       <section id="games" className="page-gutter py-17 desk:py-24">
-        <SectionHeading>All ten games</SectionHeading>
+        <SectionHeading>What we’re making</SectionHeading>
         <GameWall
-          games={SHOWCASE_GAMES}
-          link={(game, card) => (
-            <ShowcaseLink slug={game.slug} className="group block">
+          entries={SHOWCASE_ENTRIES}
+          link={(entry, card) => (
+            <ShowcaseLink slug={entry.slug} className="group block">
               {card}
             </ShowcaseLink>
           )}

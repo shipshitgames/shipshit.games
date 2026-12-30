@@ -16,7 +16,6 @@
       "faction": "Pyre",
       "genre": "First-person horde shooter",
       "summary": "Pick a Pyre fighter, survive six waves of Scourge and beat the Ashen Crown. A full run takes about three minutes.",
-      "coverPath": "/art/games/scourge-survivors/cover-1032.webp",
       "highlights": [
         "Four Pyre fighters, each with a different weapon",
         "Six waves, then the Ashen Crown",
@@ -35,7 +34,6 @@
       "faction": "Wardens",
       "genre": "One-on-one fighting",
       "summary": "Fight as Ditch against a Scourge Ripper in a trench crater. Step, jab, charge a heavy blow or guard, and watch for the tell before each attack.",
-      "coverPath": "/art/games/brawl/cover-1032.webp",
       "highlights": [
         "Tap to jab, hold to charge a heavy blow",
         "Two enemy attacks, each with its own tell and answer",
@@ -54,7 +52,6 @@
       "faction": "Pyre vs Wardens",
       "genre": "Lane battle",
       "summary": "Lead the Pyre Duelist across the Sunder. Fight the Warden Bastion, escort your troops to the enemy seal and keep your own standing.",
-      "coverPath": "/art/games/pactfall/cover-1032.webp",
       "highlights": [
         "Play as the Pyre Duelist against the Warden Bastion",
         "Escort your side to the enemy seal",
@@ -72,7 +69,6 @@
       "status": "in-dev",
       "genre": "Tidy-up puzzle",
       "summary": "Find the matching objects hidden around a room, clear each request and keep your tray from filling up. It plays offline.",
-      "coverPath": "/art/games/neat-nook/cover-1032.webp",
       "highlights": [
         "Thirty rooms across six chapters, plus a daily challenge",
         "Bedrooms, kitchens, offices, bathrooms and lounges",
@@ -86,7 +82,6 @@
       "status": "in-dev",
       "genre": "Bus puzzle",
       "summary": "Send buses out of a packed seaside depot and match them to the pups going round the loop. Fill every bay with the wrong colors and the loop jams.",
-      "coverPath": "/art/games/bus-jitters/cover-1032.webp",
       "highlights": [
         "Buses that carry 16, 20 or 24 Pomeranians",
         "Three worlds, then endless levels",
@@ -101,7 +96,6 @@
       "faction": "Wardens",
       "genre": "Tower defence",
       "summary": "Build and upgrade towers along the lane and hold the gate through five waves.",
-      "coverPath": "/art/games/deadlane/cover-1032.webp",
       "highlights": [
         "Five waves to survive",
         "Eight tower sites to build and upgrade"
@@ -119,7 +113,6 @@
       "faction": "Pyre",
       "genre": "Courier runner",
       "summary": "Carry the message as far as you can. Jump the barriers, roll under the gates and keep moving.",
-      "coverPath": "/art/games/redline/cover-1032.webp",
       "highlights": [
         "Jump over barriers and roll under gates",
         "Go for distance and beat your best run"
@@ -137,7 +130,6 @@
       "faction": "Scourge",
       "genre": "Infiltration platformer",
       "summary": "Cross nine decks of a bio-ship, stomp the parasites and reach the core.",
-      "coverPath": "/art/games/rothulk/cover-1032.webp",
       "highlights": [
         "Nine decks to cross",
         "Stomp parasites on the way to the core"
@@ -155,7 +147,6 @@
       "faction": "Orbital Front",
       "genre": "Space shooter",
       "summary": "Drag to fly while the guns fire by themselves. Clear the swarm, dodge the orbital fire and destroy the carrier.",
-      "coverPath": "/art/games/starblight/cover-1032.webp",
       "highlights": [
         "Drag to fly, with auto-fire",
         "Dodge the beam before it lands",
@@ -174,7 +165,6 @@
       "faction": "The Front",
       "genre": "Turn-based strategy",
       "summary": "Invest in mills, raise armies and secure six districts in fifteen turns.",
-      "coverPath": "/art/games/warline/cover-1032.webp",
       "highlights": [
         "Six districts, fifteen turns",
         "Balance your economy against your army"

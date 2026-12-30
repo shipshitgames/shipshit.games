@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { gameArt } from "@/lib/games/art";
-import type { ShowcaseGame } from "@/lib/games/showcase";
+import type { ShowcaseEntry } from "@/lib/games/showcase";
 
 /** The game's drawn title. The name is its alt text. */
 export function GameTitle({
@@ -10,7 +10,7 @@ export function GameTitle({
   eager = false,
   className,
 }: {
-  game: ShowcaseGame;
+  game: ShowcaseEntry;
   sizes: string;
   eager?: boolean;
   className?: string;

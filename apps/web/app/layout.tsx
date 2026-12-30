@@ -12,7 +12,7 @@ import { jsonLdString, organizationJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const description =
-  "Ship Shit Games is making ten iPhone games in public: eight set in the world of Deadrot, plus the puzzles Neat Nook and Bus Jitters.";
+  "Ship Shit Games makes iPhone games in public: the world of Deadrot and the puzzles Neat Nook and Bus Jitters.";
 
 export const metadata: Metadata = {
   // `||` not `??`: the env var exists as an empty string on Vercel and
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://shipshit.games"
   ),
   title: {
-    default: "Ship Shit Games: ten iPhone games in the works",
+    default: "Ship Shit Games: Deadrot, Neat Nook and Bus Jitters",
     template: "%s — Ship Shit Games",
   },
   description,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: "/images/og/shipshit-games.jpg",
         width: 1200,
         height: 630,
-        alt: "Ship Shit Games and the covers of its ten games",
+        alt: "Ship Shit Games with the covers of Deadrot, Neat Nook and Bus Jitters",
         type: "image/jpeg",
       },
     ],

@@ -143,7 +143,7 @@
 
 /* A picker tile. `--picked` is 1 on the tile of the current theme. */
 @utility pick-tile {
-  flex: 0 0 calc(74px + 30px * var(--picked, 0));
+  flex: calc(1 + 0.4 * var(--picked, 0)) 1 0;
   height: 104px;
   transform: skewX(var(--tile-skew));
   border: 3px solid color-mix(in srgb, var(--accent) calc(var(--picked, 0) * 100%), transparent);
@@ -152,7 +152,7 @@
     flex 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 0.4s;
   @variant desk {
-    flex: calc(1 + 0.7 * var(--picked, 0)) 1 0;
+    flex: 0 1 calc(180px + 130px * var(--picked, 0));
     height: 140px;
   }
 }

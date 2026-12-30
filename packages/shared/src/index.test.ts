@@ -42,7 +42,7 @@ test("DEADROT_GAMES leaves out the standalone puzzle games", () => {
 });
 
 test("every game carries a status label and the required gallery fields", () => {
-  const stringFields = ["slug", "title", "blurb", "genre", "summary", "coverPath"] as const;
+  const stringFields = ["slug", "title", "blurb", "genre", "summary"] as const;
   for (const game of GAMES) {
     expect(typeof STATUS_LABELS[game.status]).toBe("string");
     for (const field of stringFields) {

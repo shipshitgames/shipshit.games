@@ -4,7 +4,6 @@ import { Logo } from "@/components/site/logo";
 import { TrackedLink } from "@/components/site/tracked-link";
 
 const PAGES = [
-  { label: "Factions", href: "/factions" },
   { label: "Build log", href: "/log" },
   { label: "Game design", href: "/game-design" },
   { label: "Studio tools", href: "/mcp" },

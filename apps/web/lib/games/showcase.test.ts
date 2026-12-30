@@ -1,13 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { GAMES } from "@shipshitgames/shared";
 
-import { ART_WIDTHS, fighterMedia, gameArt, shareImage, sizedArt } from "./art";
+import { ART_WIDTHS, gameArt, shareImage, sizedArt } from "./art";
 import {
-  GAME_SHOWCASE,
+  SHOWCASE,
+  SHOWCASE_ENTRIES,
   SHOWCASE_GAMES,
-  STATUS_LINES,
   STUDIO_THEME,
   footagePaths,
   type GameTheme,
@@ -19,44 +18,32 @@ const onDisk = (publicPath: string) => existsSync(path.join(PUBLIC, publicPath))
 
 const themes: [string, GameTheme][] = [
   ["studio", STUDIO_THEME],
-  ...Object.entries(GAME_SHOWCASE).map(([slug, game]): [string, GameTheme] => [slug, game.theme]),
+  ...Object.entries(SHOWCASE).map(([slug, entry]): [string, GameTheme] => [slug, entry.theme]),
 ];
 
 describe("game showcase", () => {
-  test("covers exactly the catalogue", () => {
-    expect(Object.keys(GAME_SHOWCASE).sort()).toEqual(GAMES.map((game) => game.slug).sort());
+  test("shows Deadrot as one entry, then the two games with their own page", () => {
+    expect(SHOWCASE_ENTRIES.map(({ title, href, statusLine }) => [title, href, statusLine])).toEqual([
+      ["Deadrot", "https://deadrot.com", "In the making for iPhone"],
+      ["Neat Nook", "/games/neat-nook", "In development for iPhone"],
+      ["Bus Jitters", "/games/bus-jitters", "In development for iPhone"],
+    ]);
   });
 
-  test("five games are in development, five are prototypes, none is out", () => {
-    const lines = SHOWCASE_GAMES.map((game) => STATUS_LINES[game.status]);
-    expect(lines.filter((line) => line === "In development for iPhone")).toHaveLength(5);
-    expect(lines.filter((line) => line === "iPhone prototype")).toHaveLength(5);
+  test.each(SHOWCASE_ENTRIES.map(({ slug }) => slug))("%s has every file it needs", (slug) => {
+    for (const kind of ["title", "hero", "cover"] as const) {
+      for (const width of ART_WIDTHS[kind]) {
+        expect(onDisk(sizedArt(gameArt(slug, kind), width))).toBe(true);
+      }
+    }
+    const { video, poster } = footagePaths(slug);
+    expect(onDisk(video)).toBe(true);
+    expect(onDisk(poster)).toBe(true);
   });
 
-  test.each(SHOWCASE_GAMES.map((game) => [game.slug, game] as const))(
-    "%s has every file it needs",
-    (slug, game) => {
-      for (const kind of ["title", "hero", "cover"] as const) {
-        const source = gameArt(slug, kind);
-        for (const width of ART_WIDTHS[kind]) {
-          expect(onDisk(sizedArt(source, width))).toBe(true);
-        }
-      }
-      expect(game.coverPath).toBe(sizedArt(gameArt(slug, "cover"), 1032));
-      expect(onDisk(shareImage(slug))).toBe(true);
-      for (const fighter of game.fighters ?? []) {
-        const media = fighterMedia(slug, fighter.slug);
-        for (const width of ART_WIDTHS.fighter) {
-          expect(onDisk(sizedArt(media.portrait, width))).toBe(true);
-        }
-        expect(onDisk(media.video)).toBe(true);
-        expect(onDisk(media.poster)).toBe(true);
-      }
-      const { video, poster } = footagePaths(slug);
-      expect(onDisk(video)).toBe(game.footage !== undefined);
-      expect(onDisk(poster)).toBe(game.footage !== undefined);
-    },
-  );
+  test.each(SHOWCASE_GAMES.map(({ slug }) => slug))("%s has a share image", (slug) => {
+    expect(onDisk(shareImage(slug))).toBe(true);
+  });
 });
 
 describe("themes", () => {
@@ -76,22 +63,22 @@ describe("themes", () => {
     expect(failing).toEqual([]);
   });
 
-  test("the stylesheet has one page rule per game", () => {
-    expect(themeCss().match(/^:root:has/gm)).toHaveLength(GAMES.length);
+  test("the stylesheet has one page rule per entry", () => {
+    expect(themeCss().match(/^:root:has/gm)).toHaveLength(SHOWCASE_ENTRIES.length);
   });
 });
 
 describe("sizedArt", () => {
   test("picks the smallest file that is wide enough", () => {
-    expect(sizedArt("/art/games/brawl/cover.webp", 200)).toBe("/art/games/brawl/cover-320.webp");
-    expect(sizedArt("/art/games/brawl/cover.webp", 640)).toBe("/art/games/brawl/cover-640.webp");
-    expect(sizedArt("/art/games/brawl/cover.webp", 3000)).toBe(
-      "/art/games/brawl/cover-1032.webp",
+    expect(sizedArt("/art/games/neat-nook/cover.webp", 200)).toBe("/art/games/neat-nook/cover-320.webp");
+    expect(sizedArt("/art/games/neat-nook/cover.webp", 640)).toBe("/art/games/neat-nook/cover-640.webp");
+    expect(sizedArt("/art/games/neat-nook/cover.webp", 3000)).toBe(
+      "/art/games/neat-nook/cover-1032.webp",
     );
   });
 
   test("leaves other images alone", () => {
-    const { poster } = fighterMedia("scourge-survivors", "bulwark");
+    const { poster } = footagePaths("neat-nook");
     expect(sizedArt(poster, 320)).toBe(poster);
     expect(sizedArt("/images/a.webp", 640)).toBe("/images/a.webp");
   });

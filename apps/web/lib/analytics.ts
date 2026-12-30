@@ -7,12 +7,12 @@ import posthog from "posthog-js";
  *
  * These trace the stream → site → play funnel (#32):
  * - `channel_click` / `video_click` — shipshitshow YouTube channel + video opens
+ * - `game_click` — opens a game page or deadrot.com (`location`, `game`)
  * - `newsletter_signup` — newsletter capture (carries a `status` prop)
  * - `community_click` — outbound community/social links
- * - `demo_click` — gallery → playable build
  */
 export type AnalyticsEventName =
-  | "demo_click"
+  | "game_click"
   | "channel_click"
   | "video_click"
   | "newsletter_signup"
