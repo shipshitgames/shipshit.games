@@ -1,25 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { FactionLinkCard } from "@/components/games/faction-link-card";
 import { GameBrief } from "@/components/games/game-brief";
+import { GameFighters } from "@/components/games/game-fighters";
 import { GameHero } from "@/components/games/game-hero";
 import { GamePlay } from "@/components/games/game-play";
-import { GameRoadmap } from "@/components/games/game-roadmap";
 import { GameLinks } from "@/components/games/game-strip";
-import { GameWorld } from "@/components/games/game-world";
-import { PlayBuildLink } from "@/components/games/play-build-link";
-import { WatchTheBuild } from "@/components/games/watch-the-build";
 import { Newsletter } from "@/components/site/newsletter";
 import { Button } from "@/components/ui/button";
-import { getCharacters, getCreatures, getFaction, getGameLore } from "@/lib/content";
 import { shareImage } from "@/lib/games/art";
 import { SHOWCASE_GAMES, getShowcaseGame, type ShowcaseGame } from "@/lib/games/showcase";
-import { fetchRoadmap } from "@/lib/github";
 import { jsonLdString, videoGameJsonLd } from "@/lib/seo";
-import { fetchLatestVideos } from "@/lib/youtube";
-
-export const revalidate = 3600;
 
 const STRIP_GAMES = SHOWCASE_GAMES.map(({ slug, title }) => ({ slug, title }));
 
@@ -61,24 +52,9 @@ export async function generateMetadata({
 
 function heroActions(game: ShowcaseGame) {
   return (
-    <>
-      {game.footage ? (
-        <Button asChild>
-          <a href="#play">Watch it played</a>
-        </Button>
-      ) : null}
-      {game.browserPreview ? (
-        <Button asChild variant={game.footage ? "inverse" : "default"}>
-          <PlayBuildLink
-            href={game.browserPreview.playUrl}
-            game={game.slug}
-            location="game_detail"
-          >
-            Play the browser preview
-          </PlayBuildLink>
-        </Button>
-      ) : null}
-    </>
+    <Button asChild>
+      {game.footage ? <a href="#play">Watch it played</a> : <a href="#details">About the game</a>}
+    </Button>
   );
 }
 
@@ -86,17 +62,6 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const game = getShowcaseGame(slug);
   if (!game) notFound();
-
-  const lore = getGameLore(slug);
-  const fighters = getCharacters(lore?.characterSlugs ?? []);
-  const enemies = getCreatures(lore?.enemySlugs ?? []).map((creature) => ({
-    ...creature,
-    role: creature.tier.replace("-", " "),
-  }));
-  const faction = lore?.factionSlug ? getFaction(lore.factionSlug) : null;
-
-  const [roadmap, latest] = await Promise.all([fetchRoadmap(), fetchLatestVideos(3)]);
-  const board = roadmap.data.boards.find((b) => b.scope === slug) ?? null;
 
   return (
     <main data-theme={game.slug}>
@@ -108,12 +73,11 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
         actions={heroActions}
         strip={<GameLinks games={STRIP_GAMES} current={game.slug} />}
       />
-      <GamePlay games={[game]} location="game_play" />
+      {game.footage ? <GamePlay games={[game]} location="game_play" /> : null}
       <GameBrief game={game} />
-      {lore ? <GameWorld features={lore.features} fighters={fighters} enemies={enemies} /> : null}
-      {board ? <GameRoadmap board={board} /> : null}
-      <WatchTheBuild videos={latest.videos} />
-      {faction ? <FactionLinkCard faction={faction} /> : null}
+      {game.fighters ? (
+        <GameFighters slug={game.slug} heading="Four ways to fight" fighters={game.fighters} />
+      ) : null}
       <Newsletter />
     </main>
   );

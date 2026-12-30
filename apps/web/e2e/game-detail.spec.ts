@@ -9,83 +9,86 @@ function trackConsoleErrors(page: Page): string[] {
   return errors;
 }
 
-test("scourge survivors brief shows the lore-driven sections", async ({ page }) => {
+test("scourge survivors shows its four fighters, each with a clip", async ({ page }) => {
   const errors = trackConsoleErrors(page);
-
   const response = await page.goto("/games/scourge-survivors", { waitUntil: "domcontentloaded" });
-  expect(response, "no response for /games/scourge-survivors").toBeTruthy();
   expect(response!.status()).toBeLessThan(400);
 
-  // Hero with lore tagline + link-out to the browser preview.
-  await expect(
-    page.getByRole("heading", { level: 1, name: /scourge survivors/i }),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: /play the browser preview/i })).toHaveAttribute(
-    "href",
-    "https://deadrot.com/scourge-survivors",
-  );
-  await expect(page.getByText(/isn’t on the App Store yet/i)).toBeVisible();
-  // Pin the whole href, not a prefix: these once pointed at a `develop` branch
-  // deadrot.com does not have, and a loose pattern let the 404 ship.
-  await expect(page.getByRole("link", { name: /browser source/i })).toHaveAttribute(
-    "href",
-    "https://github.com/shipshitgames/deadrot.com/tree/master/apps/games/scourge-survivors",
-  );
+  await expect(page.getByRole("heading", { level: 1, name: /scourge survivors/i })).toBeVisible();
+  await expect(page.getByText("Six waves, then the Ashen Crown")).toBeVisible();
 
-  // The design behind the game: features, fighters and enemies, in words.
-  await expect(page.getByText("Survive, then go deeper")).toBeVisible();
-  await expect(page.getByText("The loop IS the game")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Fighters", exact: true })).toBeVisible();
-  await expect(page.locator("dt", { hasText: "Ranger" })).toBeVisible();
-  await expect(page.locator("dt", { hasText: "Bulwark" })).toBeVisible();
-  await expect(page.locator("dt", { hasText: "Swarm Ripper" })).toBeVisible();
-  // No pixel sprites and no older art on a game page.
-  await expect(page.locator('main img[src*="/sprites/"], main img[src*="/images/"]')).toHaveCount(0);
-
-  // Roadmap counts from the committed board snapshot.
-  const counts = page.getByTestId("roadmap-counts");
-  await expect(counts).toBeVisible();
-  await expect(counts).toContainText("Backlog");
-  await expect(counts).toContainText("In Progress");
-  await expect(counts).toContainText("Review");
-  await expect(counts).toContainText("Done");
-  await expect(counts).toContainText("Deferred");
-  await expect(counts.locator("span").first()).toHaveText(/^\d+$/);
-
-  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
-});
-
-test("warline brief (no lore entry) renders without errors", async ({ page }) => {
-  const errors = trackConsoleErrors(page);
-
-  const response = await page.goto("/games/warline", { waitUntil: "domcontentloaded" });
-  expect(response, "no response for /games/warline").toBeTruthy();
-  expect(response!.status()).toBeLessThan(400);
-
-  await expect(page.getByRole("heading", { level: 1, name: /warline/i })).toBeVisible();
-  // Falls back to the shared summary when no lore exists.
-  await expect(page.getByText(/secure six districts in fifteen turns/i).first()).toBeVisible();
-  await expect(page.getByRole("link", { name: /play the browser preview/i })).toHaveAttribute(
-    "href",
-    "https://deadrot.com/warline",
+  const fighters = page.locator("#fighters li");
+  await expect(fighters.locator("h3")).toHaveText(["Ranger", "Bulwark", "Vector", "Patch"]);
+  // Nothing loads until the reader gets there.
+  await expect(fighters.locator("video[src]")).toHaveCount(0);
+  await fighters.first().scrollIntoViewIfNeeded();
+  await expect(fighters.first().locator("video")).toHaveAttribute(
+    "src",
+    "/art/games/scourge-survivors/fighters/ranger.mp4",
   );
 
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
 
-test("neat nook brief has no browser preview and points to the newsletter", async ({ page }) => {
-  const errors = trackConsoleErrors(page);
+test("a clip is loaded before it is played, whichever observer fires first", async ({ page }) => {
+  // Loading after play() cancels the play, which left clips standing still.
+  await page.addInitScript(() => {
+    // Hold back the observer that loads early, so the one that plays goes first.
+    const Observer = window.IntersectionObserver;
+    window.IntersectionObserver = class extends Observer {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        const isLoader = options?.rootMargin !== undefined;
+        super(
+          (entries, observer) =>
+            isLoader
+              ? void setTimeout(() => callback(entries, observer), 500)
+              : callback(entries, observer),
+          options,
+        );
+      }
+    };
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const { played = "" } = document.documentElement.dataset;
+      document.documentElement.dataset.played = played + (this.hasAttribute("src") ? "y" : "n");
+      return play.call(this);
+    };
+  });
+  await page.goto("/games/scourge-survivors", { waitUntil: "load" });
+  await page
+    .locator("main video")
+    .first()
+    .evaluate((clip) => clip.scrollIntoView({ block: "center" }));
+  await expect(page.locator("html")).toHaveAttribute("data-played", /^y+$/);
+});
 
-  const response = await page.goto("/games/neat-nook", { waitUntil: "domcontentloaded" });
-  expect(response!.status()).toBeLessThan(400);
-  await expect(page.getByRole("heading", { level: 1, name: /neat nook/i })).toBeVisible();
-  await expect(page.locator('main a[href^="https://deadrot.com"]')).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /get the newsletter/i })).toHaveAttribute(
-    "href",
-    "#newsletter",
-  );
+test("a game without a clip goes straight from the top to its details", async ({ page }) => {
+  await page.goto("/games/deadlane", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#details")).toBeVisible();
+  await expect(page.locator("#play")).toHaveCount(0);
+});
 
-  expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
+test("the early browser version is one quiet link", async ({ page }) => {
+  await page.goto("/games/warline", { waitUntil: "domcontentloaded" });
+  const links = page.locator('main a[href^="https://deadrot.com"], main a[href*="github.com"]');
+  await expect(links).toHaveCount(1);
+  await expect(links).toHaveAttribute("href", "https://deadrot.com/warline");
+  await expect(page.locator("#details").getByRole("link", { name: /early version/i })).toBeVisible();
+
+  await page.goto("/games/neat-nook", { waitUntil: "domcontentloaded" });
+  await expect(links).toHaveCount(0);
+});
+
+test("game pages carry no old browser-game content", async ({ page }) => {
+  for (const { slug } of GAMES) {
+    await page.goto(`/games/${slug}`, { waitUntil: "domcontentloaded" });
+    await expect(page.locator("main")).not.toContainText(
+      /breach.boss|backlog|browser board|watch the build|the idea behind it|vampire|doom/i,
+    );
+    await expect(
+      page.locator('main img[src*="/sprites/"], main img[src*="/images/"], main img[src*="ytimg"]'),
+    ).toHaveCount(0);
+  }
 });
 
 test("every game page has its own theme, title and share image", async ({ page }) => {

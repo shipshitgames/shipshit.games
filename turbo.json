@@ -16,7 +16,6 @@
         "AWS_REGION",
         "CONTENT_SNAPSHOT_ONLY",
         "GITHUB_TOKEN",
-        "GITHUB_TOKEN_HAS_PROJECT_SCOPE",
         "API_URL",
         "CLERK_AUTHORIZED_PARTIES",
         "CLERK_SECRET_KEY",

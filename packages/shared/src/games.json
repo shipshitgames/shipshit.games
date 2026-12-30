@@ -15,11 +15,11 @@
       "status": "in-dev",
       "faction": "Pyre",
       "genre": "First-person horde shooter",
-      "summary": "Pick a Pyre fighter, survive six waves of Scourge and beat the Breach Boss. A full run takes about three minutes.",
+      "summary": "Pick a Pyre fighter, survive six waves of Scourge and beat the Ashen Crown. A full run takes about three minutes.",
       "coverPath": "/art/games/scourge-survivors/cover-1032.webp",
       "highlights": [
         "Four Pyre fighters, each with a different weapon",
-        "Six waves, then the Breach Boss",
+        "Six waves, then the Ashen Crown",
         "Twin-stick touch controls with optional auto-fire"
       ],
       "browserPreview": {
@@ -34,7 +34,7 @@
       "status": "in-dev",
       "faction": "Wardens",
       "genre": "One-on-one fighting",
-      "summary": "Fight as Ditch, the Warden who never got the order to fall back, against a Scourge Ripper in a trench crater. Step, jab, charge a heavy blow or guard, and watch for the tell before each attack.",
+      "summary": "Fight as Ditch against a Scourge Ripper in a trench crater. Step, jab, charge a heavy blow or guard, and watch for the tell before each attack.",
       "coverPath": "/art/games/brawl/cover-1032.webp",
       "highlights": [
         "Tap to jab, hold to charge a heavy blow",
@@ -58,7 +58,7 @@
       "highlights": [
         "Play as the Pyre Duelist against the Warden Bastion",
         "Escort your side to the enemy seal",
-        "Rigged characters and painted scenery"
+        "Three abilities to tap or aim by hand"
       ],
       "browserPreview": {
         "playUrl": "https://deadrot.com/pactfall",
@@ -100,7 +100,7 @@
       "status": "prototype",
       "faction": "Wardens",
       "genre": "Tower defence",
-      "summary": "Build and upgrade towers along the lane and hold the line through five waves of Scourge.",
+      "summary": "Build and upgrade towers along the lane and hold the gate through five waves.",
       "coverPath": "/art/games/deadlane/cover-1032.webp",
       "highlights": [
         "Five waves to survive",
@@ -136,10 +136,10 @@
       "status": "prototype",
       "faction": "Scourge",
       "genre": "Infiltration platformer",
-      "summary": "Cross the decks of a beached Scourge breach-ship, stomp the parasites and reach the core.",
+      "summary": "Cross nine decks of a bio-ship, stomp the parasites and reach the core.",
       "coverPath": "/art/games/rothulk/cover-1032.webp",
       "highlights": [
-        "Deck-by-deck platforming",
+        "Nine decks to cross",
         "Stomp parasites on the way to the core"
       ],
       "browserPreview": {
@@ -154,10 +154,11 @@
       "status": "prototype",
       "faction": "Orbital Front",
       "genre": "Space shooter",
-      "summary": "Fly through Scourge infection above the planet, dodge the orbital fire and destroy the carrier.",
+      "summary": "Drag to fly while the guns fire by themselves. Clear the swarm, dodge the orbital fire and destroy the carrier.",
       "coverPath": "/art/games/starblight/cover-1032.webp",
       "highlights": [
-        "Dodge orbital fire",
+        "Drag to fly, with auto-fire",
+        "Dodge the beam before it lands",
         "Destroy the carrier to win"
       ],
       "browserPreview": {

@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { GAMES } from "@shipshitgames/shared";
 
-import { ART_WIDTHS, gameArt, shareImage, sizedArt, type ArtKind } from "./art";
+import { ART_WIDTHS, fighterMedia, gameArt, shareImage, sizedArt } from "./art";
 import {
   GAME_SHOWCASE,
   SHOWCASE_GAMES,
@@ -36,7 +36,7 @@ describe("game showcase", () => {
   test.each(SHOWCASE_GAMES.map((game) => [game.slug, game] as const))(
     "%s has every file it needs",
     (slug, game) => {
-      for (const kind of Object.keys(ART_WIDTHS) as ArtKind[]) {
+      for (const kind of ["title", "hero", "cover"] as const) {
         const source = gameArt(slug, kind);
         for (const width of ART_WIDTHS[kind]) {
           expect(onDisk(sizedArt(source, width))).toBe(true);
@@ -44,6 +44,14 @@ describe("game showcase", () => {
       }
       expect(game.coverPath).toBe(sizedArt(gameArt(slug, "cover"), 1032));
       expect(onDisk(shareImage(slug))).toBe(true);
+      for (const fighter of game.fighters ?? []) {
+        const media = fighterMedia(slug, fighter.slug);
+        for (const width of ART_WIDTHS.fighter) {
+          expect(onDisk(sizedArt(media.portrait, width))).toBe(true);
+        }
+        expect(onDisk(media.video)).toBe(true);
+        expect(onDisk(media.poster)).toBe(true);
+      }
       const { video, poster } = footagePaths(slug);
       expect(onDisk(video)).toBe(game.footage !== undefined);
       expect(onDisk(poster)).toBe(game.footage !== undefined);
@@ -83,6 +91,8 @@ describe("sizedArt", () => {
   });
 
   test("leaves other images alone", () => {
+    const { poster } = fighterMedia("scourge-survivors", "bulwark");
+    expect(sizedArt(poster, 320)).toBe(poster);
     expect(sizedArt("/sprites/deadrot/a.webp", 640)).toBe("/sprites/deadrot/a.webp");
   });
 });

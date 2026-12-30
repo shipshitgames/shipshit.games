@@ -9,7 +9,6 @@ import type {
   AssetIndexEntry,
   ContentManifest,
   LoreSnapshot,
-  RoadmapSnapshot,
   SiteMeta,
 } from "../../lib/content/types";
 
@@ -184,10 +183,6 @@ function writeBaseline(root: string, assets: AssetIndexEntry[]) {
     ],
     universe: { premise: "", pillars: [], eras: [] },
   };
-  const roadmap: RoadmapSnapshot = {
-    generatedAt: "2026-06-24T00:00:00.000Z",
-    boards: [{ scope: "studio", title: "shipshit.games", projectNumber: 4, url: "https://example.test", counts: { todo: 1, inProgress: 0, done: 0 }, topItems: [] }],
-  };
   const activity: ActivitySnapshot = {
     generatedAt: "2026-06-24T00:00:00.000Z",
     events: [{ type: "commit", repo: "shipshitgames/shipshit.games", sha: "abc123", message: "test", url: "https://example.test", date: "2026-06-24" }],
@@ -203,7 +198,6 @@ function writeBaseline(root: string, assets: AssetIndexEntry[]) {
 
   writeJson(root, "lore.json", lore);
   writeJson(root, "asset-index.json", assets);
-  writeJson(root, "roadmap-snapshot.json", roadmap);
   writeJson(root, "activity-snapshot.json", activity);
   writeJson(root, "site-meta.json", siteMeta);
   writeJson(root, "manifest.json", manifest);

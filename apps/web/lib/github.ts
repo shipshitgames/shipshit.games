@@ -5,9 +5,8 @@
  * CONTENT_SNAPSHOT_ONLY=1 (CI / e2e), and serve the snapshot on any failure.
  * Server components only.
  */
-import { getActivitySnapshot, getRoadmapSnapshot } from "@/lib/content";
-import type { ActivityEvent, ActivitySnapshot, RoadmapSnapshot } from "@/lib/content/types";
-import { summarizeRoadmapItems } from "@/lib/roadmap-status";
+import { getActivitySnapshot } from "@/lib/content";
+import type { ActivityEvent, ActivitySnapshot } from "@/lib/content/types";
 
 const REPOS = ["shipshitgames/shipshit.games", "shipshitgames/deadrot.com"] as const;
 const REVALIDATE_SECONDS = 3600;
@@ -98,97 +97,6 @@ export async function fetchActivity(): Promise<{ data: ActivitySnapshot; live: b
       },
       live: true,
     };
-  } catch {
-    return { data: snapshot, live: false };
-  }
-}
-
-/**
- * Roadmap boards. Live reads need projectsV2 GraphQL, which most fine-grained
- * tokens cannot see — only attempted with the explicit opt-in flag. The
- * committed snapshot (refreshed by every local `sync:content` run) is the
- * normal serving path.
- */
-export async function fetchRoadmap(): Promise<{ data: RoadmapSnapshot; live: boolean }> {
-  const snapshot = getRoadmapSnapshot();
-  if (snapshotOnly() || process.env.GITHUB_TOKEN_HAS_PROJECT_SCOPE !== "1") {
-    return { data: snapshot, live: false };
-  }
-
-  try {
-    const query = `
-      query($login: String!) {
-        organization(login: $login) {
-          projectsV2(first: 20) {
-            nodes {
-              number title url
-              items(first: 100) {
-                nodes {
-                  fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
-                  content { ... on Issue { title } ... on PullRequest { title } ... on DraftIssue { title } }
-                }
-              }
-            }
-          }
-        }
-      }`;
-    const res = await fetch("https://api.github.com/graphql", {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({ query, variables: { login: "shipshitgames" } }),
-      next: { revalidate: REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    });
-    if (!res.ok) throw new Error(`GitHub GraphQL ${res.status}`);
-    const body = (await res.json()) as {
-      data?: {
-        organization?: {
-          projectsV2?: {
-            nodes?: Array<{
-              number: number;
-              title: string;
-              url: string;
-              items?: { nodes?: Array<{ fieldValueByName?: { name?: string } | null; content?: { title?: string } | null }> };
-            }>;
-          };
-        };
-      };
-      errors?: unknown[];
-    };
-    const nodes = body.data?.organization?.projectsV2?.nodes;
-    if (!nodes || body.errors?.length) throw new Error("GraphQL response missing projects");
-
-    const boards = nodes
-      .map((project) => {
-        let scope: string;
-        if (project.title.startsWith("deadrot.com/")) scope = project.title.slice("deadrot.com/".length);
-        else if (project.title === "deadrot.com") scope = "deadrot";
-        else if (project.title === "shipshit.games") scope = "studio";
-        else return null;
-
-        const { counts, topItems } = summarizeRoadmapItems(
-          (project.items?.nodes ?? []).map((item) => ({
-            status: item.fieldValueByName?.name,
-            title: item.content?.title,
-          })),
-        );
-        return {
-          scope,
-          title: project.title,
-          projectNumber: project.number,
-          url: project.url,
-          counts,
-          topItems,
-        };
-      })
-      .filter((b): b is NonNullable<typeof b> => b !== null)
-      .sort((a, b) => a.title.localeCompare(b.title));
-
-    if (boards.length === 0) throw new Error("no site-relevant boards in GraphQL response");
-    return { data: { generatedAt: new Date().toISOString(), boards }, live: true };
   } catch {
     return { data: snapshot, live: false };
   }

@@ -3,50 +3,12 @@ import { execFileSync } from "node:child_process";
 import type {
   ActivityEvent,
   ActivitySnapshot,
-  RoadmapBoard,
-  RoadmapSnapshot,
 } from "../../lib/content/types";
-import { summarizeRoadmapItems } from "../../lib/roadmap-status";
 
-const OWNER = "shipshitgames";
 const REPOS = ["shipshitgames/shipshit.games", "shipshitgames/deadrot.com"] as const;
 
 function gh(args: string[]): string {
   return execFileSync("gh", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
-}
-
-/** Snapshot every deadrot.com/* game board plus the org-level boards. */
-export function snapshotRoadmap(now: string): RoadmapSnapshot {
-  const projects = JSON.parse(gh(["project", "list", "--owner", OWNER, "--format", "json"])) as {
-    projects: { number: number; title: string; url: string }[];
-  };
-
-  const boards: RoadmapBoard[] = [];
-  for (const project of projects.projects) {
-    let scope: RoadmapBoard["scope"];
-    if (project.title.startsWith("deadrot.com/")) scope = project.title.slice("deadrot.com/".length);
-    else if (project.title === "deadrot.com") scope = "deadrot";
-    else if (project.title === "shipshit.games") scope = "studio";
-    else continue; // Lore, Skills, … — not site-relevant.
-
-    const items = JSON.parse(
-      gh(["project", "item-list", String(project.number), "--owner", OWNER, "--format", "json", "--limit", "200"]),
-    ) as { items: { status?: string; title?: string }[] };
-
-    const { counts, topItems } = summarizeRoadmapItems(items.items);
-
-    boards.push({
-      scope,
-      title: project.title,
-      projectNumber: project.number,
-      url: project.url,
-      counts,
-      topItems,
-    });
-  }
-
-  boards.sort((a, b) => a.title.localeCompare(b.title));
-  return { generatedAt: now, boards };
 }
 
 /** Snapshot merged PRs + recent commits for both repos. */

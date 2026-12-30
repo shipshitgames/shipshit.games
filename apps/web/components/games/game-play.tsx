@@ -26,7 +26,12 @@ export function GamePlay({ games, location }: { games: ShowcaseGame[]; location:
             >
               {footage ? (
                 <div className={cn(portrait && "mx-auto w-[270px] desk:w-full")}>
-                  <GameFootage title={game.title} {...footagePaths(game.slug)} {...footage} />
+                  <GameFootage
+                    title={game.title}
+                    {...footagePaths(game.slug)}
+                    {...footage}
+                    className="rounded-(--card-radius) border-6 border-(--page)"
+                  />
                 </div>
               ) : null}
               <div className={cn(footage && "mt-6.5 desk:mt-0")}>

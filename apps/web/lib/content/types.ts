@@ -140,50 +140,6 @@ export interface AssetIndexEntry {
   hostFamily?: string;
 }
 
-export type CanonicalRoadmapStatus =
-  | "Backlog"
-  | "In Progress"
-  | "Review"
-  | "Done"
-  | "Deferred";
-
-/**
- * `Todo` and `Human Review` are retained so committed snapshots written before
- * the GitHub project renamed those options to `Backlog` and `Review` remain
- * readable.
- */
-export type RoadmapStatus = CanonicalRoadmapStatus | "Todo" | "Human Review" | "Other";
-
-export interface RoadmapCounts {
-  /** Persisted compatibility key; this is the count displayed as Backlog. */
-  todo: number;
-  inProgress: number;
-  done: number;
-  /**
-   * Persisted compatibility key; this is the count displayed as Review.
-   * Missing in legacy snapshots and treated as zero by consumers.
-   */
-  humanReview?: number;
-  /** Missing in legacy snapshots and treated as zero by consumers. */
-  deferred?: number;
-}
-
-export interface RoadmapBoard {
-  /** Game slug, or "studio" / "deadrot" for the org-level boards. */
-  scope: LoreGameSlug | "studio" | "deadrot";
-  title: string;
-  projectNumber: number;
-  url: string;
-  counts: RoadmapCounts;
-  /** Up to 5 actionable items, Review then In Progress then Backlog. */
-  topItems: { title: string; status: RoadmapStatus }[];
-}
-
-export interface RoadmapSnapshot {
-  generatedAt: string;
-  boards: RoadmapBoard[];
-}
-
 export type ActivityEvent =
   | {
       type: "pr_merged";

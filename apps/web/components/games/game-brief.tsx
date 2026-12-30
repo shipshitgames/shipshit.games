@@ -4,13 +4,15 @@ import { GameCover } from "@/components/games/game-cover";
 import { PlayBuildLink } from "@/components/games/play-build-link";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { SectionHeading } from "@/components/site/section-heading";
-import { Button } from "@/components/ui/button";
 import { STATUS_LINES, type ShowcaseGame } from "@/lib/games/showcase";
 
 /** Cover, status and what the iPhone game contains today. */
 export function GameBrief({ game }: { game: ShowcaseGame }) {
   return (
-    <section className="page-gutter grid gap-10 py-17 desk:grid-cols-[minmax(0,380px)_1fr] desk:gap-16 desk:py-24">
+    <section
+      id="details"
+      className="page-gutter grid gap-10 py-17 desk:grid-cols-[minmax(0,380px)_1fr] desk:gap-16 desk:py-24"
+    >
       <GameCover
         game={game}
         sizes="(min-width: 821px) 380px, 100vw"
@@ -36,34 +38,21 @@ export function GameBrief({ game }: { game: ShowcaseGame }) {
         </ul>
         <p className="mt-8 max-w-[56ch] text-muted-foreground">
           {game.title} isn’t on the App Store yet.
-          {game.browserPreview
-            ? " An earlier browser version is free to play. It’s a separate build, so the iPhone game looks and plays differently."
-            : " Subscribe to the newsletter to hear when you can try it."}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2.5">
           {game.browserPreview ? (
             <>
-              <Button asChild>
-                <PlayBuildLink
-                  href={game.browserPreview.playUrl}
-                  game={game.slug}
-                  location="game_build_path"
-                >
-                  Play it in the browser
-                </PlayBuildLink>
-              </Button>
-              <Button asChild variant="inverse">
-                <a href={game.browserPreview.sourceUrl} target="_blank" rel="noreferrer">
-                  Browser source
-                </a>
-              </Button>
+              {" "}
+              <PlayBuildLink
+                href={game.browserPreview.playUrl}
+                game={game.slug}
+                location="game_detail"
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                An early version runs in the browser
+              </PlayBuildLink>
+              , but it looks different.
             </>
-          ) : (
-            <Button asChild>
-              <a href="#newsletter">Get the newsletter</a>
-            </Button>
-          )}
-        </div>
+          ) : null}
+        </p>
       </div>
     </section>
   );
