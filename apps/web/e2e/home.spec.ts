@@ -117,6 +117,16 @@ test("a phone loads one full-size cover, two fonts and no video up front", async
   expect(requests.filter((path) => path.endsWith(".woff2"))).toHaveLength(2);
 });
 
+test("the portrait cover gives way to the wide art above phone width", async ({ page }) => {
+  const art = page.locator('[data-hero] [data-for="deadrot"] picture img');
+  const file = () => art.evaluate((image: HTMLImageElement) => image.currentSrc);
+  await page.setViewportSize({ width: 449, height: 820 });
+  await ready(page);
+  await expect.poll(file).toMatch(/\/cover-\d+\.webp$/);
+  await page.setViewportSize({ width: 450, height: 820 });
+  await expect.poll(file).toMatch(/\/hero-\d+\.webp$/);
+});
+
 test("footage loads when the reader gets there, muted", async ({ page }) => {
   await ready(page, "/#neat-nook");
   const clip = page.locator('#play [data-for="neat-nook"] video');
