@@ -30,7 +30,6 @@ const PAGES = [
   { label: "Home", href: "/" },
   { label: "All ten games", href: "/games" },
   { label: "Factions", href: "/factions" },
-  { label: "Assets", href: "/assets" },
   { label: "Build Log", href: "/log" },
   { label: "Game design vocabulary", href: "/game-design" },
   { label: "Videos", href: "/youtube" },

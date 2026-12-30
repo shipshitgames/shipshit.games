@@ -7,7 +7,8 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { accentStyle } from "@/components/games/accent";
-import { getCharacters, getCreature, getCreatures, getFactions } from "@/lib/content";
+import { getCreature, getFactions } from "@/lib/content";
+import { factionArt } from "@/lib/games/faction-art";
 import type { FactionEntry } from "@/lib/content/types";
 
 export const metadata: Metadata = {
@@ -22,37 +23,28 @@ export const metadata: Metadata = {
   },
 };
 
-/** Strip of roster sprites for a faction card; hidden when no portraits are synced. */
-function PortraitStrip({ sprites }: { sprites: { name: string; src: string }[] }) {
-  if (sprites.length === 0) return null;
+/** Game heroes that belong to a faction. Renders nothing when there are none. */
+function Heroes({ slug }: { slug: string }) {
+  const heroes = factionArt(slug);
+  if (heroes.length === 0) return null;
   return (
-    <div className="mt-6 flex flex-wrap items-end gap-2 border-t border-border/60 pt-5">
-      {sprites.map((sprite) => (
-        <div
-          key={sprite.src}
-          title={sprite.name}
-          className="size-12 overflow-hidden rounded-md border border-border/70 bg-background/80"
-        >
-          <Image
-            unoptimized
-            src={sprite.src}
-            alt={`${sprite.name} sprite`}
-            width={48}
-            height={48}
-            className="h-full w-full object-contain [image-rendering:pixelated]"
-          />
-        </div>
+    <div className="mt-6 flex gap-2">
+      {heroes.map(({ src, alt }) => (
+        <Image
+          key={src}
+          src={src}
+          alt={alt}
+          title={alt}
+          width={96}
+          height={128}
+          className="aspect-3/4 w-18 min-w-0 rounded-sm object-cover object-top sm:w-20"
+        />
       ))}
     </div>
   );
 }
 
 function FactionCard({ faction }: { faction: FactionEntry }) {
-  const sprites = getCharacters(faction.characterSlugs)
-    .filter((character) => character.spritePath !== null)
-    .slice(0, 5)
-    .map((character) => ({ name: character.name, src: character.spritePath as string }));
-
   return (
     <Link
       href={`/factions/${faction.slug}`}
@@ -64,13 +56,13 @@ function FactionCard({ faction }: { faction: FactionEntry }) {
         {faction.name}
       </h2>
       <p
-        className="mt-4 flex-1 border-l pl-4 text-sm leading-relaxed text-muted-foreground"
+        className="mt-4 border-l pl-4 text-sm leading-relaxed text-muted-foreground"
         style={{ borderColor: "color-mix(in srgb, var(--accent) 60%, transparent)" }}
       >
         {faction.tagline}
       </p>
-      <PortraitStrip sprites={sprites} />
-      <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-[var(--accent)] transition-colors group-hover:text-foreground">
+      <Heroes slug={faction.slug} />
+      <span className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-bold text-[var(--accent)] transition-colors group-hover:text-foreground">
         Read the dossier
         <ArrowRight aria-hidden="true" className="size-4" />
       </span>
@@ -80,10 +72,6 @@ function FactionCard({ faction }: { faction: FactionEntry }) {
 
 function ScourgeThreatCard() {
   const overview = getCreature("scourge");
-  const sprites = getCreatures(["swarm-ripper", "render", "rot-engine", "breach-boss"])
-    .filter((creature) => creature.spritePath !== null)
-    .map((creature) => ({ name: creature.name, src: creature.spritePath as string }));
-
   return (
     <Link
       href="/factions/scourge"
@@ -103,24 +91,7 @@ function ScourgeThreatCard() {
         </p>
       </div>
       <div className="flex shrink-0 flex-col items-start gap-5 md:items-end">
-        <div className="flex items-end gap-2">
-          {sprites.map((sprite) => (
-            <div
-              key={sprite.src}
-              title={sprite.name}
-              className="size-12 overflow-hidden rounded-md border border-border/70 bg-background/80"
-            >
-              <Image
-                unoptimized
-                src={sprite.src}
-                alt={`${sprite.name} sprite`}
-                width={48}
-                height={48}
-                className="h-full w-full object-contain [image-rendering:pixelated]"
-              />
-            </div>
-          ))}
-        </div>
+        <Heroes slug="scourge" />
         <span className="inline-flex items-center gap-2 text-xs font-bold text-toxic transition-colors group-hover:text-foreground">
           Know the threat
           <ArrowRight aria-hidden="true" className="size-4" />

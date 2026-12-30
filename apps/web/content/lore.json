@@ -319,8 +319,7 @@
       ],
       "appearsIn": [
         "scourge-survivors"
-      ],
-      "spritePath": "/sprites/deadrot/player-ranger-front.webp"
+      ]
     },
     {
       "slug": "bulwark",
@@ -344,8 +343,7 @@
       ],
       "appearsIn": [
         "scourge-survivors"
-      ],
-      "spritePath": "/sprites/deadrot/player-heavy-front.webp"
+      ]
     },
     {
       "slug": "vector",
@@ -369,8 +367,7 @@
       ],
       "appearsIn": [
         "scourge-survivors"
-      ],
-      "spritePath": "/sprites/deadrot/player-scout-front.webp"
+      ]
     },
     {
       "slug": "patch",
@@ -394,8 +391,7 @@
       ],
       "appearsIn": [
         "scourge-survivors"
-      ],
-      "spritePath": "/sprites/deadrot/player-medic-front.webp"
+      ]
     },
     {
       "slug": "pyre-duelist",
@@ -418,8 +414,7 @@
       ],
       "appearsIn": [
         "pactfall"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-pyre-duelist.webp"
+      ]
     },
     {
       "slug": "pyre-cauterizer",
@@ -443,8 +438,7 @@
       ],
       "appearsIn": [
         "pactfall"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-pyre-cauterizer.webp"
+      ]
     },
     {
       "slug": "pyre-interceptor-pilot",
@@ -468,8 +462,7 @@
       ],
       "appearsIn": [
         "starblight"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-pyre-interceptor-pilot.webp"
+      ]
     },
     {
       "slug": "field-engineer",
@@ -493,8 +486,7 @@
       ],
       "appearsIn": [
         "deadlane"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-field-engineer.webp"
+      ]
     },
     {
       "slug": "lane-gunner",
@@ -518,8 +510,7 @@
       ],
       "appearsIn": [
         "deadlane"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-lane-gunner.webp"
+      ]
     },
     {
       "slug": "wallwright",
@@ -543,8 +534,7 @@
       ],
       "appearsIn": [
         "deadlane"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-wallwright.webp"
+      ]
     },
     {
       "slug": "warden-artillerist",
@@ -568,8 +558,7 @@
       ],
       "appearsIn": [
         "pactfall"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-warden-artillerist.webp"
+      ]
     },
     {
       "slug": "warden-bastion",
@@ -592,8 +581,7 @@
       ],
       "appearsIn": [
         "pactfall"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-warden-bastion.webp"
+      ]
     },
     {
       "slug": "warden-defense-pilot",
@@ -617,8 +605,7 @@
       ],
       "appearsIn": [
         "starblight"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-warden-defense-pilot.webp"
+      ]
     },
     {
       "slug": "pyre-courier",
@@ -642,8 +629,7 @@
       ],
       "appearsIn": [
         "redline"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-pyre-courier.webp"
+      ]
     },
     {
       "slug": "warden-courier",
@@ -667,8 +653,7 @@
       ],
       "appearsIn": [
         "redline"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-warden-courier.webp"
+      ]
     },
     {
       "slug": "pyre-saboteur",
@@ -692,8 +677,7 @@
       ],
       "appearsIn": [
         "rothulk"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-pyre-saboteur.webp"
+      ]
     }
   ],
   "bestiary": [
@@ -724,8 +708,7 @@
         "starblight",
         "redline",
         "rothulk"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-scourge.webp"
+      ]
     },
     {
       "slug": "swarm-ripper",
@@ -750,8 +733,7 @@
         "scourge-survivors",
         "deadlane",
         "redline"
-      ],
-      "spritePath": "/sprites/deadrot/enemy-melee.webp"
+      ]
     },
     {
       "slug": "swarm-spitter",
@@ -776,8 +758,7 @@
         "scourge-survivors",
         "deadlane",
         "rothulk"
-      ],
-      "spritePath": "/sprites/deadrot/enemy-ranged.webp"
+      ]
     },
     {
       "slug": "render",
@@ -802,8 +783,7 @@
         "scourge-survivors",
         "deadlane",
         "redline"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-render.webp"
+      ]
     },
     {
       "slug": "graft-breacher",
@@ -828,8 +808,7 @@
         "deadlane",
         "scourge-survivors",
         "rothulk"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-graft-breacher.webp"
+      ]
     },
     {
       "slug": "rot-engine",
@@ -854,8 +833,7 @@
         "deadlane",
         "scourge-survivors",
         "redline"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-rot-engine.webp"
+      ]
     },
     {
       "slug": "breach-boss",
@@ -880,8 +858,7 @@
         "scourge-survivors",
         "deadlane",
         "rothulk"
-      ],
-      "spritePath": "/sprites/deadrot/boss.webp"
+      ]
     },
     {
       "slug": "scourge-fighter",
@@ -904,8 +881,7 @@
       ],
       "appearsIn": [
         "starblight"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-scourge-fighter.webp"
+      ]
     },
     {
       "slug": "orbital-breach-carrier",
@@ -928,8 +904,7 @@
       ],
       "appearsIn": [
         "starblight"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-orbital-breach-carrier.webp"
+      ]
     },
     {
       "slug": "trucebreaker",
@@ -952,8 +927,7 @@
       ],
       "appearsIn": [
         "pactfall"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-trucebreaker.webp"
+      ]
     },
     {
       "slug": "scourge-host-families",
@@ -982,8 +956,7 @@
         "pactfall",
         "redline",
         "rothulk"
-      ],
-      "spritePath": "/sprites/deadrot/portrait-scourge-host-families.webp"
+      ]
     }
   ],
   "universe": {

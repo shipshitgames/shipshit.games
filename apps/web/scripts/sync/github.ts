@@ -12,10 +12,7 @@ function gh(args: string[]): string {
 }
 
 /** Snapshot merged PRs + recent commits for both repos. */
-export function snapshotActivity(
-  now: string,
-  stats: { gameCount: number; spriteCount: number },
-): ActivitySnapshot {
+export function snapshotActivity(now: string): ActivitySnapshot {
   const events: ActivityEvent[] = [];
   let mergedPrsTotal = 0;
   let commitsLast30d = 0;
@@ -70,6 +67,6 @@ export function snapshotActivity(
   return {
     generatedAt: now,
     events: events.slice(0, 80),
-    stats: { ...stats, mergedPrsTotal, commitsLast30d },
+    stats: { mergedPrsTotal, commitsLast30d },
   };
 }

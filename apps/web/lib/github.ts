@@ -93,7 +93,7 @@ export async function fetchActivity(): Promise<{ data: ActivitySnapshot; live: b
       data: {
         generatedAt: new Date().toISOString(),
         events: events.slice(0, 80),
-        stats: { ...snapshot.stats, mergedPrsTotal, commitsLast30d },
+        stats: { mergedPrsTotal, commitsLast30d },
       },
       live: true,
     };

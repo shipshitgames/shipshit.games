@@ -6,7 +6,6 @@ import { TrackedLink } from "@/components/site/tracked-link";
 const PAGES = [
   { label: "Factions", href: "/factions" },
   { label: "Build log", href: "/log" },
-  { label: "Asset library", href: "/assets" },
   { label: "Game design", href: "/game-design" },
   { label: "Studio tools", href: "/mcp" },
 ] as const;

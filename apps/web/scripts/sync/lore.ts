@@ -51,15 +51,8 @@ function nullableSlug(value: unknown, context: string): string | null {
   return s === "" ? null : s;
 }
 
-/**
- * Transform the raw deadrot lore dataset into the committed LoreSnapshot.
- * `spriteResolver` maps a spriteBase (e.g. "player-ranger-front") to a
- * site-relative public path, or null when the sprite was not synced.
- */
-export function transformLore(
-  raw: RawLoreData,
-  spriteResolver: (spriteBase: string) => string | null,
-): LoreSnapshot {
+/** Transform the raw deadrot lore dataset into the committed LoreSnapshot. */
+export function transformLore(raw: RawLoreData): LoreSnapshot {
   const games: GameLore[] = raw.games.map((g, i) => ({
     slug: asString(g.slug, `games[${i}].slug`),
     title: asString(g.title, `games[${i}].title`),
@@ -86,7 +79,6 @@ export function transformLore(
     gameplayRead: asStringArray(c.gameplayRead, `characters[${i}].gameplayRead`),
     visualMotifs: asStringArray(c.visualMotifs, `characters[${i}].visualMotifs`),
     appearsIn: asStringArray(c.appearsIn, `characters[${i}].appearsIn`),
-    spritePath: typeof c.spriteBase === "string" ? spriteResolver(c.spriteBase) : null,
   }));
 
   const bestiary: BestiaryEntry[] = raw.bestiary.map((b, i) => ({
@@ -99,7 +91,6 @@ export function transformLore(
     gameplayRead: asStringArray(b.gameplayRead, `bestiary[${i}].gameplayRead`),
     visualMotifs: asStringArray(b.visualMotifs, `bestiary[${i}].visualMotifs`),
     appearsIn: asStringArray(b.appearsIn, `bestiary[${i}].appearsIn`),
-    spritePath: typeof b.spriteBase === "string" ? spriteResolver(b.spriteBase) : null,
   }));
 
   const factions: FactionEntry[] = raw.factions.map((f, i) => {

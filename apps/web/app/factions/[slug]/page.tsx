@@ -6,9 +6,8 @@ import { ArrowRight } from "lucide-react";
 import loreJson from "@/content/lore.json";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Eyebrow } from "@/components/site/eyebrow";
-import { CharacterRoster } from "@/components/games/character-roster";
-import { EnemyBestiary } from "@/components/games/enemy-bestiary";
 import { GameWall } from "@/components/games/game-wall";
+import { LoreCards } from "@/components/games/lore-cards";
 import { accentStyle } from "@/components/games/accent";
 import { SectionHeading } from "@/components/site/section-heading";
 import { getCharacters, getFaction, UNIVERSE } from "@/lib/content";
@@ -172,8 +171,9 @@ function ScourgePage() {
         }
       />
 
-      <EnemyBestiary
-        creatures={BESTIARY}
+      <LoreCards
+        entries={BESTIARY}
+        label={(creature) => creature.tier}
         eyebrow="The bestiary"
         title="Every known form of the rot."
       />
@@ -249,9 +249,9 @@ export default async function FactionPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <CharacterRoster
-        characters={characters}
-        accent={faction.accent}
+      <LoreCards
+        entries={characters}
+        label={(character) => character.role}
         eyebrow="Roster"
         title={`Operators of ${faction.name}.`}
       />

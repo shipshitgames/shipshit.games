@@ -6,21 +6,17 @@ import path from "node:path";
 import { validateContent } from "./check";
 import type {
   ActivitySnapshot,
-  AssetIndexEntry,
   ContentManifest,
   LoreSnapshot,
   SiteMeta,
 } from "../../lib/content/types";
 
 const roots: string[] = [];
-const originalAssetBaseUrl = process.env.ASSET_BASE_URL;
-const originalNextPublicAssetBaseUrl = process.env.NEXT_PUBLIC_ASSET_BASE_URL;
 
 function tempRoot() {
   const root = path.join(tmpdir(), `shipshit-content-${crypto.randomUUID()}`);
   roots.push(root);
   mkdirSync(path.join(root, "content"), { recursive: true });
-  mkdirSync(path.join(root, "public"), { recursive: true });
   return root;
 }
 
@@ -28,7 +24,7 @@ function writeJson(root: string, file: string, value: unknown) {
   writeFileSync(path.join(root, "content", file), `${JSON.stringify(value, null, 2)}\n`);
 }
 
-function writeBaseline(root: string, assets: AssetIndexEntry[]) {
+function writeBaseline(root: string, enemySlugs = ["husk"]) {
   const lore: LoreSnapshot = {
     games: [
       {
@@ -42,7 +38,7 @@ function writeBaseline(root: string, assets: AssetIndexEntry[]) {
         overview: "",
         features: [],
         characterSlugs: ["ranger"],
-        enemySlugs: ["husk"],
+        enemySlugs,
       },
       {
         slug: "deadlane",
@@ -164,7 +160,6 @@ function writeBaseline(root: string, assets: AssetIndexEntry[]) {
         gameplayRead: [],
         visualMotifs: [],
         appearsIn: ["scourge-survivors"],
-        spritePath: "https://cdn.deadrot.test/assets/sites/deadrotcom/public/sprites/player-ranger-front.webp",
       },
     ],
     bestiary: [
@@ -178,7 +173,6 @@ function writeBaseline(root: string, assets: AssetIndexEntry[]) {
         gameplayRead: [],
         visualMotifs: [],
         appearsIn: ["scourge-survivors"],
-        spritePath: null,
       },
     ],
     universe: { premise: "", pillars: [], eras: [] },
@@ -186,18 +180,15 @@ function writeBaseline(root: string, assets: AssetIndexEntry[]) {
   const activity: ActivitySnapshot = {
     generatedAt: "2026-06-24T00:00:00.000Z",
     events: [{ type: "commit", repo: "shipshitgames/shipshit.games", sha: "abc123", message: "test", url: "https://example.test", date: "2026-06-24" }],
-    stats: { gameCount: 6, spriteCount: assets.length, mergedPrsTotal: 1, commitsLast30d: 1 },
+    stats: { mergedPrsTotal: 1, commitsLast30d: 1 },
   };
   const siteMeta: SiteMeta = { youtubeChannelId: null, youtubeFeatured: [{ videoId: "x", title: "test", published: "today", summary: "test" }] };
   const manifest: ContentManifest = {
     generatedAt: "2026-06-24T00:00:00.000Z",
-    counts: { games: lore.games.length, factions: lore.factions.length, characters: lore.characters.length, bestiary: lore.bestiary.length, assets: assets.length, sprites: assets.length },
-    spriteBytes: 0,
-    spriteBudgetBytes: 15 * 1024 * 1024,
+    counts: { games: lore.games.length, factions: lore.factions.length, characters: lore.characters.length, bestiary: lore.bestiary.length },
   };
 
   writeJson(root, "lore.json", lore);
-  writeJson(root, "asset-index.json", assets);
   writeJson(root, "activity-snapshot.json", activity);
   writeJson(root, "site-meta.json", siteMeta);
   writeJson(root, "manifest.json", manifest);
@@ -205,71 +196,27 @@ function writeBaseline(root: string, assets: AssetIndexEntry[]) {
 
 afterEach(() => {
   while (roots.length) rmSync(roots.pop()!, { recursive: true, force: true });
-  if (originalAssetBaseUrl === undefined) delete process.env.ASSET_BASE_URL;
-  else process.env.ASSET_BASE_URL = originalAssetBaseUrl;
-  if (originalNextPublicAssetBaseUrl === undefined) delete process.env.NEXT_PUBLIC_ASSET_BASE_URL;
-  else process.env.NEXT_PUBLIC_ASSET_BASE_URL = originalNextPublicAssetBaseUrl;
 });
 
-describe("validateContent asset origin checks", () => {
-  test("accepts package assets resolved through assetUrl without public copies", () => {
+describe("validateContent", () => {
+  test("accepts a complete snapshot", () => {
     const root = tempRoot();
-    writeBaseline(root, [
-      {
-        id: "entity:scourge-swarm:deadlane",
-        kind: "entity-variant",
-        name: "Swarm Ripper",
-        faction: "scourge",
-        game: "deadlane",
-        publicPath: "/sprites/entities/scourge-swarm/deadlane.webp",
-        sourcePath: "entities/scourge-swarm/deadlane.webp",
-        assetUrl: "https://cdn.deadrot.test/assets/entities/scourge-swarm/deadlane.webp",
-        dimensions: [128, 128],
-        provenance: null,
-      },
-    ]);
-
-    expect(validateContent(path.join(root, "content"), root)).toEqual([]);
+    writeBaseline(root);
+    expect(validateContent(path.join(root, "content"))).toEqual([]);
   });
 
-  test("accepts package assets resolved through asset origin env without public copies", () => {
-    process.env.ASSET_BASE_URL = "https://cdn.deadrot.test/assets";
+  test("rejects a game that names an unknown creature", () => {
     const root = tempRoot();
-    writeBaseline(root, [
-      {
-        id: "entity:scourge-swarm:deadlane",
-        kind: "entity-variant",
-        name: "Swarm Ripper",
-        faction: "scourge",
-        game: "deadlane",
-        publicPath: "/sprites/entities/scourge-swarm/deadlane.webp",
-        sourcePath: "entities/scourge-swarm/deadlane.webp",
-        assetUrl: null,
-        dimensions: [128, 128],
-        provenance: null,
-      },
+    writeBaseline(root, ["ghost"]);
+    expect(validateContent(path.join(root, "content"))).toEqual([
+      'lore: game scourge-survivors references unknown creature "ghost"',
     ]);
-
-    expect(validateContent(path.join(root, "content"), root)).toEqual([]);
   });
 
-  test("still fails missing local package assets when no CDN URL is available", () => {
+  test("names a missing file", () => {
     const root = tempRoot();
-    writeBaseline(root, [
-      {
-        id: "entity:scourge-swarm:deadlane",
-        kind: "entity-variant",
-        name: "Swarm Ripper",
-        faction: "scourge",
-        game: "deadlane",
-        publicPath: "/sprites/entities/scourge-swarm/deadlane.webp",
-        sourcePath: "entities/scourge-swarm/deadlane.webp",
-        assetUrl: null,
-        dimensions: [128, 128],
-        provenance: null,
-      },
-    ]);
-
-    expect(validateContent(path.join(root, "content"), root).some((error) => error.includes("missing from public"))).toBe(true);
+    writeBaseline(root);
+    rmSync(path.join(root, "content", "lore.json"));
+    expect(validateContent(path.join(root, "content"))[0]).toContain("content/lore.json");
   });
 });

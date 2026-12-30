@@ -58,7 +58,6 @@ const RAW: RawLoreData = {
       gameplayRead: ["Medium armor"],
       visualMotifs: ["Scorched gunmetal"],
       appearsIn: ["scourge-survivors"],
-      spriteBase: "player-ranger-front",
     },
   ],
   bestiary: [
@@ -72,7 +71,6 @@ const RAW: RawLoreData = {
       gameplayRead: ["Melee"],
       visualMotifs: ["Chitin"],
       appearsIn: ["scourge-survivors"],
-      spriteBase: "missing-sprite",
     },
   ],
   universe: {
@@ -82,37 +80,28 @@ const RAW: RawLoreData = {
   },
 };
 
-const resolver = (base: string) =>
-  base === "player-ranger-front" ? `/sprites/deadrot/${base}.webp` : null;
-
 describe("transformLore", () => {
   test("transforms games and normalizes empty factionSlug to null", () => {
-    const lore = transformLore(RAW, resolver);
+    const lore = transformLore(RAW);
     expect(lore.games).toHaveLength(2);
     expect(lore.games[0].factionSlug).toBe("the-pyre");
     expect(lore.games[1].factionSlug).toBeNull();
   });
 
-  test("resolves sprite paths and tolerates missing sprites", () => {
-    const lore = transformLore(RAW, resolver);
-    expect(lore.characters[0].spritePath).toBe("/sprites/deadrot/player-ranger-front.webp");
-    expect(lore.bestiary[0].spritePath).toBeNull();
-  });
-
   test("derives faction character rosters", () => {
-    const lore = transformLore(RAW, resolver);
+    const lore = transformLore(RAW);
     expect(lore.factions[0].characterSlugs).toEqual(["ranger"]);
   });
 
   test("rejects games referencing unknown characters", () => {
     const broken = structuredClone(RAW);
     broken.games[0].characterSlugs = ["ghost"];
-    expect(() => transformLore(broken, resolver)).toThrow(/unknown character "ghost"/);
+    expect(() => transformLore(broken)).toThrow(/unknown character "ghost"/);
   });
 
   test("rejects unknown accents", () => {
     const broken = structuredClone(RAW);
     broken.games[0].accent = "neon";
-    expect(() => transformLore(broken, resolver)).toThrow(/unknown accent "neon"/);
+    expect(() => transformLore(broken)).toThrow(/unknown accent "neon"/);
   });
 });
