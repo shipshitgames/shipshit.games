@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 function PortraitStrip({ sprites }: { sprites: { name: string; src: string }[] }) {
   if (sprites.length === 0) return null;
   return (
-    <div className="mt-6 flex items-end gap-2 border-t border-border/60 pt-5">
+    <div className="mt-6 flex flex-wrap items-end gap-2 border-t border-border/60 pt-5">
       {sprites.map((sprite) => (
         <div
           key={sprite.src}
@@ -57,7 +57,7 @@ function FactionCard({ faction }: { faction: FactionEntry }) {
     <Link
       href={`/factions/${faction.slug}`}
       style={accentStyle(faction.accent)}
-      className="group flex flex-col rounded-md border border-border bg-card p-7 transition-all duration-300 hover:border-[var(--accent)] hover:shadow-[0_0_44px_-14px_var(--accent)]"
+      className="group flex min-w-0 flex-col rounded-md border border-border bg-card p-5 sm:p-7 transition-all duration-300 hover:border-[var(--accent)] hover:shadow-[0_0_44px_-14px_var(--accent)]"
     >
       <Eyebrow>{faction.doctrine}</Eyebrow>
       <h2 className="mt-3 font-display text-3xl uppercase leading-none text-foreground">

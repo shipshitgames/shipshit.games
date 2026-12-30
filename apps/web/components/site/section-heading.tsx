@@ -15,7 +15,7 @@ export function SectionHeading({
   return (
     <Tag
       className={cn(
-        "font-display text-[clamp(38px,4.6vw,66px)] uppercase leading-[1.06] text-balance",
+        "font-display text-[clamp(28px,9.7vw,38px)] desk:text-[clamp(38px,4.6vw,66px)] uppercase leading-[1.06] text-balance",
         className,
       )}
     >

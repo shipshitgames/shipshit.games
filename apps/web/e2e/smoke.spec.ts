@@ -73,3 +73,41 @@ test("legal page surfaces privacy and AI-asset disclosures", async ({ page }) =>
   await expect(page.getByText(/privacy/i).first()).toBeVisible();
   await expect(page.getByText(/AI-generated asset/i).first()).toBeVisible();
 });
+
+const GAME_SLUGS = [
+  "scourge-survivors",
+  "brawl",
+  "pactfall",
+  "neat-nook",
+  "bus-jitters",
+  "deadlane",
+  "redline",
+  "rothulk",
+  "starblight",
+  "warline",
+];
+
+// The display fonts differ a lot in width, so every theme is checked.
+for (const width of [320, 390]) {
+  test(`no page scrolls sideways at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    const wide: string[] = [];
+    for (const path of [
+      ...GAME_SLUGS.map((slug) => `/#${slug}`),
+      ...GAME_SLUGS.map((slug) => `/games/${slug}`),
+      "/games",
+      "/mcp",
+      "/factions",
+      "/log",
+    ]) {
+      await page.goto("about:blank");
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      await page.evaluate(() => document.fonts.ready);
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      if (extra > 0) wide.push(`${path}: ${extra}px`);
+    }
+    expect(wide).toEqual([]);
+  });
+}

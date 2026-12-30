@@ -23,7 +23,9 @@ test("web imports generated Tailwind theme tokens", async () => {
 
   assert.doesNotMatch(globals, /--color-void:\s*#/);
   assert.doesNotMatch(globals, /--background:\s*#/);
-  assert.match(globals, /--background: var\(--color-void\);/);
+  // The page background comes from the game themes (apps/web/lib/games/showcase.ts),
+  // printed by the root layout. The stylesheet only maps it to a Tailwind colour.
+  assert.match(globals, /--color-background: var\(--background\);/);
 });
 
 test("desktop ships its own cockpit theme and does not fork the game-brand tokens", async () => {

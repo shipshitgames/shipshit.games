@@ -10,7 +10,7 @@ import {
 /** Board of the browser version: counts, the open work and a link to it. */
 export function GameRoadmap({ board }: { board: RoadmapBoard }) {
   return (
-    <section className="page-gutter grid gap-10 border-t border-border py-17 desk:grid-cols-[0.7fr_1fr] desk:gap-14 desk:py-24">
+    <section className="page-gutter grid *:min-w-0 gap-10 border-t border-border py-17 desk:grid-cols-[0.7fr_1fr] desk:gap-14 desk:py-24">
       <div>
         <SectionHeading>The browser board</SectionHeading>
         <p className="mb-7 mt-5 max-w-[52ch] text-muted-foreground">

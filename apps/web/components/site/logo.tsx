@@ -5,7 +5,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-block whitespace-nowrap font-(family-name:--font-anton) text-[23px] min-[380px]:text-[27px] uppercase italic leading-none",
+        "inline-block whitespace-nowrap font-(family-name:--font-anton) text-[22px] min-[380px]:text-[27px] uppercase italic leading-none",
         className,
       )}
     >
