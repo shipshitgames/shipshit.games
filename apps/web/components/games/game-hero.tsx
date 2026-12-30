@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { getImageProps } from "next/image";
 
 import { GameTitle } from "@/components/games/game-title";
@@ -31,7 +31,8 @@ function HeroArt({ game, eager }: { game: ShowcaseEntry; eager: boolean }) {
         <img
           {...portrait.props}
           alt=""
-          className="h-[62%] w-full object-cover object-[50%_0] desk:h-full desk:object-[72%_20%]"
+          style={{ "--cover-y": game.coverY } as CSSProperties}
+          className="h-[508px] w-full object-cover object-[50%_var(--cover-y,0)] desk:h-full desk:object-[72%_20%]"
         />
       </picture>
     </div>
@@ -62,7 +63,7 @@ export function GameHero<Entry extends ShowcaseEntry>({
   return (
     <section
       data-hero
-      className="scope-hero theme-fade relative h-[820px] overflow-hidden bg-background text-foreground desk:h-screen desk:max-h-[1000px] desk:min-h-[760px]"
+      className="scope-hero theme-fade relative h-[820px] overflow-hidden max-[359px]:h-[890px] bg-background text-foreground desk:h-screen desk:max-h-[1000px] desk:min-h-[760px]"
     >
       {children}
       {entries.map((game) => (

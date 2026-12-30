@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
  * slow rotation and what loads when.
  */
 const ENTRIES = [
-  { slug: "deadrot", title: "Deadrot", background: "rgb(13, 13, 15)" },
+  { slug: "deadrot", title: "Deadrot", background: "rgb(23, 2, 15)" },
   { slug: "neat-nook", title: "Neat Nook", background: "rgb(255, 244, 218)" },
   { slug: "bus-jitters", title: "Bus Jitters", background: "rgb(223, 245, 255)" },
 ];

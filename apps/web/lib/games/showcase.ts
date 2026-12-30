@@ -42,6 +42,8 @@ export interface EntryShowcase {
   theme: GameTheme;
   /** Pixel size of the drawn title, for its aspect ratio. */
   titleSize: readonly [width: number, height: number];
+  /** Moves the cover up behind the hero title on phones, for faces low in the art. */
+  coverY?: string;
   playHeading: string;
   playBody: string;
   /** Size of `footage.mp4`. */
@@ -65,8 +67,21 @@ export const STUDIO_THEME: GameTheme = {
 
 export const SHOWCASE: Record<EntrySlug, EntryShowcase> = {
   deadrot: {
-    theme: STUDIO_THEME,
-    titleSize: [1774, 887],
+    theme: {
+      font: "anton",
+      italic: true,
+      background: "#17020f",
+      foreground: "#ffe8cc",
+      muted: "#c0a0a4",
+      accent: "#c3ff00",
+      onButton: "#17020f",
+      panel: "#ff5a14",
+      onPanel: "#17020f",
+      shape: "slant",
+      tileSkew: -7,
+    },
+    titleSize: [1946, 754],
+    coverY: "clamp(-50px, 345px - 91.5vw, 0px)",
     playHeading: "471 kills in. The Crown is awake.",
     playBody:
       "A last stand in one of the eight games, with the horde behind and the boss in front.",
