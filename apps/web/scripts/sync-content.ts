@@ -1,25 +1,21 @@
 /**
  * Content sync for shipshit.games.
  *
- * Reads the Deadrot lore dataset from the sibling deadrotcom repo and the
- * activity feed from GitHub, then writes committed snapshots into
- * apps/web/content/. Vercel builds read only the committed copies, never the
- * sibling repo.
+ * Reads the activity feed from GitHub and the YouTube channel id, then writes
+ * committed snapshots into apps/web/content/. Builds read only those copies.
  *
- *   bun apps/web/scripts/sync-content.ts [--lore-data <path>] [--check] [--skip-github]
+ *   bun apps/web/scripts/sync-content.ts [--check] [--skip-github]
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import type {
-  ContentManifest,
   FeaturedVideo,
   SiteMeta,
 } from "../lib/content/types";
 import { validateContent } from "./sync/check";
 import { snapshotActivity } from "./sync/github";
-import { transformLore, type RawLoreData } from "./sync/lore";
-import { CONTENT_DIR, defaultLoreDataPath } from "./sync/paths";
+import { CONTENT_DIR } from "./sync/paths";
 import { resolveChannelId } from "./sync/youtube";
 
 const DEFAULT_FEATURED: FeaturedVideo[] = [
@@ -38,21 +34,18 @@ const DEFAULT_FEATURED: FeaturedVideo[] = [
 ];
 
 interface Flags {
-  loreDataPath: string;
   check: boolean;
   skipGithub: boolean;
 }
 
 function parseFlags(argv: string[]): Flags {
   const flags: Flags = {
-    loreDataPath: defaultLoreDataPath(),
     check: false,
     skipGithub: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === "--lore-data") flags.loreDataPath = path.resolve(argv[(i += 1)]);
-    else if (arg === "--check") flags.check = true;
+    if (arg === "--check") flags.check = true;
     else if (arg === "--skip-github") flags.skipGithub = true;
     else throw new Error(`unknown flag: ${arg}`);
   }
@@ -77,17 +70,8 @@ async function main(): Promise<void> {
     return;
   }
 
-  if (!existsSync(flags.loreDataPath)) {
-    throw new Error(
-      `lore data not found at ${flags.loreDataPath}: sync runs locally next to the deadrotcom ` +
-        "checkout; CI uses --check instead",
-    );
-  }
-
   const now = new Date().toISOString();
   mkdirSync(CONTENT_DIR, { recursive: true });
-
-  const lore = transformLore(JSON.parse(readFileSync(flags.loreDataPath, "utf8")) as RawLoreData);
 
   // GitHub activity snapshot, through the local gh login.
   if (!flags.skipGithub) writeJson("activity-snapshot.json", snapshotActivity(now));
@@ -104,26 +88,13 @@ async function main(): Promise<void> {
     youtubeFeatured: existingMeta.youtubeFeatured?.length ? existingMeta.youtubeFeatured : DEFAULT_FEATURED,
   } satisfies SiteMeta);
 
-  writeJson("lore.json", lore);
-  writeJson("manifest.json", {
-    generatedAt: now,
-    counts: {
-      games: lore.games.length,
-      factions: lore.factions.length,
-      characters: lore.characters.length,
-      bestiary: lore.bestiary.length,
-    },
-  } satisfies ContentManifest);
-
   const errors = validateContent(CONTENT_DIR);
   if (errors.length > 0) {
     console.error("sync wrote content but validation failed:");
     for (const error of errors) console.error(`  - ${error}`);
     process.exit(1);
   }
-  console.log(
-    `synced: ${lore.games.length} games, ${lore.characters.length} characters, ${lore.bestiary.length} creatures`,
-  );
+  console.log("synced");
 }
 
 await main();

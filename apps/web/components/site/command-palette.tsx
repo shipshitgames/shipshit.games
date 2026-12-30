@@ -12,24 +12,16 @@ import {
   PanelTop,
 } from "lucide-react";
 
-import { GAMES } from "@shipshitgames/shared";
 import { trackEvent } from "@/lib/analytics";
+import { SHOWCASE_GAMES } from "@/lib/games/showcase";
 
 /** Dispatch this on `window` to open the palette from anywhere (e.g. the ⌘K header hint). */
 export const PALETTE_OPEN_EVENT = "shipshit:open-palette";
 
-const FACTIONS = [
-  { label: "The Pyre", href: "/factions/the-pyre" },
-  { label: "The Wardens", href: "/factions/the-wardens" },
-  { label: "The Listeners", href: "/factions/the-listeners" },
-  { label: "The Scourge", href: "/factions/scourge" },
-] as const;
-
 const PAGES = [
   { label: "Studio tools and MCP", href: "/mcp" },
   { label: "Home", href: "/" },
-  { label: "All ten games", href: "/games" },
-  { label: "Factions", href: "/factions" },
+  { label: "All games", href: "/games" },
   { label: "Build Log", href: "/log" },
   { label: "Game design vocabulary", href: "/game-design" },
   { label: "Videos", href: "/youtube" },
@@ -105,7 +97,7 @@ export function CommandPalette() {
       className="w-full"
     >
       <Command.Input
-        placeholder="Search games, factions, pages…"
+        placeholder="Search games and pages…"
         className="w-full border-b border-gunmetal bg-transparent px-4 py-3.5 font-mono text-sm text-bone outline-none placeholder:text-ash/60"
       />
       <Command.List className="max-h-[55vh] overflow-y-auto p-2 pb-3">
@@ -114,11 +106,11 @@ export function CommandPalette() {
         </Command.Empty>
 
         <Command.Group heading="Games" className={GROUP_CLASS}>
-          {GAMES.map((game) => (
+          {SHOWCASE_GAMES.map((game) => (
             <Command.Item
               key={game.slug}
               value={`game ${game.title}`}
-              onSelect={() => go(`/games/${game.slug}`)}
+              onSelect={() => go(game.href)}
               className={ITEM_CLASS}
             >
               <Gamepad2 className="size-4 shrink-0" aria-hidden="true" />
@@ -126,20 +118,6 @@ export function CommandPalette() {
               <span className="ml-auto truncate font-mono text-[0.65rem] uppercase tracking-widest text-ash/60">
                 {game.genre}
               </span>
-            </Command.Item>
-          ))}
-        </Command.Group>
-
-        <Command.Group heading="Factions" className={GROUP_CLASS}>
-          {FACTIONS.map((faction) => (
-            <Command.Item
-              key={faction.href}
-              value={`faction ${faction.label}`}
-              onSelect={() => go(faction.href)}
-              className={ITEM_CLASS}
-            >
-              <Flame className="size-4 shrink-0" aria-hidden="true" />
-              <span className="text-bone">{faction.label}</span>
             </Command.Item>
           ))}
         </Command.Group>

@@ -5,17 +5,10 @@ import { expect, test, type Page } from "@playwright/test";
  * tests hold the behaviour people rely on: the picker, links to a theme, the
  * slow rotation and what loads when.
  */
-const GAMES = [
-  { slug: "scourge-survivors", title: "Scourge Survivors", background: "rgb(13, 13, 15)" },
-  { slug: "brawl", title: "Brawl", background: "rgb(26, 15, 7)" },
-  { slug: "pactfall", title: "Pactfall", background: "rgb(20, 18, 22)" },
+const ENTRIES = [
+  { slug: "deadrot", title: "Deadrot", background: "rgb(13, 13, 15)" },
   { slug: "neat-nook", title: "Neat Nook", background: "rgb(255, 244, 218)" },
   { slug: "bus-jitters", title: "Bus Jitters", background: "rgb(223, 245, 255)" },
-  { slug: "deadlane", title: "Deadlane", background: "rgb(8, 27, 29)" },
-  { slug: "redline", title: "Redline", background: "rgb(36, 6, 26)" },
-  { slug: "rothulk", title: "Rothulk", background: "rgb(20, 28, 8)" },
-  { slug: "starblight", title: "Starblight", background: "rgb(21, 10, 36)" },
-  { slug: "warline", title: "Warline", background: "rgb(10, 20, 40)" },
 ];
 
 const main = (page: Page) => page.locator("main");
@@ -27,18 +20,18 @@ async function ready(page: Page, path = "/") {
   await expect(page.locator("body")).toHaveAttribute("data-palette-ready", "true");
 }
 
-test("home names the studio and opens on the first game", async ({ page }) => {
+test("home names the studio and opens on Deadrot", async ({ page }) => {
   await ready(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ship Shit Games");
-  await expect(main(page)).toHaveAttribute("data-theme", "scourge-survivors");
+  await expect(main(page)).toHaveAttribute("data-theme", "deadrot");
   await expect(heroTitle(page)).toHaveCount(1);
-  await expect(heroTitle(page).getByRole("img", { name: "Scourge Survivors" })).toBeVisible();
+  await expect(heroTitle(page).getByRole("img", { name: "Deadrot" })).toBeVisible();
 });
 
 test("the picker themes the whole page and puts the game in the URL", async ({ page }) => {
   await ready(page);
-  // The first game is already on, so it comes last.
-  for (const { slug, title, background } of [...GAMES.slice(1), GAMES[0]]) {
+  // The first entry is already on, so it comes last.
+  for (const { slug, title, background } of [...ENTRIES.slice(1), ENTRIES[0]]) {
     await page.locator(`[data-pick="${slug}"]`).click();
     await expect(page.getByRole("radio", { name: title })).toBeChecked();
     await expect(main(page)).toHaveAttribute("data-theme", slug);
@@ -50,10 +43,10 @@ test("the picker themes the whole page and puts the game in the URL", async ({ p
 
 test("the picker works from the keyboard", async ({ page }) => {
   await ready(page);
-  await page.getByRole("radio", { name: "Scourge Survivors" }).focus();
+  await page.getByRole("radio", { name: "Deadrot" }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("radio", { name: "Brawl" })).toBeFocused();
-  await expect(main(page)).toHaveAttribute("data-theme", "brawl");
+  await expect(page.getByRole("radio", { name: "Neat Nook" })).toBeFocused();
+  await expect(main(page)).toHaveAttribute("data-theme", "neat-nook");
 });
 
 test.describe("without JavaScript bundles", () => {
@@ -69,9 +62,9 @@ test.describe("without JavaScript bundles", () => {
 test("a linked theme survives hydration without errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await ready(page, "/#brawl");
-  await expect(main(page)).toHaveAttribute("data-theme", "brawl");
-  await expect(page.getByRole("radio", { name: "Brawl" })).toBeChecked();
+  await ready(page, "/#neat-nook");
+  await expect(main(page)).toHaveAttribute("data-theme", "neat-nook");
+  await expect(page.getByRole("radio", { name: "Neat Nook" })).toBeChecked();
   expect(errors).toEqual([]);
 });
 
@@ -80,7 +73,7 @@ test.describe("rotation", () => {
     await page.clock.install();
     await ready(page);
     await page.clock.runFor(8100);
-    await expect(main(page)).toHaveAttribute("data-theme", "brawl");
+    await expect(main(page)).toHaveAttribute("data-theme", "neat-nook");
     expect(new URL(page.url()).hash).toBe("");
   });
 
@@ -89,7 +82,7 @@ test.describe("rotation", () => {
     await ready(page);
     await page.keyboard.press("Shift");
     await page.clock.runFor(30_000);
-    await expect(main(page)).toHaveAttribute("data-theme", "scourge-survivors");
+    await expect(main(page)).toHaveAttribute("data-theme", "deadrot");
   });
 
   test("waits while the reader is further down the page", async ({ page }) => {
@@ -97,7 +90,7 @@ test.describe("rotation", () => {
     await ready(page);
     await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
     await page.clock.runFor(30_000);
-    await expect(main(page)).toHaveAttribute("data-theme", "scourge-survivors");
+    await expect(main(page)).toHaveAttribute("data-theme", "deadrot");
   });
 
   test("never runs for people who prefer reduced motion", async ({ page }) => {
@@ -105,7 +98,7 @@ test.describe("rotation", () => {
     await page.clock.install();
     await ready(page);
     await page.clock.runFor(30_000);
-    await expect(main(page)).toHaveAttribute("data-theme", "scourge-survivors");
+    await expect(main(page)).toHaveAttribute("data-theme", "deadrot");
   });
 });
 
@@ -119,35 +112,51 @@ test("a phone loads one full-size cover, two fonts and no video up front", async
   expect(requests.filter((path) => /\/hero(-\d+)?\.webp$/.test(path))).toEqual([]);
   // Everything else is a thumbnail: picker tiles and the first covers of the wall.
   expect(requests.filter((path) => /\/cover-(640|1032)\.webp$/.test(path))).toEqual([
-    "/art/games/scourge-survivors/cover-640.webp",
+    "/art/games/deadrot/cover-640.webp",
   ]);
   expect(requests.filter((path) => path.endsWith(".woff2"))).toHaveLength(2);
 });
 
 test("footage loads when the reader gets there, muted", async ({ page }) => {
-  await ready(page, "/#brawl");
-  const clip = page.locator('#play [data-for="brawl"] video');
+  await ready(page, "/#neat-nook");
+  const clip = page.locator('#play [data-for="neat-nook"] video');
   await clip.scrollIntoViewIfNeeded();
-  await expect(clip).toHaveAttribute("src", "/art/games/brawl/footage.mp4");
-  await expect(clip).toHaveAttribute("poster", "/art/games/brawl/footage-poster.webp");
+  await expect(clip).toHaveAttribute("src", "/art/games/neat-nook/footage.mp4");
+  await expect(clip).toHaveAttribute("poster", "/art/games/neat-nook/footage-poster.webp");
   await expect(clip).toHaveJSProperty("muted", true);
 });
 
 test("a cover switches the page and returns to the top", async ({ page }) => {
   await ready(page);
   const cards = page.locator("#games").getByTestId("game-card");
-  await expect(cards).toHaveCount(10);
-  await expect(cards.filter({ hasText: "In development for iPhone" })).toHaveCount(5);
-  await expect(cards.filter({ hasText: "iPhone prototype" })).toHaveCount(5);
+  await expect(cards).toHaveCount(3);
+  await expect(cards.filter({ hasText: "In the making for iPhone" })).toHaveCount(1);
+  await expect(cards.filter({ hasText: "In development for iPhone" })).toHaveCount(2);
 
-  await page.locator('#games [data-game-slug="warline"] a').click();
-  await expect(main(page)).toHaveAttribute("data-theme", "warline");
+  await page.locator('#games [data-game-slug="bus-jitters"] a').click();
+  await expect(main(page)).toHaveAttribute("data-theme", "bus-jitters");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-  await expect(page.getByRole("radio", { name: "Warline" })).toBeFocused();
+  await expect(page.getByRole("radio", { name: "Bus Jitters" })).toBeFocused();
   await expect(page.locator("[data-hero]").getByRole("link", { name: /game page/i })).toHaveAttribute(
     "href",
-    "/games/warline",
+    "/games/bus-jitters",
   );
+});
+
+test("the Deadrot button leads to deadrot.com", async ({ page }) => {
+  await ready(page);
+  await expect(
+    page.locator("[data-hero]").getByRole("link", { name: "Go to deadrot.com" }),
+  ).toHaveAttribute("href", "https://deadrot.com");
+});
+
+test("old links to a Deadrot game open the Deadrot entry", async ({ page }) => {
+  for (const hash of ["scourge-survivors", "brawl", "warline"]) {
+    await page.goto("about:blank");
+    await ready(page, `/#${hash}`);
+    await expect(main(page)).toHaveAttribute("data-theme", "deadrot");
+    await expect(page.getByRole("radio", { name: "Deadrot" })).toBeChecked();
+  }
 });
 
 test("nothing on the page scrolls sideways on a phone", async ({ page }) => {
@@ -174,7 +183,7 @@ test("old homepage links still lead somewhere", async ({ page }) => {
   await page.waitForURL("**/mcp");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Game Studio MCP");
   await page.goto("/");
-  for (const id of ["releases", "deadrot", "games", "newsletter"]) {
+  for (const id of ["releases", "games", "newsletter"]) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
 });

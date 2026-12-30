@@ -1,5 +1,6 @@
 /** JSON-LD structured-data helpers. Render via a script tag in server components. */
-import type { Game } from "@shipshitgames/shared";
+import { gameArt, sizedArt } from "@/lib/games/art";
+import type { ShowcaseGame } from "@/lib/games/showcase";
 
 // `||` not `??`: tolerate the env var existing as an empty string.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://shipshit.games";
@@ -19,13 +20,13 @@ export function organizationJsonLd() {
   };
 }
 
-export function videoGameJsonLd(game: Game) {
+export function videoGameJsonLd(game: ShowcaseGame) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     name: game.title,
     url: `${SITE_URL}/games/${game.slug}`,
-    image: `${SITE_URL}${game.coverPath}`,
+    image: `${SITE_URL}${sizedArt(gameArt(game.slug, "cover"), 1032)}`,
     description: game.summary,
     genre: game.genre,
     gamePlatform: "iOS",

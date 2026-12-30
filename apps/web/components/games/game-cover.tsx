@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { GameTitle } from "@/components/games/game-title";
 import { gameArt } from "@/lib/games/art";
-import type { ShowcaseGame } from "@/lib/games/showcase";
+import type { ShowcaseEntry } from "@/lib/games/showcase";
 import { cn } from "@/lib/utils";
 
 /** Portrait cover with the drawn title on it. */
@@ -11,7 +11,7 @@ export function GameCover({
   sizes,
   className,
 }: {
-  game: ShowcaseGame;
+  game: ShowcaseEntry;
   sizes: string;
   className?: string;
 }) {

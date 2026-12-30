@@ -13,17 +13,19 @@ import {
   type ReactNode,
 } from "react";
 
-import type { GameSlug } from "@/lib/content/types";
-import { DEFAULT_GAME, SHOWCASE_GAMES, SHOWCASE_SLUGS, isGameSlug } from "@/lib/games/showcase";
+import {
+  DEFAULT_ENTRY,
+  SHOWCASE_SLUGS,
+  isEntrySlug,
+  type EntrySlug,
+} from "@/lib/games/showcase";
 
 const ROTATE_MS = 8000;
-/** The page turns by itself only through the games that have footage. */
-const ROTATION = SHOWCASE_GAMES.flatMap((game) => (game.footage ? [game.slug] : []));
 
 /**
  * Runs while the HTML is parsed, before the first paint, so a link such as
- * `/#brawl` never flashes the default theme. `/#mcp` was a homepage section
- * before it became a page.
+ * `/#neat-nook` never flashes the default theme. `/#mcp` was a homepage section
+ * before it became a page. Any other hash keeps the default, Deadrot.
  */
 const FIRST_PAINT = `(function(main,games,hash){
 if(hash==="mcp")location.replace("/mcp");
@@ -31,15 +33,15 @@ else if(games.includes(hash))main.dataset.theme=hash;
 })(document.currentScript.parentElement,${JSON.stringify(SHOWCASE_SLUGS)},location.hash.slice(1))`;
 
 interface Showcase {
-  active: GameSlug;
+  active: EntrySlug;
   /** Switches the page to a game, puts it in the URL and ends the rotation. */
-  select: (slug: GameSlug) => void;
+  select: (slug: EntrySlug) => void;
   /** Starts loading a game's art before it is shown. */
-  warm: (slug: GameSlug) => void;
+  warm: (slug: EntrySlug) => void;
 }
 
 interface ShowcaseState {
-  active: GameSlug;
+  active: EntrySlug;
   /** Any interaction ends the rotation for good. */
   touched: boolean;
   /** Set once the game has changed on screen: crossfades start from here. */
@@ -59,10 +61,10 @@ export function ShowcaseProvider({ children }: { children: ReactNode }) {
   const main = useRef<HTMLElement>(null);
   const [{ active, touched, live }, update] = useReducer(
     (state: ShowcaseState, change: Partial<ShowcaseState>) => ({ ...state, ...change }),
-    { active: DEFAULT_GAME, touched: false, live: false },
+    { active: DEFAULT_ENTRY, touched: false, live: false },
   );
 
-  const warm = useCallback((slug: GameSlug) => {
+  const warm = useCallback((slug: EntrySlug) => {
     for (const image of main.current?.querySelectorAll<HTMLImageElement>(
       `[data-hero] [data-for="${slug}"] img`,
     ) ?? []) {
@@ -70,7 +72,7 @@ export function ShowcaseProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const select = useCallback((slug: GameSlug) => {
+  const select = useCallback((slug: EntrySlug) => {
     update({ active: slug, touched: true, live: true });
     window.history.replaceState(window.history.state, "", `#${slug}`);
   }, []);
@@ -78,7 +80,7 @@ export function ShowcaseProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const followHash = () => {
       const slug = window.location.hash.slice(1);
-      if (!isGameSlug(slug)) return;
+      if (!isEntrySlug(slug)) return;
       update({ active: slug, touched: true });
     };
     followHash();
@@ -93,7 +95,7 @@ export function ShowcaseProvider({ children }: { children: ReactNode }) {
     const events = ["pointerdown", "keydown", "wheel", "touchstart", "focusin"] as const;
     for (const event of events) window.addEventListener(event, stop, { passive: true });
 
-    const next = ROTATION[(ROTATION.indexOf(active) + 1) % ROTATION.length];
+    const next = SHOWCASE_SLUGS[(SHOWCASE_SLUGS.indexOf(active) + 1) % SHOWCASE_SLUGS.length];
     const isWatched = () =>
       window.scrollY < 80 &&
       !document.hidden &&
@@ -129,13 +131,13 @@ export function ShowcaseProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Cover link on the homepage: `/#brawl`, then back up to the hero. */
+/** Cover link on the homepage: `/#neat-nook`, then back up to the hero. */
 export function ShowcaseLink({
   slug,
   className,
   children,
 }: {
-  slug: GameSlug;
+  slug: EntrySlug;
   className?: string;
   children: ReactNode;
 }) {

@@ -1,26 +1,22 @@
 /**
  * Turns the typed themes into CSS. A page picks its theme with
- * `<main data-theme="brawl">`, and `:root:has()` carries it to the header, the
+ * `<main data-theme="neat-nook">`, and `:root:has()` carries it to the header, the
  * footer and the body, so the right colours are there on the first paint.
  *
  * Two more hooks follow the same attribute:
- * - `data-for="brawl"` shows an element only in that theme.
- * - `data-pick="brawl"` sets `--picked: 1` on the matching picker tile.
+ * - `data-for="neat-nook"` shows an element only in that theme.
+ * - `data-pick="neat-nook"` sets `--picked: 1` on the matching picker tile.
  */
 import {
-  GAME_SHOWCASE,
+  SHOWCASE,
   STUDIO_THEME,
   type ButtonShape,
   type GameTheme,
 } from "@/lib/games/showcase";
 
 const BUTTON_CUTS: Record<ButtonShape, string> = {
-  square: "none",
   pill: "none",
   slant: "polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)",
-  notch:
-    "polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))",
-  point: "polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)",
 };
 
 function relativeLuminance(hex: string): number {
@@ -76,7 +72,7 @@ export function themeCss(): string {
   return [
     rule(":root", themeTokens(STUDIO_THEME)),
     "[data-for]{display:none}",
-    ...Object.entries(GAME_SHOWCASE).flatMap(([slug, { theme }]) => [
+    ...Object.entries(SHOWCASE).flatMap(([slug, { theme }]) => [
       rule(`:root:has(main[data-theme=${slug}])`, themeTokens(theme)),
       `main[data-theme=${slug}] [data-for=${slug}]{display:block;opacity:1}`,
       `main[data-theme=${slug}] [data-pick=${slug}]{--picked:1}`,
