@@ -7,7 +7,6 @@ import type {
   AssetIndexEntry,
   ContentManifest,
   LoreSnapshot,
-  RoadmapSnapshot,
   SiteMeta,
 } from "../../lib/content/types";
 
@@ -16,7 +15,6 @@ export const SPRITE_BUDGET_BYTES = 15 * 1024 * 1024;
 const REQUIRED_FILES = [
   "lore.json",
   "asset-index.json",
-  "roadmap-snapshot.json",
   "activity-snapshot.json",
   "site-meta.json",
   "manifest.json",
@@ -51,11 +49,10 @@ export function validateContent(contentDir: string, webRoot: string): string[] {
 
   const lore = read<LoreSnapshot>("lore.json");
   const assetIndex = read<AssetIndexEntry[]>("asset-index.json");
-  const roadmap = read<RoadmapSnapshot>("roadmap-snapshot.json");
   const activity = read<ActivitySnapshot>("activity-snapshot.json");
   const siteMeta = read<SiteMeta>("site-meta.json");
   const manifest = read<ContentManifest>("manifest.json");
-  if (!lore || !assetIndex || !roadmap || !activity || !siteMeta || !manifest) return errors;
+  if (!lore || !assetIndex || !activity || !siteMeta || !manifest) return errors;
 
   if (lore.games.length < 6) errors.push(`lore.json has only ${lore.games.length} games`);
   if (lore.factions.length !== 3) errors.push(`expected 3 factions, found ${lore.factions.length}`);
@@ -96,7 +93,6 @@ export function validateContent(contentDir: string, webRoot: string): string[] {
 
   if (assetIndex.length === 0) errors.push("asset-index.json is empty");
   if (activity.events.length === 0) errors.push("activity-snapshot.json has no events");
-  if (roadmap.boards.length === 0) errors.push("roadmap-snapshot.json has no boards");
   if (siteMeta.youtubeFeatured.length === 0) errors.push("site-meta.json has no featured videos");
 
   const spriteBytes = measureSpriteBytes(webRoot, assetIndex);

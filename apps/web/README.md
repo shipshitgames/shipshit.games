@@ -44,8 +44,10 @@ folder per game and run:
 bun scripts/game-media.ts <masters-dir>
 ```
 
-To replace a gameplay clip, put the new `footage.mp4` in the game's folder and
-run the script again. It also cuts a new poster from the clip. After a change to
+Every file is optional, so a folder with one new file replaces just that file.
+For example `scourge-survivors/footage.mp4` for the main clip, or
+`scourge-survivors/fighters/bulwark.webp` and `bulwark.mp4` for one fighter. The
+script also cuts a new poster from each clip. After a change to
 the titles, art or theme colours, refresh the share images and icons:
 
 ```bash

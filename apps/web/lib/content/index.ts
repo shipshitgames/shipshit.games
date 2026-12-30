@@ -7,7 +7,6 @@ import activitySnapshot from "@/content/activity-snapshot.json";
 import assetIndexJson from "@/content/asset-index.json";
 import loreJson from "@/content/lore.json";
 import manifestJson from "@/content/manifest.json";
-import roadmapSnapshot from "@/content/roadmap-snapshot.json";
 import siteMetaJson from "@/content/site-meta.json";
 import { readAssetBaseUrl, resolveAssetUrl } from "@shipshitgames/shared";
 
@@ -18,9 +17,7 @@ import type {
   CharacterEntry,
   ContentManifest,
   FactionEntry,
-  GameLore,
   LoreSnapshot,
-  RoadmapSnapshot,
   SiteMeta,
 } from "./types";
 
@@ -34,10 +31,6 @@ const assetIndex = (assetIndexJson as AssetIndexEntry[]).map((entry) => ({
 export const CONTENT_MANIFEST = manifestJson as ContentManifest;
 export const SITE_META = siteMetaJson as SiteMeta;
 export const UNIVERSE = lore.universe;
-
-export function getGameLore(slug: string): GameLore | null {
-  return lore.games.find((g) => g.slug === slug) ?? null;
-}
 
 export function getFactions(): FactionEntry[] {
   return lore.factions;
@@ -65,11 +58,6 @@ export function getCreatures(slugs: string[]): BestiaryEntry[] {
 
 export function getAssetIndex(): AssetIndexEntry[] {
   return assetIndex;
-}
-
-/** Committed board snapshot; lib/github.ts may serve a fresher copy via ISR. */
-export function getRoadmapSnapshot(): RoadmapSnapshot {
-  return roadmapSnapshot as RoadmapSnapshot;
 }
 
 /** Committed activity snapshot; lib/github.ts may serve a fresher copy via ISR. */

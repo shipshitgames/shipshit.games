@@ -21,7 +21,7 @@ import type {
 } from "../lib/content/types";
 import { buildAssetIndex } from "./sync/assets";
 import { SPRITE_BUDGET_BYTES, measureSpriteBytes, validateContent } from "./sync/check";
-import { snapshotActivity, snapshotRoadmap } from "./sync/github";
+import { snapshotActivity } from "./sync/github";
 import { transformLore, type RawLoreData } from "./sync/lore";
 import { CONTENT_DIR, WEB_ROOT, defaultAssetsDir, defaultLoreDataPath } from "./sync/paths";
 import { readWebpDimensions } from "./sync/webp";
@@ -195,10 +195,9 @@ async function main(): Promise<void> {
     });
   const assetIndex = [...entries, ...covers].sort((a, b) => a.id.localeCompare(b.id));
 
-  // 5. GitHub snapshots (roadmap boards + activity) — local gh auth.
+  // 5. GitHub activity snapshot — local gh auth.
   const spriteCount = assetIndex.filter((e) => e.kind !== "cover").length;
   if (!flags.skipGithub) {
-    writeJson("roadmap-snapshot.json", snapshotRoadmap(now));
     writeJson(
       "activity-snapshot.json",
       snapshotActivity(now, { gameCount: 7, spriteCount }),

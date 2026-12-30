@@ -45,6 +45,13 @@ export interface GameTheme {
   tileSkew: number;
 }
 
+export interface GameFighter {
+  /** File name in the game's `fighters` folder. */
+  slug: string;
+  name: string;
+  line: string;
+}
+
 export interface GameShowcase {
   theme: GameTheme;
   /** Pixel size of the drawn title, for its aspect ratio. */
@@ -53,6 +60,8 @@ export interface GameShowcase {
   playBody: string;
   /** Size of `footage.mp4`. Absent for games without a clip. */
   footage?: { width: number; height: number };
+  /** Playable fighters, each with a portrait and a clip. */
+  fighters?: GameFighter[];
 }
 
 /** Pages that belong to the studio rather than to one game. */
@@ -77,6 +86,12 @@ export const GAME_SHOWCASE: Record<GameSlug, GameShowcase> = {
     playHeading: "471 kills in. The Crown is awake.",
     playBody: "Bulwark at wave seven, with the horde behind him and the boss in front.",
     footage: { width: 1280, height: 590 },
+    fighters: [
+      { slug: "ranger", name: "Ranger", line: "Aim for the head, from any distance." },
+      { slug: "bulwark", name: "Bulwark", line: "Get close and blast them back." },
+      { slug: "vector", name: "Vector", line: "Keep moving to fire faster." },
+      { slug: "patch", name: "Patch", line: "Set them alight, then back off." },
+    ],
   },
   brawl: {
     theme: {
@@ -171,7 +186,7 @@ export const GAME_SHOWCASE: Record<GameSlug, GameShowcase> = {
     },
     titleSize: [1766, 862],
     playHeading: "Hold the lane.",
-    playBody: "Build on eight sites, upgrade between waves and let nothing through.",
+    playBody: "Build on eight sites, upgrade your towers and keep the swarm off the gate.",
   },
   redline: {
     theme: {
