@@ -10,13 +10,14 @@
  *   <masters-dir>/<game-slug>/hero.webp     wide art, 16:9
  *   <masters-dir>/<game-slug>/cover.webp    portrait cover, 3:4
  *   <masters-dir>/<game-slug>/footage.mp4   gameplay clip
+ *   <masters-dir>/<game-slug>/poster.txt    second of the clip to use as its poster
  *
  * To replace one file, run this again with a folder that holds only that file.
  * The poster is cut from the clip, so the two never disagree.
  *
  * Needs `cwebp` and `ffmpeg` on the PATH.
  */
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 import { ART_WIDTHS, GAME_ART_ROOT, type ArtKind } from "../lib/games/art";
@@ -50,8 +51,10 @@ async function buildImages(source: string, output: string, kind: ArtKind): Promi
   );
 }
 
-/** The poster is the frame a little past the middle, when the action is on. */
+/** The second named in poster.txt, or a little past the middle, when the action is on. */
 async function posterTime(source: string): Promise<string> {
+  const chosen = path.join(path.dirname(source), "poster.txt");
+  if (existsSync(chosen)) return readFileSync(chosen, "utf8").trim();
   const probe = Bun.spawn([
     "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", source,
   ]);
