@@ -7,7 +7,6 @@ const PUBLIC_ROUTES = [
   "/games/scourge-survivors",
   "/games/neat-nook",
   "/mcp",
-  "/assets",
   "/youtube",
   "/legal",
   "/log",

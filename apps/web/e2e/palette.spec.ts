@@ -95,7 +95,6 @@ test("header and footer lead to every part of the site", async ({ page }) => {
   await expectLinks("body > footer", [
     ["Factions", "/factions"],
     ["Build log", "/log"],
-    ["Asset library", "/assets"],
     ["Game design", "/game-design"],
     ["Studio tools", "/mcp"],
     ["Legal", "/legal"],

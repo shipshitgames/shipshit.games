@@ -619,8 +619,6 @@
     }
   ],
   "stats": {
-    "gameCount": 7,
-    "spriteCount": 96,
     "mergedPrsTotal": 134,
     "commitsLast30d": 200
   }

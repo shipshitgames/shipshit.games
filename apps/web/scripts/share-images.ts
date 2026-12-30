@@ -70,7 +70,6 @@ const PICTURES: Picture[] = [
   ...[
     ["shipshit-games", "Ten iPhone games in the works."],
     ["ship-shit-show", "Ship Shit Show: watch the games being built."],
-    ["assets", "Asset library"],
   ].map(([name, line]) => ({
     file: `public/images/og/${name}.jpg`,
     width: 1200,

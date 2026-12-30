@@ -55,3 +55,22 @@ test("the scourge enemy page shows the bestiary", async ({ page }) => {
 
   expect(errors, `console errors: ${errors.join(" | ")}`).toEqual([]);
 });
+
+test("only heroes the story puts in a faction appear on its pages", async ({ page }) => {
+  await page.goto("/factions", { waitUntil: "domcontentloaded" });
+  const faces = (href: string) =>
+    page
+      .locator(`main a[href="${href}"] img`)
+      .evaluateAll((images) => images.map((image) => image.getAttribute("alt")));
+  expect(await faces("/factions/the-pyre")).toEqual(["Ranger", "Bulwark", "Vector", "Patch"]);
+  expect(await faces("/factions/the-wardens")).toEqual([
+    "Warden sentinel from Deadlane",
+    "Ditch from Brawl",
+  ]);
+  expect(await faces("/factions/the-listeners")).toEqual([]);
+  expect(await faces("/factions/scourge")).toEqual(["Swarm Ripper"]);
+
+  await page.goto("/factions/the-pyre", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("img", { name: "Bulwark", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pyre Cauterizer" })).toBeVisible();
+});

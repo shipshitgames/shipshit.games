@@ -93,6 +93,6 @@ describe("sizedArt", () => {
   test("leaves other images alone", () => {
     const { poster } = fighterMedia("scourge-survivors", "bulwark");
     expect(sizedArt(poster, 320)).toBe(poster);
-    expect(sizedArt("/sprites/deadrot/a.webp", 640)).toBe("/sprites/deadrot/a.webp");
+    expect(sizedArt("/images/a.webp", 640)).toBe("/images/a.webp");
   });
 });

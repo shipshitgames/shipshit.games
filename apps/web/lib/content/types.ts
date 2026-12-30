@@ -1,8 +1,8 @@
 /**
  * Typed schema for the committed content snapshot in `apps/web/content/`.
  *
- * Source of truth lives in the sibling deadrotcom repo (lore data + asset
- * catalog) and on GitHub (boards, activity). `scripts/sync-content.ts`
+ * Source of truth lives in the sibling deadrotcom repo (lore data) and on
+ * GitHub (activity). `scripts/sync-content.ts`
  * regenerates these files; the website only ever reads the committed copies,
  * so Vercel builds never need the sibling repo or network access.
  */
@@ -62,8 +62,6 @@ export interface CharacterEntry {
   gameplayRead: string[];
   visualMotifs: string[];
   appearsIn: LoreGameSlug[];
-  /** Site-relative sprite path (e.g. /sprites/deadrot/player-ranger-front.webp), if synced. */
-  spritePath: string | null;
 }
 
 export interface BestiaryEntry {
@@ -76,7 +74,6 @@ export interface BestiaryEntry {
   gameplayRead: string[];
   visualMotifs: string[];
   appearsIn: LoreGameSlug[];
-  spritePath: string | null;
 }
 
 export interface FactionEntry {
@@ -108,38 +105,6 @@ export interface LoreSnapshot {
   universe: UniverseLore;
 }
 
-/** AI-generation provenance, copied verbatim from the asset package license blocks. */
-export interface AssetProvenance {
-  tool: string;
-  date: string;
-  kind: string;
-  scope: string;
-}
-
-export type AssetKind = "entity-variant" | "runtime-sprite" | "portrait" | "cover";
-
-export interface AssetIndexEntry {
-  /** Stable id, e.g. "entity:scourge-swarm:deadlane" or "runtime:scourge-survivors:enemy-melee". */
-  id: string;
-  kind: AssetKind;
-  name: string;
-  faction: string | null;
-  game: LoreGameSlug | null;
-  /** Site-relative public path. */
-  publicPath: string;
-  /** Path relative to the shared Deadrot asset package, when this entry comes from that package. */
-  sourcePath?: string | null;
-  /** CDN-backed URL resolved from sourcePath and asset-origin config, when configured. */
-  assetUrl?: string | null;
-  /** [width, height] parsed from the webp header; null when unknown. */
-  dimensions: [number, number] | null;
-  provenance: AssetProvenance | null;
-  /** Canon/prompt context from the asset catalog, when available. */
-  canon?: string;
-  promptBase?: string;
-  hostFamily?: string;
-}
-
 export type ActivityEvent =
   | {
       type: "pr_merged";
@@ -159,8 +124,6 @@ export type ActivityEvent =
     };
 
 export interface ActivityStats {
-  gameCount: number;
-  spriteCount: number;
   mergedPrsTotal: number;
   commitsLast30d: number;
 }
@@ -197,9 +160,5 @@ export interface ContentManifest {
     factions: number;
     characters: number;
     bestiary: number;
-    assets: number;
-    sprites: number;
   };
-  spriteBytes: number;
-  spriteBudgetBytes: number;
 }

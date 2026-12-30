@@ -1,20 +1,15 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { isHttpAssetUrl, readAssetBaseUrl, resolveAssetUrl } from "@shipshitgames/shared";
 
 import type {
   ActivitySnapshot,
-  AssetIndexEntry,
   ContentManifest,
   LoreSnapshot,
   SiteMeta,
 } from "../../lib/content/types";
 
-export const SPRITE_BUDGET_BYTES = 15 * 1024 * 1024;
-
 const REQUIRED_FILES = [
   "lore.json",
-  "asset-index.json",
   "activity-snapshot.json",
   "site-meta.json",
   "manifest.json",
@@ -24,7 +19,7 @@ const REQUIRED_FILES = [
  * Validate the committed content snapshot without needing the sibling repo or
  * network — this is the mode CI runs. Returns human-actionable errors.
  */
-export function validateContent(contentDir: string, webRoot: string): string[] {
+export function validateContent(contentDir: string): string[] {
   const errors: string[] = [];
   const read = <T>(file: string): T | null => {
     const full = path.join(contentDir, file);
@@ -48,11 +43,10 @@ export function validateContent(contentDir: string, webRoot: string): string[] {
   if (errors.length > 0) return errors;
 
   const lore = read<LoreSnapshot>("lore.json");
-  const assetIndex = read<AssetIndexEntry[]>("asset-index.json");
   const activity = read<ActivitySnapshot>("activity-snapshot.json");
   const siteMeta = read<SiteMeta>("site-meta.json");
   const manifest = read<ContentManifest>("manifest.json");
-  if (!lore || !assetIndex || !activity || !siteMeta || !manifest) return errors;
+  if (!lore || !activity || !siteMeta || !manifest) return errors;
 
   if (lore.games.length < 6) errors.push(`lore.json has only ${lore.games.length} games`);
   if (lore.factions.length !== 3) errors.push(`expected 3 factions, found ${lore.factions.length}`);
@@ -70,48 +64,8 @@ export function validateContent(contentDir: string, webRoot: string): string[] {
     }
   }
 
-  // Every referenced sprite must exist in public/ (lore portraits + asset index).
-  const missingPaths: string[] = [];
-  const assetBaseUrl = readAssetBaseUrl(process.env);
-  const checkPublic = (publicPath: string | null, context: string, remoteUrl: string | null = null) => {
-    if (!publicPath) return;
-    if (isHttpAssetUrl(publicPath) || isHttpAssetUrl(remoteUrl)) return;
-    if (!existsSync(path.join(webRoot, "public", publicPath.replace(/^\//, "")))) {
-      missingPaths.push(`${publicPath} (${context})`);
-    }
-  };
-  for (const c of lore.characters) checkPublic(c.spritePath, `character ${c.slug}`);
-  for (const b of lore.bestiary) checkPublic(b.spritePath, `creature ${b.slug}`);
-  for (const entry of assetIndex) {
-    checkPublic(entry.publicPath, entry.id, entry.assetUrl ?? resolveAssetUrl(entry.sourcePath, assetBaseUrl));
-  }
-  if (missingPaths.length > 0) {
-    errors.push(
-      `${missingPaths.length} sprite path(s) missing from public/ — run \`bun run sync:content\`. First: ${missingPaths[0]}`,
-    );
-  }
-
-  if (assetIndex.length === 0) errors.push("asset-index.json is empty");
   if (activity.events.length === 0) errors.push("activity-snapshot.json has no events");
   if (siteMeta.youtubeFeatured.length === 0) errors.push("site-meta.json has no featured videos");
 
-  const spriteBytes = measureSpriteBytes(webRoot, assetIndex);
-  if (spriteBytes > SPRITE_BUDGET_BYTES) {
-    errors.push(`synced sprites are ${(spriteBytes / 1e6).toFixed(1)}MB — over the ${SPRITE_BUDGET_BYTES / 1e6}MB budget`);
-  }
-  if (manifest.counts.assets !== assetIndex.length) {
-    errors.push(`manifest.counts.assets (${manifest.counts.assets}) != asset-index length (${assetIndex.length})`);
-  }
-
   return errors;
-}
-
-export function measureSpriteBytes(webRoot: string, assetIndex: AssetIndexEntry[]): number {
-  let total = 0;
-  for (const entry of assetIndex) {
-    if (entry.kind === "cover") continue; // pre-existing site images, not synced copies
-    const full = path.join(webRoot, "public", entry.publicPath.replace(/^\//, ""));
-    if (existsSync(full)) total += statSync(full).size;
-  }
-  return total;
 }

@@ -4,31 +4,20 @@
  * client components, no network.
  */
 import activitySnapshot from "@/content/activity-snapshot.json";
-import assetIndexJson from "@/content/asset-index.json";
 import loreJson from "@/content/lore.json";
-import manifestJson from "@/content/manifest.json";
 import siteMetaJson from "@/content/site-meta.json";
-import { readAssetBaseUrl, resolveAssetUrl } from "@shipshitgames/shared";
 
 import type {
   ActivitySnapshot,
-  AssetIndexEntry,
   BestiaryEntry,
   CharacterEntry,
-  ContentManifest,
   FactionEntry,
   LoreSnapshot,
   SiteMeta,
 } from "./types";
 
 const lore = loreJson as LoreSnapshot;
-const assetBaseUrl = readAssetBaseUrl(process.env);
-const assetIndex = (assetIndexJson as AssetIndexEntry[]).map((entry) => ({
-  ...entry,
-  assetUrl: resolveAssetUrl(entry.sourcePath, assetBaseUrl) ?? entry.assetUrl ?? null,
-}));
 
-export const CONTENT_MANIFEST = manifestJson as ContentManifest;
 export const SITE_META = siteMetaJson as SiteMeta;
 export const UNIVERSE = lore.universe;
 
@@ -50,14 +39,6 @@ export function getCharacters(slugs: string[]): CharacterEntry[] {
 
 export function getCreature(slug: string): BestiaryEntry | null {
   return lore.bestiary.find((b) => b.slug === slug) ?? null;
-}
-
-export function getCreatures(slugs: string[]): BestiaryEntry[] {
-  return slugs.map((slug) => getCreature(slug)).filter((b): b is BestiaryEntry => b !== null);
-}
-
-export function getAssetIndex(): AssetIndexEntry[] {
-  return assetIndex;
 }
 
 /** Committed activity snapshot; lib/github.ts may serve a fresher copy via ISR. */
