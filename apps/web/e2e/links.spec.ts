@@ -42,6 +42,15 @@ test("the sitemap lists the pages of this site and nothing else", async ({ reque
   ]);
 });
 
+test("every page has one share image", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const { pathname } = new URL(url);
+    const html = await (await request.get(pathname)).text();
+    expect(html.match(/<meta property="og:image" /g), pathname).toHaveLength(1);
+  }
+});
+
 for (const [name, viewport] of [
   ["desktop", { width: 1440, height: 900 }],
   ["phone", { width: 390, height: 844 }],

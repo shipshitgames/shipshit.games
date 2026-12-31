@@ -5,10 +5,10 @@ import { Newsletter } from "@/components/site/newsletter";
 import { SectionHeading } from "@/components/site/section-heading";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { SHOWCASE_ENTRIES } from "@/lib/games/showcase";
+import { STUDIO_SHARE_IMAGE } from "@/lib/share-image";
 
 const DESCRIPTION =
   "The iPhone games in the works at Ship Shit Games: the world of Deadrot, Neat Nook and Bus Jitters.";
-const SHARE_IMAGE = "/images/og/shipshit-games.jpg";
 
 export const metadata: Metadata = {
   title: "Our games",
@@ -17,21 +17,13 @@ export const metadata: Metadata = {
     title: "Our games - Ship Shit Games",
     description: DESCRIPTION,
     url: "https://shipshit.games/games",
-    images: [
-      {
-        url: SHARE_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "Ship Shit Games with the covers of Deadrot, Neat Nook and Bus Jitters",
-        type: "image/jpeg",
-      },
-    ],
+    images: [STUDIO_SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Our games - Ship Shit Games",
     description: DESCRIPTION,
-    images: [SHARE_IMAGE],
+    images: [STUDIO_SHARE_IMAGE.url],
   },
 };
 
