@@ -8,14 +8,14 @@ import { gameArt } from "@/lib/games/art";
 import type { EntrySlug, ShowcaseEntry } from "@/lib/games/showcase";
 import { cn } from "@/lib/utils";
 
-export type StripEntry = Pick<ShowcaseEntry, "slug" | "title" | "href">;
+export type StripEntry = Pick<ShowcaseEntry, "slug" | "title" | "href" | "tileY">;
 
 const STRIP =
   "page-gutter absolute inset-x-0 bottom-[18px] z-10 flex gap-2 desk:bottom-7";
 const TILE =
   "pick-tile relative cursor-pointer overflow-hidden outline-offset-2 focus-visible:outline-3 focus-visible:outline-foreground has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-foreground hover:[&_img]:brightness-100";
 
-function TileArt({ slug }: { slug: EntrySlug }) {
+function TileArt({ slug, tileY = "12%" }: Pick<StripEntry, "slug" | "tileY">) {
   return (
     <Image
       src={gameArt(slug, "cover")}
@@ -23,7 +23,8 @@ function TileArt({ slug }: { slug: EntrySlug }) {
       width={1032}
       height={1376}
       sizes="(min-width: 821px) 340px, 170px"
-      className="pick-art absolute -inset-x-3.5 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+28px)] max-w-none object-cover object-[50%_12%]"
+      className="pick-art absolute -inset-x-3.5 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+28px)] max-w-none object-cover"
+      style={{ objectPosition: `50% ${tileY}` }}
     />
   );
 }
@@ -35,7 +36,7 @@ export function GamePicker({ entries }: { entries: StripEntry[] }) {
     <fieldset>
       <legend className="sr-only">Choose a game</legend>
       <div className={STRIP}>
-        {entries.map(({ slug, title }) => (
+        {entries.map(({ slug, title, tileY }) => (
           <label
             key={slug}
             data-pick={slug}
@@ -51,7 +52,7 @@ export function GamePicker({ entries }: { entries: StripEntry[] }) {
               className="sr-only"
             />
             <span className="sr-only">{title}</span>
-            <TileArt slug={slug} />
+            <TileArt slug={slug} tileY={tileY} />
           </label>
         ))}
       </div>
@@ -64,7 +65,7 @@ export function GameLinks({ entries, current }: { entries: StripEntry[]; current
   return (
     <nav aria-label="Games">
       <div className={STRIP}>
-        {entries.map(({ slug, title, href }) => (
+        {entries.map(({ slug, title, href, tileY }) => (
           <TrackedLink
             key={slug}
             href={href}
@@ -75,7 +76,7 @@ export function GameLinks({ entries, current }: { entries: StripEntry[]; current
             className={cn(TILE, "block")}
           >
             <span className="sr-only">{title}</span>
-            <TileArt slug={slug} />
+            <TileArt slug={slug} tileY={tileY} />
           </TrackedLink>
         ))}
       </div>

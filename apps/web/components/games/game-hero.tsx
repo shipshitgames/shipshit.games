@@ -31,8 +31,8 @@ function HeroArt({ game, eager }: { game: ShowcaseEntry; eager: boolean }) {
         <img
           {...portrait.props}
           alt=""
-          style={{ "--cover-y": game.coverY } as CSSProperties}
-          className="h-[508px] w-full object-cover object-[50%_var(--cover-y,0)] min-[450px]:object-[72%_0] desk:h-full desk:object-[72%_20%]"
+          style={{ "--cover-y": game.coverY, "--hero-y": game.heroY, "--hero-x": game.heroX } as CSSProperties}
+          className="h-[508px] w-full object-cover relative max-desk:mask-b-from-80% min-[450px]:max-desk:top-(--hero-y) object-[50%_var(--cover-y,0)] min-[450px]:object-[72%_0] desk:h-full desk:object-[72%_20%] desk:max-[1360px]:object-[var(--hero-x,72%)_20%]"
         />
       </picture>
     </div>
@@ -78,7 +78,7 @@ export function GameHero<Entry extends ShowcaseEntry>({
                 game={game}
                 eager={game.slug === eagerSlug}
                 sizes="(min-width: 821px) 560px, 300px"
-                className="mb-3.5 h-auto max-h-[150px] w-full object-contain object-[0_100%] desk:mb-5.5 desk:max-h-[330px]"
+                className="mb-3.5 h-auto max-h-[150px] w-full object-contain object-[0_100%] desk:mb-5.5 desk:max-h-[330px] desk:max-w-[46vw]"
               />
             </TitleTag>
             <p className="mb-1.5 max-w-[34ch] text-xl leading-[1.55]">{game.blurb}</p>

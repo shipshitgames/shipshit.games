@@ -89,6 +89,19 @@
       ]
     },
     {
+      "slug": "big-forehead",
+      "title": "Big Forehead",
+      "blurb": "The word is on your forehead. Everyone can see it but you.",
+      "status": "in-dev",
+      "genre": "Party game",
+      "summary": "Hold the phone to your forehead while your friends describe the word, act it out or hum it. Nod when you guess it, tilt up to pass and beat the clock.",
+      "highlights": [
+        "34 decks, from Animals and Food to Dance Moves and Funny Voices",
+        "Rounds of 60, 90 or 120 seconds",
+        "Plays offline"
+      ]
+    },
+    {
       "slug": "deadlane",
       "title": "Deadlane",
       "blurb": "Eight tower sites, five waves and one lane to hold.",

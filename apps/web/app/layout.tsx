@@ -13,7 +13,7 @@ import { STUDIO_SHARE_IMAGE } from "@/lib/share-image";
 import "./globals.css";
 
 const description =
-  "Ship Shit Games makes iPhone games in public: the world of Deadrot and the puzzles Neat Nook and Bus Jitters.";
+  "Ship Shit Games makes iPhone games in public: the world of Deadrot, the puzzles Neat Nook and Bus Jitters, and the party game Big Forehead.";
 
 export const metadata: Metadata = {
   // `||` not `??`: the env var exists as an empty string on Vercel and
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://shipshit.games"
   ),
   title: {
-    default: "Ship Shit Games: Deadrot, Neat Nook and Bus Jitters",
+    default: "Ship Shit Games: Deadrot, Neat Nook, Bus Jitters and Big Forehead",
     template: "%s — Ship Shit Games",
   },
   description,

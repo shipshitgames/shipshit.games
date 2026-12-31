@@ -39,6 +39,7 @@ test("the sitemap lists the pages of this site and nothing else", async ({ reque
     "/legal",
     "/games/neat-nook",
     "/games/bus-jitters",
+    "/games/big-forehead",
   ]);
 });
 

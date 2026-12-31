@@ -73,7 +73,7 @@ const PICTURES: Picture[] = [
     html: gameCard(game),
   })),
   ...[
-    ["shipshit-games", "Deadrot, Neat Nook and Bus Jitters. In the making for iPhone."],
+    ["shipshit-games", "Deadrot, Neat Nook, Bus Jitters and Big Forehead. In the making for iPhone."],
     ["ship-shit-show", "Ship Shit Show: watch the games being built."],
   ].map(([name, line]) => ({
     file: `public/images/og/${name}.jpg`,

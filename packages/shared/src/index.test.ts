@@ -19,13 +19,14 @@ test("GAME_SLUGS is the six art-target slugs, deduped, without the gallery-only 
   expect(GAME_SLUGS).not.toContain("warline");
 });
 
-test("GAMES lists the ten iPhone games in gallery order", () => {
+test("GAMES lists the eleven iPhone games in gallery order", () => {
   expect(GAMES.map((game) => game.slug)).toEqual([
     "scourge-survivors",
     "brawl",
     "pactfall",
     "neat-nook",
     "bus-jitters",
+    "big-forehead",
     "deadlane",
     "redline",
     "rothulk",
@@ -34,11 +35,12 @@ test("GAMES lists the ten iPhone games in gallery order", () => {
   ]);
 });
 
-test("DEADROT_GAMES leaves out the standalone puzzle games", () => {
+test("DEADROT_GAMES leaves out the standalone games", () => {
   expect(DEADROT_GAMES.length).toBe(8);
   const slugs = DEADROT_GAMES.map((game) => game.slug);
   expect(slugs).not.toContain("neat-nook");
   expect(slugs).not.toContain("bus-jitters");
+  expect(slugs).not.toContain("big-forehead");
 });
 
 test("every game carries a status label and the required gallery fields", () => {

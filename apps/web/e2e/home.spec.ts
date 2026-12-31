@@ -9,6 +9,7 @@ const ENTRIES = [
   { slug: "deadrot", title: "Deadrot", background: "rgb(23, 2, 15)" },
   { slug: "neat-nook", title: "Neat Nook", background: "rgb(255, 244, 218)" },
   { slug: "bus-jitters", title: "Bus Jitters", background: "rgb(223, 245, 255)" },
+  { slug: "big-forehead", title: "Big Forehead", background: "rgb(252, 212, 44)" },
 ];
 
 const main = (page: Page) => page.locator("main");
@@ -139,9 +140,9 @@ test("footage loads when the reader gets there, muted", async ({ page }) => {
 test("a cover switches the page and returns to the top", async ({ page }) => {
   await ready(page);
   const cards = page.locator("#games").getByTestId("game-card");
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
   await expect(cards.filter({ hasText: "In the making for iPhone" })).toHaveCount(1);
-  await expect(cards.filter({ hasText: "In development for iPhone" })).toHaveCount(2);
+  await expect(cards.filter({ hasText: "In development for iPhone" })).toHaveCount(3);
 
   await page.locator('#games [data-game-slug="bus-jitters"] a').click();
   await expect(main(page)).toHaveAttribute("data-theme", "bus-jitters");

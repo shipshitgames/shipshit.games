@@ -15,14 +15,15 @@ export function GamePlay({ entries, location }: { entries: ShowcaseEntry[]; loca
       {entries.map((game) => {
         const { footage } = game;
         const portrait = footage.height > footage.width;
+        const square = footage.height === footage.width;
         return (
           <div key={game.slug} data-for={game.slug}>
             <div
               className={cn(
                 "desk:grid desk:items-center desk:gap-14",
-                portrait
-                  ? "mx-auto max-w-[980px] desk:grid-cols-[330px_1fr]"
-                  : "desk:grid-cols-[1.7fr_1fr]",
+                portrait && "mx-auto max-w-[980px] desk:grid-cols-[330px_1fr]",
+                square && "mx-auto max-w-[1080px] desk:grid-cols-[560px_1fr]",
+                !portrait && !square && "desk:grid-cols-[1.7fr_1fr]",
               )}
             >
               <div className={cn(portrait && "mx-auto w-[270px] desk:w-full")}>
