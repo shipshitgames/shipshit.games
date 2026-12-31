@@ -1,8 +1,8 @@
 /**
- * The three things the site shows, and how each one looks: Deadrot as a whole,
- * which leads to deadrot.com, and the two games with a page of their own. The
+ * The four things the site shows, and how each one looks: Deadrot as a whole,
+ * which leads to deadrot.com, and the three games with a page of their own. The
  * homepage, the gallery, the game pages and the share images all read it. The
- * names, pitches, genres and statuses of the two games come from the shared
+ * names, pitches, genres and statuses of the three games come from the shared
  * catalogue. The catalogue also holds the Deadrot games one by one; those have
  * their pages on deadrot.com and are not listed here.
  */
@@ -10,10 +10,10 @@ import { GAMES, type Game, type GameStatus } from "@shipshitgames/shared";
 
 import { GAME_ART_ROOT } from "@/lib/games/art";
 
-export type EntrySlug = "deadrot" | "neat-nook" | "bus-jitters";
+export type EntrySlug = "deadrot" | "neat-nook" | "bus-jitters" | "big-forehead";
 
 /** Keys of the next/font variables declared in app/fonts.ts. */
-export type DisplayFont = "anton" | "baloo" | "lilita";
+export type DisplayFont = "anton" | "baloo" | "lilita" | "passion";
 
 export type ButtonShape = "slant" | "pill";
 
@@ -42,8 +42,14 @@ export interface EntryShowcase {
   theme: GameTheme;
   /** Pixel size of the drawn title, for its aspect ratio. */
   titleSize: readonly [width: number, height: number];
-  /** Moves the cover up behind the hero title on phones, for faces low in the art. */
+  /** Moves the cover on phones: up for faces low in the art, down for a hat at the top. */
   coverY?: string;
+  /** Moves the wide art up on tablets, so the title clears the faces. */
+  heroY?: string;
+  /** Moves the wide art right on small landscape screens, for the same reason. Lower is further. */
+  heroX?: string;
+  /** Which part of the cover the picker tile shows, when the face is not near the top. */
+  tileY?: string;
   playHeading: string;
   playBody: string;
   /** Size of `footage.mp4`. */
@@ -126,6 +132,29 @@ export const SHOWCASE: Record<EntrySlug, EntryShowcase> = {
       "Send out the right colour, fill the seats and never let the last bay go to waste.",
     footage: { width: 414, height: 900 },
   },
+  "big-forehead": {
+    theme: {
+      font: "passion",
+      background: "#fcd42c",
+      foreground: "#1b1328",
+      muted: "#5b4410",
+      accent: "#f43484",
+      onButton: "#1b1328",
+      panel: "#1cc4bc",
+      onPanel: "#1b1328",
+      hero: { background: "#20146e", foreground: "#ffffff", muted: "#d5cfff" },
+      shape: "pill",
+      tileSkew: 0,
+    },
+    titleSize: [1600, 985],
+    coverY: "clamp(-16px, 322px - 75vw, 56px)",
+    heroY: "-32px",
+    heroX: "38%",
+    tileY: "38%",
+    playHeading: "Nod if you know it.",
+    playBody: "Friends make the noise or do the walk. You guess as many as you can before time is up.",
+    footage: { width: 1080, height: 1080 },
+  },
 };
 
 /** What the site says about how far along each iPhone game is. */
@@ -178,7 +207,9 @@ function gameEntry(slug: Exclude<EntrySlug, "deadrot">): ShowcaseGame {
 }
 
 /** The games with a page here. */
-export const SHOWCASE_GAMES: ShowcaseGame[] = [gameEntry("neat-nook"), gameEntry("bus-jitters")];
+export const SHOWCASE_GAMES: ShowcaseGame[] = (
+  ["neat-nook", "bus-jitters", "big-forehead"] as const
+).map((slug) => gameEntry(slug));
 
 /** Everything the site shows, in order. */
 export const SHOWCASE_ENTRIES: ShowcaseEntry[] = [DEADROT, ...SHOWCASE_GAMES];

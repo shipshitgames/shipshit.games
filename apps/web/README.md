@@ -9,10 +9,10 @@ bun run sync:content
 
 ## Game themes and art
 
-`lib/games/showcase.ts` holds the three entries of the site (Deadrot, which leads
-to deadrot.com, Neat Nook and Bus Jitters) and their look: colours, display font,
+`lib/games/showcase.ts` holds the four entries of the site (Deadrot, which leads
+to deadrot.com, Neat Nook, Bus Jitters and Big Forehead) and their look: colours, display font,
 button and tile shapes, gameplay text and footage size. The homepage, `/games`
-and the game pages all read it. The titles, genres and pitches of the two games
+and the game pages all read it. The titles, genres and pitches of the three games
 come from `packages/shared/src/games.json`.
 
 The images and clips in `public/art/games` are generated. Put the masters in one

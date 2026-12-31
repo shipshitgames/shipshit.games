@@ -11,7 +11,12 @@ import { shareImage } from "@/lib/games/art";
 import { SHOWCASE_ENTRIES, SHOWCASE_GAMES, getShowcaseGame } from "@/lib/games/showcase";
 import { jsonLdString, videoGameJsonLd } from "@/lib/seo";
 
-const STRIP = SHOWCASE_ENTRIES.map(({ slug, title, href }) => ({ slug, title, href }));
+const STRIP = SHOWCASE_ENTRIES.map(({ slug, title, href, tileY }) => ({
+  slug,
+  title,
+  href,
+  tileY,
+}));
 
 export function generateStaticParams() {
   return SHOWCASE_GAMES.map((game) => ({ slug: game.slug }));

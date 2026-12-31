@@ -22,11 +22,12 @@ const themes: [string, GameTheme][] = [
 ];
 
 describe("game showcase", () => {
-  test("shows Deadrot as one entry, then the two games with their own page", () => {
+  test("shows Deadrot as one entry, then the three games with their own page", () => {
     expect(SHOWCASE_ENTRIES.map(({ title, href, statusLine }) => [title, href, statusLine])).toEqual([
       ["Deadrot", "https://deadrot.com", "In the making for iPhone"],
       ["Neat Nook", "/games/neat-nook", "In development for iPhone"],
       ["Bus Jitters", "/games/bus-jitters", "In development for iPhone"],
+      ["Big Forehead", "/games/big-forehead", "In development for iPhone"],
     ]);
   });
 

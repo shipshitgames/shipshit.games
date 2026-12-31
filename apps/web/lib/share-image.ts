@@ -6,6 +6,6 @@ export const STUDIO_SHARE_IMAGE = {
   url: "/images/og/shipshit-games.jpg",
   width: 1200,
   height: 630,
-  alt: "Ship Shit Games with the covers of Deadrot, Neat Nook and Bus Jitters",
+  alt: "Ship Shit Games with the covers of Deadrot, Neat Nook, Bus Jitters and Big Forehead",
   type: "image/jpeg",
 };

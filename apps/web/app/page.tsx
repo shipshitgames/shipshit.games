@@ -13,12 +13,17 @@ import { Button } from "@/components/ui/button";
 import { DEFAULT_ENTRY, SHOWCASE_ENTRIES, type ShowcaseEntry } from "@/lib/games/showcase";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ship Shit Games: Deadrot, Neat Nook and Bus Jitters" },
+  title: { absolute: "Ship Shit Games: Deadrot, Neat Nook, Bus Jitters and Big Forehead" },
   description:
-    "The iPhone games in the works at Ship Shit Games: the world of Deadrot and the puzzles Neat Nook and Bus Jitters. Watch them played and hear when they ship.",
+    "The iPhone games in the works at Ship Shit Games: the world of Deadrot, the puzzles Neat Nook and Bus Jitters, and the party game Big Forehead. Watch them played and hear when they ship.",
 };
 
-const STRIP = SHOWCASE_ENTRIES.map(({ slug, title, href }) => ({ slug, title, href }));
+const STRIP = SHOWCASE_ENTRIES.map(({ slug, title, href, tileY }) => ({
+  slug,
+  title,
+  href,
+  tileY,
+}));
 
 function heroActions({ slug, title, href }: ShowcaseEntry) {
   const watch = <a href="#play">Watch it played</a>;
