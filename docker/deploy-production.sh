@@ -29,9 +29,8 @@ export IMAGE_TAG="${IMAGE_TAG:-latest}"
 export API_IMAGE="${REGISTRY}/${IMAGE_REPO}/api:${IMAGE_TAG}"
 export MIGRATE_IMAGE="${REGISTRY}/${IMAGE_REPO}/api-migrate:${IMAGE_TAG}"
 
-# The api joins the host's shared `shipshit` docker network (also carries
-# deadrot-api + the Caddy reverse proxy). Ensure it exists before deploy
-# (idempotent).
+# The api joins the host's shared `shipshit` docker network (also carries the
+# Caddy reverse proxy). Ensure it exists before deploy (idempotent).
 docker network inspect shipshit >/dev/null 2>&1 || docker network create shipshit >/dev/null 2>&1 || true
 
 # Production health-check tuning: fail fast.

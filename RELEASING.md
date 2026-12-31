@@ -31,37 +31,11 @@ Host scripts: [`docker/`](docker/) (`deploy-production.sh`, `deploy-common.sh`,
 `render-ssm-env.sh`; `docker-compose.production.yml` is retained as reference
 config).
 
-> **⚠️ Production-host cutover (2026-06-21).** The api + co-located `deadrot-api`
-> run in **us-west-1** on the box serving `api.shipshit.games` (`:3005`) and
-> `api.deadrot.com` (`:3004`), with RDS `api-shipshit-dev` / `deadrot-api` in the
-> same VPC. The old us-east-1 host (`i-076de07bfc9858a38`) is dead (no RDS) and
-> pending teardown.
->
-> **Done:** box on the tailnet as `api-shipshit-dev` (`tag:server`);
-> `TAILSCALE_INSTANCE_API_IP` repointed in this repo **and** `deadrot.com`;
-> webhook `639617616` → `https://api.shipshit.games/webhooks/github`; CI deploy key
-> in the box's `authorized_keys`. CI now *reaches* the live box.
->
-> **Box wiring (the deploy script matches this):** Caddy on the host terminates TLS and
-> reverse-proxies `api.shipshit.games → api-shipshit-games:3005` and
-> `api.deadrot.com → deadrot-api:3004` **by container name** over a shared
-> external docker network `shipshit`. So the api container must be named
-> `api-shipshit-games` and join `shipshit` — `deploy-production.sh` now does this
-> directly with `docker run` and creates the network if missing.
->
-> **First-deploy swap (one-time):** the box currently runs the api from a *manual*
-> ECR image (`…dkr.ecr.us-west-1…/shipshit-api`); CI builds to **ghcr**. Because
-> the deploy container name now equals the running one, a CI deploy's
-> `remove_conflicting_container` drops the manual ECR container and brings the
-> ghcr one up on the same name + network — Caddy never notices. Cut over with
-> `docker rm -f api-shipshit-games` on the box, then run the studio deploy (`force_api`).
-> The manual ECR image is then abandoned. **deadrot needs the same:** its compose
-> container must be `deadrot-api` on the `shipshit` network (not `api-deadrot-com`
-> + a localhost port) or Caddy will 502.
->
-> **Then:** verify the deploy is green, **decommission** the us-east-1 host + the
-> stopped rollback box, and set `API_URL=https://api.shipshit.games` in the
-> `app`/`web` Vercel projects if not already.
+CI builds the api image, pushes it to ghcr and starts it on the host with
+`docker run`. A reverse proxy on the host terminates TLS and reaches the api **by
+container name** over a shared external docker network, `shipshit`. So the
+container must be named `api-shipshit-games` and join `shipshit`.
+`deploy-production.sh` does both, and creates the network if it is missing.
 
 ### Trigger & change-detection
 
@@ -100,6 +74,23 @@ config).
 `force_*` inputs to force specific surfaces (or `force_all`). Use this when you
 need to redeploy without cutting a new tag.
 
+With one or more `force_web`, `force_api`, `force_app` or `force_docs`, only those
+surfaces deploy and change detection is skipped. `force_all` deploys everything.
+With no input set, the run deploys what changed since the previous tag.
+
+### Website only
+
+To publish shipshit.games without a release, run the workflow from `master` with
+only `force_web` on:
+
+```bash
+gh workflow run deploy-production.yml --ref master -f force_web=true
+```
+
+The app, docs and api are skipped. No tag is made, so the next release still
+counts these website changes as new and deploys the website again. To go back,
+promote the previous website deployment in the Vercel dashboard.
+
 ---
 
 ## 3. One-time provisioning
@@ -136,7 +127,7 @@ need to redeploy without cutting a new tag.
 
 ### 3c. EC2 host
 
-- Amazon Linux / Ubuntu in the **same VPC** as RDS `shipshit-api`.
+- Amazon Linux / Ubuntu in the **same VPC** as the RDS instance.
 - Install **Docker**. Deploy user in the `docker` group.
 - Working dir `~/cloud` (the workflow scps scripts to `~/cloud/docker/` and runs
   `~/cloud/docker/deploy-production.sh`).
@@ -157,7 +148,7 @@ the api source:
 
 | Key | Notes |
 | --- | --- |
-| `DATABASE_URL`            | Postgres URL to RDS `shipshit-api` (the whole point) |
+| `DATABASE_URL`            | Postgres URL to the RDS instance |
 | `CLERK_SECRET_KEY`        | Clerk backend key |
 | `CLERK_AUTHORIZED_PARTIES`| Clerk authorized parties |
 | `CLERK_WEBHOOK_SECRET`    | Clerk webhook signing secret |
@@ -175,9 +166,9 @@ the api source:
 
 ### 3e. Vercel projects — stop git auto-deploy
 
-Today **only the `web` project is git-connected**; it auto-deploys to Production
-on every push to `master` (its `rootDirectory` is `apps/web`). `app`/`docs`/`api`
-are linked for **CLI deploys only** and do not auto-deploy on a push.
+Only the `web` project is git-connected (its `rootDirectory` is `apps/web`).
+`app` and `docs` are linked for **CLI deploys only**. The api has no Vercel
+project.
 
 So the file that actually satisfies "nothing on merge to master" is
 **[`apps/web/vercel.json`](apps/web/vercel.json)** — it sets
@@ -191,16 +182,10 @@ deploys; PR previews and our CLI `--prod` deploys still work.
 
 Verify in the dashboard for each project:
 - **Root Directory** (`web` → `apps/web`; `app` → `apps/app`;
-  `docs` → `apps/docs`; `api` → `apps/api`).
+  `docs` → `apps/docs`).
 - **Production Branch** is `master`.
 - For any project you intend to keep off `master`, confirm it is **not**
   git-connected, or that its `master` deployments are disabled.
-
-> **api on Vercel is being retired.** `prj_Q4af3gdjLAZ8vgs9wG6lICLBBR6w`
-> (api.shipshit.games) used to auto-deploy a build that could not reach RDS.
-> `apps/api/vercel.json` now disables its `master` auto-deploy. After the EC2
-> host is serving and DNS for `api.shipshit.games` points at it, delete or fully
-> disconnect that Vercel project.
 
 ---
 
