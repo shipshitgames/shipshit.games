@@ -18,7 +18,7 @@ const nextConfig = {
       },
       {
         source: "/factions",
-        destination: "https://deadrot.com/universe/#factions",
+        destination: "https://deadrot.com/lore/#factions",
         permanent: true,
       },
       {

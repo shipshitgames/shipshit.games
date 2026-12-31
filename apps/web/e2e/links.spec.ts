@@ -11,7 +11,7 @@ const DEADROT_REDIRECTS = [
     "starblight",
     "warline",
   ].map((slug) => [`/games/${slug}`, `https://deadrot.com/games/${slug}/`]),
-  ["/factions", "https://deadrot.com/universe/#factions"],
+  ["/factions", "https://deadrot.com/lore/#factions"],
   ["/factions/the-pyre", "https://deadrot.com/factions/the-pyre/"],
   ["/factions/the-wardens", "https://deadrot.com/factions/the-wardens/"],
   ["/factions/the-listeners", "https://deadrot.com/factions/the-listeners/"],
