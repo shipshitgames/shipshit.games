@@ -576,7 +576,9 @@ bun packages/assetgen/src/cli.ts codegen --game scourge-survivors --check   # CI
 
 Flags: `--game <slug>` (required), `--out <path>`, `--atlas <path>`,
 `--frame-size <WxH>`, `--assets-dir`, `--check`. Colliding ids (e.g. `x.png` +
-`x.webp`) keep their extension so no asset is dropped.
+`x.webp`) keep their extension so no asset is dropped. Pictures under the assets
+package's top-level `showcase/` folder are for websites and stay out of the
+module.
 
 ## `import-aseprite` — hand-authored frames back into the pipeline (issue #78)
 

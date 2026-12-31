@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 import { buildAssetIndex } from "../asset-index.ts";
-import { buildCodegenModule, type AtlasMapJson } from "../codegen.ts";
+import { buildCodegenModule, codegenImages, type AtlasMapJson } from "../codegen.ts";
 import { GAME_SLUGS } from "../assets-package.ts";
 import { flag, has } from "./args.ts";
 import { defaultAssetsDir, defaultRepo } from "./paths.ts";
@@ -50,6 +50,7 @@ export async function runCodegenCommand(argv: string[]): Promise<void> {
   }
 
   const module = buildCodegenModule(index, atlas, game);
+  const typedCount = codegenImages(index).length;
   const outPath = flag(argv, "out") || join(defaultRepo(game), "src", "assets.generated.ts");
 
   if (has(argv, "check")) {
@@ -61,12 +62,12 @@ export async function runCodegenCommand(argv: string[]): Promise<void> {
       console.error(`[codegen] ${outPath} is out of date — re-run \`assetgen codegen --game ${game}\``);
       process.exit(1);
     }
-    console.log(`[codegen] up to date — ${index.assetCount} assets — ${outPath}`);
+    console.log(`[codegen] up to date — ${typedCount} assets — ${outPath}`);
     return;
   }
 
   await mkdir(dirname(outPath), { recursive: true });
   await writeFile(outPath, module, "utf8");
   console.log(`[codegen] wrote ${outPath}`);
-  console.log(`[codegen] ${index.assetCount} assets typed${atlas ? `, atlas embedded (${atlas.pages.length} pages)` : ""}`);
+  console.log(`[codegen] ${typedCount} assets typed${atlas ? `, atlas embedded (${atlas.pages.length} pages)` : ""}`);
 }

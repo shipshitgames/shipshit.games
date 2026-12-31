@@ -20,7 +20,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { extname, join, relative, sep } from "node:path";
 
 import { buildAssetIndex, isPackedPageImage } from "./asset-index.ts";
-import { buildCodegenModule, type AtlasMapJson } from "./codegen.ts";
+import { buildCodegenModule, codegenImages, type AtlasMapJson } from "./codegen.ts";
 import { type AssetEntry, missingLicenseFields } from "./manifest.ts";
 
 /**
@@ -292,5 +292,5 @@ async function checkCodegenCurrent(opts: GameCheckOptions): Promise<GameCheckRes
       `${generatedPath} is out of date — re-run \`assetgen codegen --game ${opts.game}\``,
     ]);
   }
-  return ok(check, `generated module current (${index.assetCount} assets)`);
+  return ok(check, `generated module current (${codegenImages(index).length} assets)`);
 }
