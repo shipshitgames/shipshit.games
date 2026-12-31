@@ -122,8 +122,7 @@ Full runbook: `RELEASING.md` (repo root). Mirrors genfeed.ai's architecture.
   migrate (`api-migrate:<sha>`, the `builder` target with bun+Prisma CLI) that
   runs `prisma migrate deploy` once per deploy.
 - web/app/docs deploy via `vercel deploy --prod` (run from repo root, project
-  selected by `VERCEL_PROJECT_ID` env). The old api Vercel project
-  `prj_Q4af…` is being retired once the EC2 host serves api DNS.
+  selected by `VERCEL_PROJECT_ID` env). The api has no Vercel project.
 - Vercel projects: web `prj_rgAwd…` (root `.`), app `prj_g7It…` (`apps/app`),
-  docs `prj_Kcgl…` (`apps/docs`), api `prj_Q4af…` (`apps/api`); org
+  docs `prj_Kcgl…` (`apps/docs`); org
   `team_hFVCbNU4RnfEpQOeSWRxmhEJ`.

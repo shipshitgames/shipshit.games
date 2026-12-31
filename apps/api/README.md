@@ -55,7 +55,7 @@ reason, route, trusted user id when available, and timestamp.
 | `ASSET_STORAGE_PREFIX` | no | object key prefix for generated images; defaults to `asset-lab` |
 | `ASSET_STORAGE_PUBLIC_BASE_URL` | no | CDN/public origin used in API `url` fields, e.g. `https://assets.shipshit.games` |
 | `ASSET_STORAGE_FORCE_PATH_STYLE` | no | force path-style S3 addressing; defaults on when a custom endpoint is set |
-| `SERVICE_NAME` | no | brand label in `/health` (e.g. `api.deadrot.com`) |
+| `SERVICE_NAME` | no | brand label in `/health` (defaults to `api.shipshit.games`) |
 
 When `ASSET_STORAGE_BUCKET` is unset, Asset Lab keeps the old local-development
 fallback and stores image bytes in Postgres. When it is set, new generations are
@@ -93,8 +93,8 @@ target database before (or alongside) rollout, e.g. `bun run db:deploy` from a
 checkout, or the `migrate` one-shot service in docker-compose.yml (compose
 runs it automatically before the API starts).
 
-A deadrot deployment is the same image with deadrot's Clerk instance,
-database, webhook secrets, and `SERVICE_NAME=api.deadrot.com`.
+Production runs the image CI builds. See
+[`RELEASING.md`](../../RELEASING.md).
 
 ## Migrations
 
