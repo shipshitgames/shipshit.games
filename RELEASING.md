@@ -78,18 +78,19 @@ With one or more `force_web`, `force_api`, `force_app` or `force_docs`, only tho
 surfaces deploy and change detection is skipped. `force_all` deploys everything.
 With no input set, the run deploys what changed since the previous tag.
 
-### Website only
+### One surface only
 
-To publish shipshit.games without a release, run the workflow from `master` with
-only `force_web` on:
+To publish only the website, without a release, run the workflow from `master`
+with only `force_web` on. For only the docs, use `force_docs`:
 
 ```bash
 gh workflow run deploy-production.yml --ref master -f force_web=true
+gh workflow run deploy-production.yml --ref master -f force_docs=true
 ```
 
-The app, docs and api are skipped. No tag is made, so the next release still
-counts these website changes as new and deploys the website again. To go back,
-promote the previous website deployment in the Vercel dashboard.
+The other surfaces are skipped. No tag is made, so the next release still counts
+these changes as new and deploys that surface again. To go back, promote the
+previous deployment of that project in the Vercel dashboard.
 
 ---
 

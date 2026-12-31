@@ -5,7 +5,14 @@ description: Deploy the docs app to docs.shipshit.games.
 
 # Deployment
 
-Deploy `apps/docs` as its own Vercel project or app target.
+`apps/docs` is its own Vercel project. Merging does not deploy it. It ships with a
+release that changes the docs, or on its own from `master`:
+
+```bash
+gh workflow run deploy-production.yml --ref master -f force_docs=true
+```
+
+To go back, promote the previous docs deployment in the Vercel dashboard.
 
 ## Domain
 

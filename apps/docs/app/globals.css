@@ -1,23 +1,25 @@
 :root {
-  --ssg-void: #0a0a0a;
-  --ssg-coal: #121214;
-  --ssg-gunmetal: #34343c;
-  --ssg-bone: #e9e3d6;
-  --ssg-ash: #9b958a;
+  --ssg-ink: #16120f;
   --ssg-blood: #c1121f;
-  --ssg-hellfire: #ff6a00;
-  --ssg-toxic: #8bdc1f;
+  --ssg-glow: 0.07;
 }
 
+.dark {
+  --ssg-ink: #e9e3d6;
+  --ssg-blood: #f0444f;
+  --ssg-glow: 0.16;
+}
+
+/* The page colour comes from <Head backgroundColor> in layout.tsx, so it always
+   matches the light or dark text the theme puts on it. */
 body {
-  background:
-    radial-gradient(circle at top left, rgba(193, 18, 31, 0.16), transparent 28rem),
-    radial-gradient(circle at bottom right, rgba(255, 106, 0, 0.12), transparent 28rem),
-    var(--ssg-void);
+  background-image:
+    radial-gradient(circle at top left, rgb(193 18 31 / var(--ssg-glow)), transparent 28rem),
+    radial-gradient(circle at bottom right, rgb(255 106 0 / var(--ssg-glow)), transparent 28rem);
 }
 
 .ssg-logo {
-  color: var(--ssg-bone);
+  color: var(--ssg-ink);
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -27,32 +29,12 @@ body {
   color: var(--ssg-blood);
 }
 
-.ssg-hero {
-  border: 1px solid color-mix(in srgb, var(--ssg-gunmetal) 80%, transparent);
-  border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(193, 18, 31, 0.22), transparent 42%),
-    linear-gradient(180deg, rgba(18, 18, 20, 0.92), rgba(10, 10, 10, 0.88));
-  padding: 2rem;
+/* The theme's own colours for these two are just under readable contrast. */
+.nextra-search-results mark {
+  background: #1d4ed8;
+  color: #fff;
 }
 
-.ssg-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-}
-
-.ssg-card {
-  border: 1px solid color-mix(in srgb, var(--ssg-gunmetal) 80%, transparent);
-  border-radius: 8px;
-  background: rgba(18, 18, 20, 0.78);
-  padding: 1rem;
-}
-
-.ssg-kicker {
-  color: var(--ssg-hellfire);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.dark .nextra-code span[style*="--shiki-dark:#6A737D"] {
+  color: #8b949e;
 }

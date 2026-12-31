@@ -35,7 +35,7 @@
         "SERVICE_NAME",
         "VITE_ASSET_BASE_URL"
       ],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**", "out/**"]
+      "outputs": [".next/**", "!.next/cache/**", "dist/**", "out/**", "public/_pagefind/**"]
     },
     "dev": {
       "cache": false,

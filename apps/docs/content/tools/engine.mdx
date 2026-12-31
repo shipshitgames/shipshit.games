@@ -38,7 +38,7 @@ CI and release builds:
 ```json
 {
   "dependencies": {
-    "@shipshitgames/engine": "^0.1.1",
+    "@shipshitgames/engine": "^0.2.0",
     "three": "^0.184.0"
   }
 }
@@ -56,10 +56,8 @@ bun link @shipshitgames/engine
 bun install
 ```
 
-The duplicate `deadrot.com/packages/engine` package is a temporary compatibility
-copy until the Deadrot repo removes it or replaces it with a shim. Do not add
-new engine features there, do not rename the package to `@deadrot/engine`, and
-do not create a separate engine project board for this scope.
+The Deadrot repo has no engine copy of its own. Do not add one, and do not rename
+the package to `@deadrot/engine`.
 
 The full ownership contract is tracked in
 `packages/engine/CANONICAL-ENGINE.md`.
