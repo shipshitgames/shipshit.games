@@ -5,6 +5,7 @@ import { Newsletter } from "@/components/site/newsletter";
 import { SectionHeading } from "@/components/site/section-heading";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { Button } from "@/components/ui/button";
+import { STUDIO_SHARE_IMAGE } from "@/lib/share-image";
 
 const DESCRIPTION =
   "The tools we build our games with, and the hosted Game Studio MCP that will bring them to your coding agent.";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     title: "Studio tools - Ship Shit Games",
     description: DESCRIPTION,
     url: "https://shipshit.games/mcp",
+    images: [STUDIO_SHARE_IMAGE],
   },
 };
 

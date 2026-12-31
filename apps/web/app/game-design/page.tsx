@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { Button } from "@/components/ui/button";
 import { externalLinkAttrs } from "@/lib/external-link";
 import { BRIEF_FORMULA, REFERENCES, UPDATED } from "@/lib/game-design/vocabulary";
+import { STUDIO_SHARE_IMAGE } from "@/lib/share-image";
 
 const DESCRIPTION =
   "What to say when a game looks messy, feels weak or plays boring: plain sentences, the proper game design terms and a check for each.";
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     title: "Game design vocabulary - Ship Shit Games",
     description: DESCRIPTION,
     url: "https://shipshit.games/game-design",
+    images: [STUDIO_SHARE_IMAGE],
   },
 };
 

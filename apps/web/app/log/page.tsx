@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { EventRow } from "@/components/log/event-feed";
 import { groupEventsByDay, utcDay } from "@/components/log/event-feed-utils";
 import { fetchActivity } from "@/lib/github";
+import { STUDIO_SHARE_IMAGE } from "@/lib/share-image";
 
 export const revalidate = 3600;
 
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "Merged PRs and commits across shipshit.games and deadrot.com — the studio terminal, in public.",
     url: "https://shipshit.games/log",
+    images: [STUDIO_SHARE_IMAGE],
   },
 };
 

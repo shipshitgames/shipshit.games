@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { themeCss } from "@/lib/games/theme-css";
 import { jsonLdString, organizationJsonLd } from "@/lib/seo";
+import { STUDIO_SHARE_IMAGE } from "@/lib/share-image";
 
 import "./globals.css";
 
@@ -31,21 +32,13 @@ export const metadata: Metadata = {
     url: "https://shipshit.games",
     siteName: "Ship Shit Games",
     type: "website",
-    images: [
-      {
-        url: "/images/og/shipshit-games.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Ship Shit Games with the covers of Deadrot, Neat Nook and Bus Jitters",
-        type: "image/jpeg",
-      },
-    ],
+    images: [STUDIO_SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ship Shit Games",
     description,
-    images: ["/images/og/shipshit-games.jpg"],
+    images: [STUDIO_SHARE_IMAGE.url],
   },
 };
 
