@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",
-    "build": "next build",
+    "build": "next build && pagefind --site .next/server/app --output-path public/_pagefind",
     "start": "next start -p 3001",
     "typecheck": "tsc --noEmit"
   },
@@ -19,6 +19,7 @@
     "@types/node": "25.9.1",
     "@types/react": "19.2.16",
     "@types/react-dom": "19.2.3",
+    "pagefind": "1.6.0",
     "typescript": "6.0.3"
   }
 }

@@ -3,10 +3,8 @@ import { Head } from "nextra/components";
 import { getPageMap } from "nextra/page-map";
 import { Footer, Layout, Navbar } from "nextra-theme-docs";
 import "nextra-theme-docs/style.css";
+import { docsUrl } from "../lib/site";
 import "./globals.css";
-
-const docsUrl =
-  process.env.NEXT_PUBLIC_DOCS_URL || "https://docs.shipshit.games";
 
 export const metadata: Metadata = {
   metadataBase: new URL(docsUrl),
@@ -23,6 +21,7 @@ export const metadata: Metadata = {
     url: docsUrl,
     siteName: "Ship Shit Games Docs",
     type: "website",
+    images: ["https://shipshit.games/images/og/shipshit-games.jpg"],
   },
 };
 
@@ -49,14 +48,15 @@ export default async function RootLayout({
 }) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
-      <Head>
-        <meta name="theme-color" content="#0a0a0a" />
-      </Head>
+      <Head
+        backgroundColor={{ dark: "#0a0a0a", light: "#faf8f3" }}
+        color={{ lightness: { dark: 55, light: 40 } }}
+      />
       <body>
         <Layout
           navbar={navbar}
           pageMap={await getPageMap()}
-          docsRepositoryBase="https://github.com/shipshitgames/shipshitgames/tree/master/apps/docs"
+          docsRepositoryBase="https://github.com/shipshitgames/shipshit.games/tree/master/apps/docs"
           footer={footer}
           sidebar={{ defaultMenuCollapseLevel: 1 }}
         >
