@@ -3,7 +3,7 @@
 // optional atlas frame table, animation bindings, and a thin, framework-agnostic
 // (DOM-only, no engine import) loader. Pure: takes data, returns the module text.
 
-import type { AssetIndex } from "./asset-index.ts";
+import type { AssetIndex, ImageAsset } from "./asset-index.ts";
 
 /** Loose shape of a `<game>.atlas.json` produced by `assetgen atlas`. */
 export interface AtlasMapJson {
@@ -34,8 +34,16 @@ export function buildIdMap(paths: string[]): Map<string, string> {
 
 const DEFAULT_FPS = 12;
 
+/** Top-level folder of website pictures (covers, heroes, share images). No game loads them. */
+const WEBSITE_GROUP = "showcase";
+
+/** The images that go into a game's generated module. */
+export function codegenImages(index: AssetIndex): ImageAsset[] {
+  return index.assets.filter((a): a is ImageAsset => a.type === "image" && a.group !== WEBSITE_GROUP);
+}
+
 export function buildCodegenModule(index: AssetIndex, atlas: AtlasMapJson | null, game: string): string {
-  const images = index.assets.filter((a) => a.type === "image");
+  const images = codegenImages(index);
   const idOf = buildIdMap(images.map((a) => a.path));
   const id = (path: string): string => idOf.get(path) ?? assetId(path);
   const out: string[] = [];

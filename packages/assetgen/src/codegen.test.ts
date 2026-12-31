@@ -1,11 +1,12 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import sharp from "sharp";
 
 import { assetId, buildCodegenModule, buildIdMap, type AtlasMapJson } from "./codegen.ts";
-import type { AssetIndex, ImageAsset, SheetInfo } from "./asset-index.ts";
+import { buildAssetIndex, type AssetIndex, type ImageAsset, type SheetInfo } from "./asset-index.ts";
 
 function image(path: string, width: number, height: number, sheet: SheetInfo | null = null): ImageAsset {
   return {
@@ -63,6 +64,23 @@ describe("buildCodegenModule", () => {
     expect(mod).toContain('"fx/run": { frameWidth: 64, frameHeight: 64, frames: 4, fps: 12, loop: true }');
     expect(mod).toContain("export async function loadAssets(");
     expect(mod).not.toContain("export const ATLAS"); // no atlas passed
+  });
+
+  test("leaves website pictures out and keeps the game's own assets", async () => {
+    const assetsDir = await mkdtemp(join(tmpdir(), "assetgen-codegen-"));
+    try {
+      const paths = ["showcase/scourge-survivors/cover-320.png", "games/scourge-survivors/showcase/panel.png"];
+      for (const path of paths) {
+        await mkdir(dirname(join(assetsDir, path)), { recursive: true });
+        await sharp({ create: { width: 4, height: 4, channels: 4, background: "red" } }).toFile(join(assetsDir, path));
+      }
+      const index = await buildAssetIndex({ assetsDir, game: "scourge-survivors" });
+      const mod = buildCodegenModule(index, null, "scourge-survivors");
+      expect(mod).not.toContain("cover-320");
+      expect(mod).toContain('"games/scourge-survivors/showcase/panel": {');
+    } finally {
+      await rm(assetsDir, { recursive: true, force: true });
+    }
   });
 
   test("embeds the atlas table when an atlas map is given", () => {
