@@ -8,7 +8,7 @@ import { SHOWCASE_ENTRIES } from "@/lib/games/showcase";
 import { STUDIO_SHARE_IMAGE } from "@/lib/share-image";
 
 const DESCRIPTION =
-  "The iPhone games in the works at Ship Shit Games: the world of Deadrot, Neat Nook, Bus Jitters and Big Forehead.";
+  "The iPhone games in the works at Ship Shit Games: the world of Deadrot, Neat Nook, Bus Jitters and Big Forehead. Plus a giant hunt for AI Game Jam 2027.";
 
 export const metadata: Metadata = {
   title: "Our games",
@@ -35,7 +35,7 @@ export default function GamesPage() {
         <p className="mt-5 max-w-[62ch] text-[19px] leading-[1.55]">
           Deadrot is one world with eight games in the making, all of them on deadrot.com. Neat
           Nook and Bus Jitters are puzzle games, and Big Forehead is a party game. None is on the App
-          Store yet.
+          Store yet. The newest one is a giant hunt for the browser, made for AI Game Jam 2027.
         </p>
         <GameWall
           entries={SHOWCASE_ENTRIES}

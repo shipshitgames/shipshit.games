@@ -29,7 +29,7 @@ export function videoGameJsonLd(game: ShowcaseGame) {
     image: `${SITE_URL}${sizedArt(gameArt(game.slug, "cover"), 1032)}`,
     description: game.summary,
     genre: game.genre,
-    gamePlatform: "iOS",
+    gamePlatform: game.platform === "iPhone" ? "iOS" : "Web browser",
     applicationCategory: "Game",
     publisher: { "@type": "Organization", name: "Ship Shit Games", url: SITE_URL },
   };

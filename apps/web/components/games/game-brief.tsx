@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { SectionHeading } from "@/components/site/section-heading";
 import type { ShowcaseGame } from "@/lib/games/showcase";
 
-/** Cover, status and what the iPhone game contains today. */
+/** Cover, status and what the game contains. */
 export function GameBrief({ game }: { game: ShowcaseGame }) {
   return (
     <section
@@ -36,7 +36,7 @@ export function GameBrief({ game }: { game: ShowcaseGame }) {
           ))}
         </ul>
         <p className="mt-8 max-w-[56ch] text-muted-foreground">
-          {game.title} isn’t on the App Store yet.
+          {game.title} {game.platform === "iPhone" ? "isn’t on the App Store yet" : "isn’t out yet"}.
         </p>
       </div>
     </section>
