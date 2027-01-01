@@ -4,14 +4,14 @@
  * homepage, the gallery, the game pages and the share images all read it. The
  * names, pitches, genres and statuses of the three iPhone games come from the
  * shared catalogue. The catalogue also holds the Deadrot games one by one; those
- * have their pages on deadrot.com and are not listed here. The AI Game Jam entry
+ * have their pages on deadrot.com and are not listed here. Goliath Falls
  * is a browser game, so its texts are in this file.
  */
 import { GAMES, type Game, type GameStatus } from "@shipshitgames/shared";
 
 import { GAME_ART_ROOT } from "@/lib/games/art";
 
-export type EntrySlug = "deadrot" | "neat-nook" | "bus-jitters" | "big-forehead" | "ai-jam";
+export type EntrySlug = "deadrot" | "neat-nook" | "bus-jitters" | "big-forehead" | "goliath-falls";
 
 /** Keys of the next/font variables declared in app/fonts.ts. */
 export type DisplayFont = "anton" | "baloo" | "lilita" | "passion";
@@ -156,7 +156,7 @@ export const SHOWCASE: Record<EntrySlug, EntryShowcase> = {
     playBody: "Friends make the noise or do the walk. You guess as many as you can before time is up.",
     footage: { width: 1080, height: 1080 },
   },
-  "ai-jam": {
+  "goliath-falls": {
     theme: {
       font: "anton",
       background: "#151e2c",
@@ -169,7 +169,7 @@ export const SHOWCASE: Record<EntrySlug, EntryShowcase> = {
       shape: "slant",
       tileSkew: -7,
     },
-    titleSize: [2172, 402],
+    titleSize: [2316, 402],
     playHeading: "Too small to break it. So it breaks itself.",
     playBody:
       "Concept art: hook the armour, hold on, and the giant’s next step rips the plate away.",
@@ -212,7 +212,7 @@ const DEADROT: ShowcaseEntry = {
   href: "https://deadrot.com",
 };
 
-function gameEntry(slug: Exclude<EntrySlug, "deadrot" | "ai-jam">): ShowcaseGame {
+function gameEntry(slug: Exclude<EntrySlug, "deadrot" | "goliath-falls">): ShowcaseGame {
   const game = GAMES.find((candidate) => candidate.slug === slug);
   if (!game) throw new Error(`${slug} is missing from the shared catalogue`);
   const { title, blurb, genre, summary, highlights, status } = game;
@@ -230,11 +230,11 @@ function gameEntry(slug: Exclude<EntrySlug, "deadrot" | "ai-jam">): ShowcaseGame
   };
 }
 
-/** The title is a working title until the game has its name. */
-const AI_JAM: ShowcaseGame = {
-  ...SHOWCASE["ai-jam"],
-  slug: "ai-jam",
-  title: "AI Jam Game",
+/** The entry for AI Game Jam 2027. */
+const GOLIATH_FALLS: ShowcaseGame = {
+  ...SHOWCASE["goliath-falls"],
+  slug: "goliath-falls",
+  title: "Goliath Falls",
   blurb: "The giants are as big as mountains. You have a hook and a cable.",
   genre: "Giant-hunting action",
   statusLine: "In the making for AI Game Jam 2027",
@@ -245,7 +245,7 @@ const AI_JAM: ShowcaseGame = {
     "Climb the giant, then fight inside it",
     "Take its heart for power, or spare it",
   ],
-  href: "/games/ai-jam",
+  href: "/games/goliath-falls",
   platform: "browser",
 };
 
@@ -254,7 +254,7 @@ export const SHOWCASE_GAMES: ShowcaseGame[] = [
   gameEntry("neat-nook"),
   gameEntry("bus-jitters"),
   gameEntry("big-forehead"),
-  AI_JAM,
+  GOLIATH_FALLS,
 ];
 
 /** Everything the site shows, in order. */

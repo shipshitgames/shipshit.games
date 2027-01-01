@@ -10,10 +10,10 @@ bun run sync:content
 ## Game themes and art
 
 `lib/games/showcase.ts` holds the five entries of the site (Deadrot, which leads
-to deadrot.com, Neat Nook, Bus Jitters, Big Forehead and the AI Game Jam entry) and their look: colours, display font,
+to deadrot.com, Neat Nook, Bus Jitters, Big Forehead and Goliath Falls) and their look: colours, display font,
 button and tile shapes, gameplay text and footage size. The homepage, `/games`
 and the game pages all read it. The titles, genres and pitches of the three iPhone games
-come from `packages/shared/src/games.json`; the jam entry keeps its own in
+come from `packages/shared/src/games.json`; Goliath Falls keeps its own in
 `showcase.ts`. An entry without a clip shows `concept.webp` from its art folder.
 
 The images and clips in `public/art/games` are generated. Put the masters in one

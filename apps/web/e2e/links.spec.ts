@@ -40,7 +40,7 @@ test("the sitemap lists the pages of this site and nothing else", async ({ reque
     "/games/neat-nook",
     "/games/bus-jitters",
     "/games/big-forehead",
-    "/games/ai-jam",
+    "/games/goliath-falls",
   ]);
 });
 

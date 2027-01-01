@@ -10,7 +10,7 @@ const ENTRIES = [
   { slug: "neat-nook", title: "Neat Nook", background: "rgb(255, 244, 218)" },
   { slug: "bus-jitters", title: "Bus Jitters", background: "rgb(223, 245, 255)" },
   { slug: "big-forehead", title: "Big Forehead", background: "rgb(252, 212, 44)" },
-  { slug: "ai-jam", title: "AI Jam Game", background: "rgb(21, 30, 44)" },
+  { slug: "goliath-falls", title: "Goliath Falls", background: "rgb(21, 30, 44)" },
 ];
 
 const main = (page: Page) => page.locator("main");
