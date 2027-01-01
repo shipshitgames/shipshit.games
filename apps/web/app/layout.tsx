@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://shipshit.games"
   ),
   title: {
-    default: "Ship Shit Games: Deadrot, Neat Nook, Bus Jitters and Big Forehead",
+    default: "Ship Shit Games: Deadrot, Neat Nook, Bus Jitters, Big Forehead and Goliath Falls",
     template: "%s — Ship Shit Games",
   },
   description,

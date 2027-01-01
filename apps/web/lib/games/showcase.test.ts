@@ -29,7 +29,7 @@ describe("game showcase", () => {
       ["Neat Nook", "/games/neat-nook", "In development for iPhone"],
       ["Bus Jitters", "/games/bus-jitters", "In development for iPhone"],
       ["Big Forehead", "/games/big-forehead", "In development for iPhone"],
-      ["AI Jam Game", "/games/ai-jam", "In the making for AI Game Jam 2027"],
+      ["Goliath Falls", "/games/goliath-falls", "In the making for AI Game Jam 2027"],
     ]);
   });
 

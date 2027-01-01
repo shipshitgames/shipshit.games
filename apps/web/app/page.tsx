@@ -13,9 +13,9 @@ import { Button } from "@/components/ui/button";
 import { DEFAULT_ENTRY, SHOWCASE_ENTRIES, type ShowcaseEntry } from "@/lib/games/showcase";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ship Shit Games: Deadrot, Neat Nook, Bus Jitters and Big Forehead" },
+  title: { absolute: "Ship Shit Games: Deadrot, Neat Nook, Bus Jitters, Big Forehead and Goliath Falls" },
   description:
-    "The iPhone games in the works at Ship Shit Games: the world of Deadrot, the puzzles Neat Nook and Bus Jitters, and the party game Big Forehead. Plus a giant hunt for AI Game Jam 2027.",
+    "The iPhone games in the works at Ship Shit Games: the world of Deadrot, the puzzles Neat Nook and Bus Jitters, and the party game Big Forehead. Plus Goliath Falls, a giant hunt for AI Game Jam 2027.",
 };
 
 const STRIP = SHOWCASE_ENTRIES.map(({ slug, title, href, tileY }) => ({

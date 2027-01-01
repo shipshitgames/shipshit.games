@@ -9,7 +9,7 @@ const PUBLIC_ROUTES = [
   "/games/neat-nook",
   "/games/bus-jitters",
   "/games/big-forehead",
-  "/games/ai-jam",
+  "/games/goliath-falls",
   "/mcp",
   "/youtube",
   "/legal",
@@ -48,7 +48,7 @@ test("the gallery shows Deadrot, which leads to its own site, and the four games
     ["neat-nook", "/games/neat-nook", "In development for iPhone"],
     ["bus-jitters", "/games/bus-jitters", "In development for iPhone"],
     ["big-forehead", "/games/big-forehead", "In development for iPhone"],
-    ["ai-jam", "/games/ai-jam", "In the making for AI Game Jam 2027"],
+    ["goliath-falls", "/games/goliath-falls", "In the making for AI Game Jam 2027"],
   ]) {
     const card = page.locator(`[data-game-slug="${slug}"]`);
     await expect(card.getByRole("link")).toHaveAttribute("href", href);
