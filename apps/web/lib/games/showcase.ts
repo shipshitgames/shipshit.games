@@ -1,16 +1,17 @@
 /**
- * The four things the site shows, and how each one looks: Deadrot as a whole,
- * which leads to deadrot.com, and the three games with a page of their own. The
+ * The five things the site shows, and how each one looks: Deadrot as a whole,
+ * which leads to deadrot.com, and the four games with a page of their own. The
  * homepage, the gallery, the game pages and the share images all read it. The
- * names, pitches, genres and statuses of the three games come from the shared
- * catalogue. The catalogue also holds the Deadrot games one by one; those have
- * their pages on deadrot.com and are not listed here.
+ * names, pitches, genres and statuses of the three iPhone games come from the
+ * shared catalogue. The catalogue also holds the Deadrot games one by one; those
+ * have their pages on deadrot.com and are not listed here. The AI Game Jam entry
+ * is a browser game, so its texts are in this file.
  */
 import { GAMES, type Game, type GameStatus } from "@shipshitgames/shared";
 
 import { GAME_ART_ROOT } from "@/lib/games/art";
 
-export type EntrySlug = "deadrot" | "neat-nook" | "bus-jitters" | "big-forehead";
+export type EntrySlug = "deadrot" | "neat-nook" | "bus-jitters" | "big-forehead" | "ai-jam";
 
 /** Keys of the next/font variables declared in app/fonts.ts. */
 export type DisplayFont = "anton" | "baloo" | "lilita" | "passion";
@@ -52,8 +53,8 @@ export interface EntryShowcase {
   tileY?: string;
   playHeading: string;
   playBody: string;
-  /** Size of `footage.mp4`. */
-  footage: { width: number; height: number };
+  /** Size of `footage.mp4`. Without a clip, the band shows `concept.webp`. */
+  footage?: { width: number; height: number };
 }
 
 /** Pages that belong to the studio rather than to one game. */
@@ -155,6 +156,24 @@ export const SHOWCASE: Record<EntrySlug, EntryShowcase> = {
     playBody: "Friends make the noise or do the walk. You guess as many as you can before time is up.",
     footage: { width: 1080, height: 1080 },
   },
+  "ai-jam": {
+    theme: {
+      font: "anton",
+      background: "#151e2c",
+      foreground: "#f3ecdb",
+      muted: "#aab6c6",
+      accent: "#f4bd4a",
+      onButton: "#151e2c",
+      panel: "#23594b",
+      onPanel: "#f3ecdb",
+      shape: "slant",
+      tileSkew: -7,
+    },
+    titleSize: [2172, 402],
+    playHeading: "Too small to break it. So it breaks itself.",
+    playBody:
+      "Concept art: hook the armour, hold on, and the giant’s next step rips the plate away.",
+  },
 };
 
 /** What the site says about how far along each iPhone game is. */
@@ -176,8 +195,12 @@ export interface ShowcaseEntry extends EntryShowcase {
   href: string;
 }
 
+export type Platform = "iPhone" | "browser";
+
 /** An entry with a page on this site. */
-export interface ShowcaseGame extends ShowcaseEntry, Pick<Game, "summary" | "highlights"> {}
+export interface ShowcaseGame extends ShowcaseEntry, Pick<Game, "summary" | "highlights"> {
+  platform: Platform;
+}
 
 const DEADROT: ShowcaseEntry = {
   ...SHOWCASE.deadrot,
@@ -189,7 +212,7 @@ const DEADROT: ShowcaseEntry = {
   href: "https://deadrot.com",
 };
 
-function gameEntry(slug: Exclude<EntrySlug, "deadrot">): ShowcaseGame {
+function gameEntry(slug: Exclude<EntrySlug, "deadrot" | "ai-jam">): ShowcaseGame {
   const game = GAMES.find((candidate) => candidate.slug === slug);
   if (!game) throw new Error(`${slug} is missing from the shared catalogue`);
   const { title, blurb, genre, summary, highlights, status } = game;
@@ -203,13 +226,36 @@ function gameEntry(slug: Exclude<EntrySlug, "deadrot">): ShowcaseGame {
     highlights,
     statusLine: STATUS_LINES[status],
     href: `/games/${slug}`,
+    platform: "iPhone",
   };
 }
 
+/** The title is a working title until the game has its name. */
+const AI_JAM: ShowcaseGame = {
+  ...SHOWCASE["ai-jam"],
+  slug: "ai-jam",
+  title: "AI Jam Game",
+  blurb: "The giants are as big as mountains. You have a hook and a cable.",
+  genre: "Giant-hunting action",
+  statusLine: "In the making for AI Game Jam 2027",
+  summary:
+    "You are far too small to break a giant. So you hook its armour, lock the cable and let its own movement rip the plate off. Then you climb up, break in and fight your way to the heart.",
+  highlights: [
+    "Hook the armour and let the giant tear it off",
+    "Climb the giant, then fight inside it",
+    "Take its heart for power, or spare it",
+  ],
+  href: "/games/ai-jam",
+  platform: "browser",
+};
+
 /** The games with a page here. */
-export const SHOWCASE_GAMES: ShowcaseGame[] = (
-  ["neat-nook", "bus-jitters", "big-forehead"] as const
-).map((slug) => gameEntry(slug));
+export const SHOWCASE_GAMES: ShowcaseGame[] = [
+  gameEntry("neat-nook"),
+  gameEntry("bus-jitters"),
+  gameEntry("big-forehead"),
+  AI_JAM,
+];
 
 /** Everything the site shows, in order. */
 export const SHOWCASE_ENTRIES: ShowcaseEntry[] = [DEADROT, ...SHOWCASE_GAMES];
@@ -224,6 +270,11 @@ export function getShowcaseGame(slug: string): ShowcaseGame | undefined {
 
 export function isEntrySlug(value: string): value is EntrySlug {
   return Object.hasOwn(SHOWCASE, value);
+}
+
+/** The picture in the gameplay band of an entry without a clip. */
+export function conceptArt(slug: EntrySlug): string {
+  return `${GAME_ART_ROOT}/${slug}/concept.webp`;
 }
 
 export function footagePaths(slug: EntrySlug): { video: string; poster: string } {

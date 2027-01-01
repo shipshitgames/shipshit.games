@@ -1,11 +1,15 @@
+import Image from "next/image";
+
 import { GameFootage } from "@/components/games/game-footage";
 import { SectionHeading } from "@/components/site/section-heading";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { Button } from "@/components/ui/button";
-import { footagePaths, type ShowcaseEntry } from "@/lib/games/showcase";
+import { conceptArt, footagePaths, type ShowcaseEntry } from "@/lib/games/showcase";
 import { cn } from "@/lib/utils";
 
-/** The coloured gameplay band. */
+const FRAME = "rounded-(--card-radius) border-6 border-(--page)";
+
+/** The coloured gameplay band: the clip, or concept art while there is none. */
 export function GamePlay({ entries, location }: { entries: ShowcaseEntry[]; location: string }) {
   return (
     <section
@@ -14,8 +18,8 @@ export function GamePlay({ entries, location }: { entries: ShowcaseEntry[]; loca
     >
       {entries.map((game) => {
         const { footage } = game;
-        const portrait = footage.height > footage.width;
-        const square = footage.height === footage.width;
+        const portrait = footage !== undefined && footage.height > footage.width;
+        const square = footage !== undefined && footage.height === footage.width;
         return (
           <div key={game.slug} data-for={game.slug}>
             <div
@@ -27,12 +31,22 @@ export function GamePlay({ entries, location }: { entries: ShowcaseEntry[]; loca
               )}
             >
               <div className={cn(portrait && "mx-auto w-[270px] desk:w-full")}>
-                <GameFootage
-                  title={game.title}
-                  {...footagePaths(game.slug)}
-                  {...footage}
-                  className="rounded-(--card-radius) border-6 border-(--page)"
-                />
+                {footage ? (
+                  <GameFootage
+                    title={game.title}
+                    {...footagePaths(game.slug)}
+                    {...footage}
+                    className={FRAME}
+                  />
+                ) : (
+                  <Image
+                    src={conceptArt(game.slug)}
+                    alt={`${game.title} concept art`}
+                    width={1664}
+                    height={936}
+                    className={cn("h-auto w-full", FRAME)}
+                  />
+                )}
               </div>
               <div className="mt-6.5 desk:mt-0">
                 <SectionHeading>{game.playHeading}</SectionHeading>
@@ -41,7 +55,7 @@ export function GamePlay({ entries, location }: { entries: ShowcaseEntry[]; loca
                 </p>
                 <Button asChild>
                   <TrackedLink href="/youtube" event="channel_click" eventProps={{ location }}>
-                    More videos
+                    {footage ? "More videos" : "Our videos"}
                   </TrackedLink>
                 </Button>
               </div>

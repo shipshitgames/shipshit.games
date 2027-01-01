@@ -9,6 +9,7 @@ const PUBLIC_ROUTES = [
   "/games/neat-nook",
   "/games/bus-jitters",
   "/games/big-forehead",
+  "/games/ai-jam",
   "/mcp",
   "/youtube",
   "/legal",
@@ -36,17 +37,18 @@ for (const route of PUBLIC_ROUTES) {
   });
 }
 
-test("the gallery shows Deadrot, which leads to its own site, and the three games", async ({
+test("the gallery shows Deadrot, which leads to its own site, and the four games", async ({
   page,
 }) => {
   await page.goto("/games", { waitUntil: "domcontentloaded" });
-  await expect(page.getByTestId("game-card")).toHaveCount(4);
+  await expect(page.getByTestId("game-card")).toHaveCount(5);
 
   for (const [slug, href, status] of [
     ["deadrot", "https://deadrot.com", "In the making for iPhone"],
     ["neat-nook", "/games/neat-nook", "In development for iPhone"],
     ["bus-jitters", "/games/bus-jitters", "In development for iPhone"],
     ["big-forehead", "/games/big-forehead", "In development for iPhone"],
+    ["ai-jam", "/games/ai-jam", "In the making for AI Game Jam 2027"],
   ]) {
     const card = page.locator(`[data-game-slug="${slug}"]`);
     await expect(card.getByRole("link")).toHaveAttribute("href", href);

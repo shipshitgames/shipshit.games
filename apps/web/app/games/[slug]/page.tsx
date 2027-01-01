@@ -31,18 +31,19 @@ export async function generateMetadata({
   const game = getShowcaseGame(slug);
   if (!game) return {};
 
+  const kind = `${game.genre.toLowerCase()} for ${game.platform === "iPhone" ? "iPhone" : "the browser"}`;
   const title = `${game.title} - Ship Shit Games`;
   const description = `${game.blurb} ${game.summary}`;
   const image = {
     url: shareImage(slug),
     width: 1200,
     height: 630,
-    alt: `${game.title}: ${game.genre.toLowerCase()} for iPhone`,
+    alt: `${game.title}: ${kind}`,
     type: "image/jpeg",
   };
 
   return {
-    title: `${game.title}, ${game.genre.toLowerCase()} for iPhone`,
+    title: `${game.title}, ${kind}`,
     description,
     openGraph: {
       title,
@@ -68,7 +69,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
         titleTag="h1"
         actions={() => (
           <Button asChild>
-            <a href="#play">Watch it played</a>
+            <a href="#play">{game.footage ? "Watch it played" : "See the concept art"}</a>
           </Button>
         )}
         strip={<GameLinks entries={STRIP} current={game.slug} />}

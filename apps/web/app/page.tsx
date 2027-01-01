@@ -15,7 +15,7 @@ import { DEFAULT_ENTRY, SHOWCASE_ENTRIES, type ShowcaseEntry } from "@/lib/games
 export const metadata: Metadata = {
   title: { absolute: "Ship Shit Games: Deadrot, Neat Nook, Bus Jitters and Big Forehead" },
   description:
-    "The iPhone games in the works at Ship Shit Games: the world of Deadrot, the puzzles Neat Nook and Bus Jitters, and the party game Big Forehead. Watch them played and hear when they ship.",
+    "The iPhone games in the works at Ship Shit Games: the world of Deadrot, the puzzles Neat Nook and Bus Jitters, and the party game Big Forehead. Plus a giant hunt for AI Game Jam 2027.",
 };
 
 const STRIP = SHOWCASE_ENTRIES.map(({ slug, title, href, tileY }) => ({
@@ -25,8 +25,8 @@ const STRIP = SHOWCASE_ENTRIES.map(({ slug, title, href, tileY }) => ({
   tileY,
 }));
 
-function heroActions({ slug, title, href }: ShowcaseEntry) {
-  const watch = <a href="#play">Watch it played</a>;
+function heroActions({ slug, title, href, footage }: ShowcaseEntry) {
+  const watch = <a href="#play">{footage ? "Watch it played" : "See the concept art"}</a>;
   if (slug === "deadrot") {
     return (
       <>

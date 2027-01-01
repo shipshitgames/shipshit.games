@@ -8,6 +8,7 @@ import {
   SHOWCASE_ENTRIES,
   SHOWCASE_GAMES,
   STUDIO_THEME,
+  conceptArt,
   footagePaths,
   type GameTheme,
 } from "./showcase";
@@ -22,20 +23,25 @@ const themes: [string, GameTheme][] = [
 ];
 
 describe("game showcase", () => {
-  test("shows Deadrot as one entry, then the three games with their own page", () => {
+  test("shows Deadrot as one entry, then the four games with their own page", () => {
     expect(SHOWCASE_ENTRIES.map(({ title, href, statusLine }) => [title, href, statusLine])).toEqual([
       ["Deadrot", "https://deadrot.com", "In the making for iPhone"],
       ["Neat Nook", "/games/neat-nook", "In development for iPhone"],
       ["Bus Jitters", "/games/bus-jitters", "In development for iPhone"],
       ["Big Forehead", "/games/big-forehead", "In development for iPhone"],
+      ["AI Jam Game", "/games/ai-jam", "In the making for AI Game Jam 2027"],
     ]);
   });
 
-  test.each(SHOWCASE_ENTRIES.map(({ slug }) => slug))("%s has every file it needs", (slug) => {
+  test.each(SHOWCASE_ENTRIES)("$slug has every file it needs", ({ slug, footage }) => {
     for (const kind of ["title", "hero", "cover"] as const) {
       for (const width of ART_WIDTHS[kind]) {
         expect(onDisk(sizedArt(gameArt(slug, kind), width))).toBe(true);
       }
+    }
+    if (!footage) {
+      expect(onDisk(conceptArt(slug))).toBe(true);
+      return;
     }
     const { video, poster } = footagePaths(slug);
     expect(onDisk(video)).toBe(true);
